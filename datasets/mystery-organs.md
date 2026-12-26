@@ -1,5 +1,8 @@
 # Mystery Organs: mouse thymus, spleen and bone marrow
 
+> **Withdrawn for now.** These files are offline until the course and the lab that made them
+> confirm a licence in writing. The download links on this page won't work until then.
+
 Three mouse samples, one each from the thymus, the spleen and the bone marrow, stained with a
 five-colour immunophenotyping panel and a viability dye. The puzzle: which sample came from which
 organ? (This page doesn't say. Working it out is the point of the Academy's Mystery Organs

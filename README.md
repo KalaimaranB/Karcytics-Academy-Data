@@ -10,6 +10,9 @@ authors (see each dataset's page).
 
 ## Datasets
 
+> **Mystery Organs is withdrawn for now.** Its files are offline until the course and the lab
+> that made them confirm a licence in writing. The links to it below won't work until then.
+
 <!-- generated:start -->
 | Dataset | Academy courses | Files | Size | Licence | Source | Download |
 | --- | --- | --- | --- | --- | --- | --- |
