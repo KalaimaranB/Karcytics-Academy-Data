@@ -98,7 +98,7 @@ def app_only(raw: dict, only_on_fail: set[str], web: dict) -> bool:
         raw["type"] in ("ConsentStep", "ActionStep")
         or raw["id"] in only_on_fail
         or raw["id"] in web["hide"]
-        or raw["text"].startswith(APP_STATUS)
+        or (TYPES[raw["type"]] == "do" and raw["text"].startswith(APP_STATUS))
     )
 
 

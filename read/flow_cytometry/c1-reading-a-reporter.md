@@ -360,3 +360,7 @@ Case closed 🧾
 The rule to keep: a **graded** response gets a median (as a fold over the floor); a **bimodal** one gets % on plus the on cells' median.
 
 **In AruFlow.** Save your work: click **⚠️ Save Workspace** at the top right.
+
+Reading a Reporter complete. You're a **Reporter Reader**! 🏆
+
+You gated bacteria near the noise floor, set a line from the control, and chose the honest number for each kind of response. Next on the map: derived parameters, to take cell size out of the reporter.

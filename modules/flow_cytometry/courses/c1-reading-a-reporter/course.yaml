@@ -605,7 +605,6 @@ steps:
 
   - id: rr_s53_done
     type: read
-    web: false
     text: |-
       Reading a Reporter complete. You're a **Reporter Reader**! 🏆
 
