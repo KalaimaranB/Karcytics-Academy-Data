@@ -8,7 +8,8 @@ the [Karcytics](https://karcytics.ca) Academy teaches from, and you don't need K
 | **Read a course** | [`read/flow_cytometry/`](read/flow_cytometry): every open lesson as a plain page |
 | **Edit or adapt one** | [`modules/flow_cytometry/courses/`](modules/flow_cytometry/courses): one `course.yaml` each |
 | **Get the data** | [Datasets](#datasets) below: FCS files for any flow cytometry software |
-| **Watch the films** | [`modules/flow_cytometry/videos/`](modules/flow_cytometry/videos): captions and transcripts |
+| **Watch the films** | [`modules/flow_cytometry/videos/`](modules/flow_cytometry/videos): captions and transcripts. The MP4s are in the [`films` release](https://github.com/Karcytics/Karcytics-Education/releases/tag/films) |
+| **Change a film** | [`modules/flow_cytometry/film_source/`](modules/flow_cytometry/film_source): the scenes, narration and how to render them |
 
 ## Courses
 

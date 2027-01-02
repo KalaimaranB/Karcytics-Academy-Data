@@ -1,0 +1,195 @@
+{
+ "duration": 385.37,
+ "segments": [
+  {
+   "id": "a01",
+   "start": 0.8,
+   "end": 12.105,
+   "text": "Imagine a tube holding a few million immune cells. A flow cytometer will measure every single one of them... one at a time, thousands every second."
+  },
+  {
+   "id": "a02",
+   "start": 12.605,
+   "end": 23.61,
+   "text": "And each cell? It ends up as a single point on a plot. Let's follow one cell, all the way from the tube to that point."
+  },
+  {
+   "id": "a03",
+   "start": 26.51,
+   "end": 33.56,
+   "text": "First, the cytometer draws the sample up from the tube, through a thin probe, and into the flow cell."
+  },
+  {
+   "id": "a04",
+   "start": 34.06,
+   "end": 45.14,
+   "text": "There, a faster stream of sheath fluid wraps around the sample, and squeezes the cells into single file. This is called hydrodynamic focusing."
+  },
+  {
+   "id": "a05",
+   "start": 45.64,
+   "end": 61.075,
+   "text": "Now, one by one, each cell crosses a laser beam. Every particle that crosses is recorded as an event. Usually, that's one cell... but it can also be debris, or two cells stuck together."
+  },
+  {
+   "id": "a06",
+   "start": 63.975,
+   "end": 74.055,
+   "text": "When our cell crosses the laser, it scatters the laser light in every direction. The cytometer collects that light in two places."
+  },
+  {
+   "id": "a07",
+   "start": 74.555,
+   "end": 87.91,
+   "text": "Light that carries straight on, nearly in line with the beam, goes to the forward scatter detector. A small bar blocks the laser beam itself, so only the light scattered by the cell gets through."
+  },
+  {
+   "id": "a08",
+   "start": 88.41,
+   "end": 97.335,
+   "text": "Light that leaves at the side is gathered by a lens, at right angles to the beam, and sent down its own path, to more detectors."
+  },
+  {
+   "id": "a09",
+   "start": 97.835,
+   "end": 109.615,
+   "text": "So, what is a detector? It's a sensor that turns light into an electrical signal. The more light that hits it, the bigger the signal."
+  },
+  {
+   "id": "a10",
+   "start": 110.115,
+   "end": 126.125,
+   "text": "Our cell crosses the laser in just a few millionths of a second. So the light, and the signal, rise and fall: each detector records a pulse. The cytometer measures the pulse's height, its area, and its width."
+  },
+  {
+   "id": "a11",
+   "start": 126.625,
+   "end": 141.21,
+   "text": "Forward scatter roughly tracks the cell's size. Side scatter roughly tracks what's inside: the granules, the nucleus, its internal complexity. So now, our cell has two numbers."
+  },
+  {
+   "id": "a12",
+   "start": 141.71,
+   "end": 149.76,
+   "text": "Put those two numbers on a plot, forward scatter across, and side scatter up... and our cell becomes a single dot."
+  },
+  {
+   "id": "a13",
+   "start": 150.26,
+   "end": 163.665,
+   "text": "Do that for thousands of cells, and groups appear! Small, smooth lymphocytes sit low. Granular cells sit high. And debris piles up in the corner."
+  },
+  {
+   "id": "a14",
+   "start": 164.165,
+   "end": 175.35,
+   "text": "Here's a question for you. A large, granular cell and a small, smooth one cross the laser. Which one gives more side scatter?"
+  },
+  {
+   "id": "a15",
+   "start": 178.15,
+   "end": 184.67,
+   "text": "The granular one! All those granules scatter light out to the side."
+  },
+  {
+   "id": "a16",
+   "start": 187.57,
+   "end": 206.01,
+   "text": "Scatter tells you about size and shape. But to tell cell types apart, we add colour. Before the sample goes in, it's stained with antibodies. Each antibody binds one marker, like C D forty-five, and carries a fluorescent dye."
+  },
+  {
+   "id": "a17",
+   "start": 206.51,
+   "end": 216.915,
+   "text": "When the laser light hits the dye, the dye absorbs it... and gives light back at a longer wavelength, a different colour. This is fluorescence."
+  },
+  {
+   "id": "a18",
+   "start": 217.415,
+   "end": 231.67,
+   "text": "That coloured light leaves the cell at the side too, mixed in with the side scatter. So, along the side path, mirrors and filters sort the light by colour, and each colour band goes to its own detector."
+  },
+  {
+   "id": "a19",
+   "start": 232.17,
+   "end": 256.06,
+   "text": "Now, a detector doesn't know anything about C D forty-five. It only measures how much light arrives in its own colour band. We know what that number means because we chose the dye: our C D forty-five antibody carries a dye that glows in this band. So this detector tells us how much C D forty-five our cell carries."
+  },
+  {
+   "id": "a20",
+   "start": 256.56,
+   "end": 264.71,
+   "text": "Plot that against side scatter... and the leukocytes, the cells carrying C D forty-five, stand out from everything else."
+  },
+  {
+   "id": "a21",
+   "start": 265.21,
+   "end": 280.75,
+   "text": "But there's a catch. Emission spectra are broad, with long tails, and neighbouring dyes overlap. So a detector also catches a little light from a neighbouring dye. That's called spillover."
+  },
+  {
+   "id": "a22",
+   "start": 281.25,
+   "end": 293.54,
+   "text": "Think about this one. Dye A spills into detector B. A cell carries only dye A. What will detector B report?"
+  },
+  {
+   "id": "a23",
+   "start": 296.34,
+   "end": 304.835,
+   "text": "Some signal... even though there's no dye B at all! Course one shows you how compensation corrects for this."
+  },
+  {
+   "id": "a24",
+   "start": 307.735,
+   "end": 319.54,
+   "text": "For every event, the cytometer saves a row of numbers: one for each detector, with the scatter values first. Thousands of rows make one F C S file."
+  },
+  {
+   "id": "a25",
+   "start": 320.04,
+   "end": 332.745,
+   "text": "Fluorescence covers a huge range, from almost nothing to many thousands of times brighter. So plots usually use a log-like axis, where each step is ten times the last."
+  },
+  {
+   "id": "a26",
+   "start": 333.245,
+   "end": 348.955,
+   "text": "Remember this one: the display is not the data. Switch between a linear, a log, or a logicle axis, and the picture changes. The numbers underneath? They never change."
+  },
+  {
+   "id": "a27",
+   "start": 349.455,
+   "end": 371.29,
+   "text": "You'll also see values below zero. Don't worry, that's normal! The instrument subtracts background, and compensation subtracts spillover. So a cell with no dye ends up scattered around zero, and some land just below it. It's noise around nothing, not an error."
+  },
+  {
+   "id": "a28",
+   "start": 371.79,
+   "end": 382.87,
+   "text": "So that's the journey: from a tube, to a stream, to a pulse of light, to a number... to a dot on a plot. Next time, we'll turn those dots into biology."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "From the tube to the laser",
+   "start": 24.11,
+   "number": 1
+  },
+  {
+   "title": "Light and detectors",
+   "start": 61.575,
+   "number": 2
+  },
+  {
+   "title": "Colour: fluorescence",
+   "start": 185.17,
+   "number": 3
+  },
+  {
+   "title": "Numbers, axes, and values below zero",
+   "start": 305.335,
+   "number": 4
+  }
+ ]
+}

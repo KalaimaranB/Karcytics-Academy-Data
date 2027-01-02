@@ -1,0 +1,6 @@
+singleton Pal 1.0 Pal.qml
+Scene 1.0 Scene.qml
+ChapterCards 1.0 ChapterCards.qml
+Chrome 1.0 Chrome.qml
+Readouts 1.0 Readouts.qml
+Instrument 1.0 Instrument.qml

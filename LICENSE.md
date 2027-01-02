@@ -35,8 +35,8 @@ OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWA
 
 ## Our courses, films and text
 
-The courses in `modules/` and `read/`, their figures, the films with their captions and
-transcripts, the README, the dataset pages and the other documentation are © Karcytics, under
+The courses in `modules/` and `read/`, their figures, the films with their source, narration,
+captions and transcripts, the README, the dataset pages and the other documentation are © Karcytics, under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The figures are drawn from the datasets
 above, so credit those authors too. The Karcytics and AruFlow names and logos aren't covered.
 
