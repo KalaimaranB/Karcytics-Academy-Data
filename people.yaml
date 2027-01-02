@@ -1,30 +1,35 @@
-# The people named on the Authors page, and who may mark a course as verified (verifies: true).
+# The people on the Authors page, by surname, and who may mark a course as verified (verifies: true).
+# Keep the entries about the same length: nobody's should stand out.
 - id: kalaimaran
   name: Kalaimaran Balasothy
-  role: Author and co-founder
-  part: author
-  verifies: true
+  role: Biomedical Engineering student, UBC
   about: |-
-    Biomedical Engineering student at the University of British Columbia, specializing in bioinformatics and cellular engineering. Founded Karcytics, builds AruFlow and its courses. Taught first-year engineering programming at UBC as a teaching assistant from 2024 to 2026, and works as a software engineering co-op in biotech.
+    Studies bioinformatics and cellular engineering, and spent two years as a teaching assistant for UBC's first-year programming course.
+  courses: Founded Karcytics, and builds AruFlow and its courses.
   link: https://kalaimaran-portfolio.netlify.app/
   link_text: Portfolio
-- id: sreeparna
-  name: Dr. Sreeparna Vappala
-  role: Lecturer, UBC Microbiology and Immunology
-  part: advisor
-  about: |-
-    Teaches an undergraduate laboratory course and the First-Year Seminar in Science. PhD in Pathology and Laboratory Medicine from UBC. Advised on the development of Karcytics Academy.
-  link: https://mbim.ubc.ca/news/welcome-sreeparna-vappala
-  link_text: UBC announcement
+  verifies: true
 - id: kabir
   name: Kabir Bhalla
   role: Postdoctoral researcher, UBC Microbiology and Immunology
-  part: advisor
   about: |-
-    Works on fungal cell biology and science education. Advised on testing, and on making Karcytics accessible to students.
+    Studies fungal cell biology, including how the yeast Cryptococcus neoformans causes disease, and works in science education.
+  courses: Advises on testing, and on access for every student.
+  link: https://www.grad.ubc.ca/campus-community/meet-our-students/bhalla-kabir
+  link_text: UBC profile
 - id: cynthia
   name: Cynthia Chung
   role: PhD candidate, UBC Microbiology and Immunology
-  part: advisor
   about: |-
-    Advised on testing and gathered feedback.
+    Studies how viral infection affects autoimmune disease, such as multiple sclerosis, and has been a teaching assistant at UBC and McMaster.
+  courses: Advises on testing, and on what users say they need.
+  link: https://ca.linkedin.com/in/cynchung
+  link_text: LinkedIn
+- id: sreeparna
+  name: Sreeparna Vappala
+  role: Lecturer, UBC Microbiology and Immunology
+  about: |-
+    Teaches first-year science and a third-year immunology and virology lab, with flipped classrooms and other active learning.
+  courses: Advises on the Academy and how it develops.
+  link: https://mbim.ubc.ca/people/sreeparna-vappala
+  link_text: UBC profile
