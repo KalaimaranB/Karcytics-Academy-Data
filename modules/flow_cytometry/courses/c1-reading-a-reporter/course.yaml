@@ -1,4 +1,5 @@
-# Imported from AruFlow by tools/import_from_aruflow.py. Until AruFlow reads this file, edits here are suggestions.
+# The title, description, minutes, badge and steps are imported from AruFlow by tools/import_from_aruflow.py:
+# edits to them here are suggestions. Everything else is edited here.
 id: flow_course_reporter_basics
 code: C1
 title: Reading a Reporter

@@ -1,7 +1,9 @@
-"""Check everything under modules/, then write the readable pages in read/ and the transcripts.
+"""Check everything under modules/, then write what's made from it: the readable pages in read/, the
+films' transcripts, and each module's roadmap.json, which AruFlow, the Hub and the main website use.
 
     python tools/build.py           write them
     python tools/build.py --check   only check, and fail if the written pages are out of date
+    python tools/build.py --flow ../Karcytics-flow-cytometry   also put the roadmap in AruFlow
 
 Needs PyYAML.
 """
@@ -140,9 +142,95 @@ def page(c: dict, module: str, folder: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip() + "\n"
 
 
+DETAILS = {"goal", "theory", "skills", "story", "question", "data", "note"}
+
+
+def details(entry: dict) -> list[dict]:
+    """`theory: [...]` and `story: "..."` as the app's list of titled notes."""
+
+    def one(kind: str, value: object) -> dict:
+        if isinstance(value, dict):
+            return {"kind": kind, **value}
+        return {"kind": kind, "items" if isinstance(value, list) else "text": value}
+
+    return [one(k, v) for k, v in entry.items() if k in DETAILS]
+
+
+def app_roadmap(module: Path) -> dict:
+    """The roadmap in the format the SDK reads (karcytics_sdk/academy/roadmaps.py)."""
+    roadmap, films = load(module / "roadmap.yaml"), load(module / "videos/videos.yaml")
+    ids = {s["code"]: s["id"] for stage in roadmap["stages"] for s in stage["stations"]}
+    stage_of = {s["code"]: stage["id"] for stage in roadmap["stages"] for s in stage["stations"]}
+
+    def icon(name: str) -> str:
+        path = module / "icons" / f"{name}.svg"
+        return path.read_text().strip() if path.exists() else ""
+
+    def rule(part: str | dict) -> str | dict:
+        return ids[part] if isinstance(part, str) else {"count": part.get("count"), "items": [rule(p) for p in part["items"]]}
+
+    def node(s: dict, stage: dict) -> dict:
+        course = load(module / "courses" / s["course"] / "course.yaml") if "course" in s else {}
+        both = course | s
+        # Needing a course from a stage that must be finished first goes without saying.
+        needs = [r for r in both["requires"] if stage_of[r] not in stage["requires"]]
+        out = {
+            **{k: both[k] for k in ("id", "title", "description", "kind")},
+            "status": "planned" if s["status"] == "planned" else "ready",
+            "minutes": both["minutes"],
+            "requires": [ids[r] for r in needs],
+            "badge": both["badge"],
+            "badge_icon": "",
+            "module": "",
+            "code": s["code"],
+            "short": s["short"],
+            "icon": icon(s["code"].lower()),
+            "details": details(both),
+        }
+        first = [f for f in films if f["before"] == s["code"]]
+        if first:
+            out["videos"] = [
+                {"id": f["app"]["id"], "title": f["title"], "minutes": f["minutes"], "scene": f["app"]["scene"]} for f in first
+            ]
+        return out
+
+    stages = [
+        {
+            **{k: stage[k] for k in ("id", "title", "kind", "description")},
+            "nodes": [node(s, stage) for s in stage["stations"]],
+            "requires": stage["requires"],
+            "complete_when": rule(stage["complete_when"]) if "complete_when" in stage else None,
+            "badge": stage.get("badge", ""),
+            "badge_icon": "",
+            "icon": icon(stage["id"]),
+            "art": icon(f"{stage['id']}-art"),
+            "details": details(stage),
+        }
+        for stage in roadmap["stages"]
+    ]
+    cases = [
+        {"id": c["id"], "title": c["title"], "nodes": [ids[x] for x in c["courses"]], "description": c["description"]}
+        for c in roadmap["cases"]
+    ]
+    whole = {
+        "id": roadmap["id"],
+        "title": roadmap["title"],
+        "module": module.name,
+        "description": roadmap["description"],
+        "stages": stages,
+        "badge": roadmap["badge"],
+        "badge_icon": "",
+        "icon": icon("roadmap"),
+        "details": details(roadmap),
+        "cases": cases,
+    }
+    return {"format": 1, "module": module.name, "roadmaps": [whole]}
+
+
 def outputs() -> dict[Path, str]:
     out: dict[Path, str] = {}
     for module in sorted((ROOT / "modules").iterdir()):
+        out[module / "roadmap.json"] = json.dumps(app_roadmap(module), indent=2, ensure_ascii=False) + "\n"
         for v in load(module / "videos/videos.yaml") if (module / "videos/videos.yaml").exists() else []:
             folder = module / "videos" / v["id"]
             out[folder / "transcript.md"] = transcript((folder / "captions.vtt").read_text(), v["title"])
@@ -154,6 +242,7 @@ def outputs() -> dict[Path, str]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--flow", type=Path)
     args = parser.parse_args()
     datasets = {p.stem for p in (ROOT / "datasets").glob("*.md")}
     problems = checksums(json.loads((ROOT / "manifest.json").read_text()))
@@ -168,6 +257,9 @@ def main() -> int:
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(words)
+    if args.flow and not problems:
+        target = args.flow / "src/karcytics_plugins/flow_cytometry/academy/roadmaps.json"
+        target.write_text((ROOT / "modules/flow_cytometry/roadmap.json").read_text())
     print("\n".join(problems) or "All good.", file=sys.stderr if problems else sys.stdout)
     return 1 if problems else 0
 

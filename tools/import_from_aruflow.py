@@ -1,7 +1,7 @@
 """Write modules/<module>/ from AruFlow's Academy courses, and check that no wording changed.
 
-Until the AruFlow release that reads this repository, the courses are still edited in AruFlow.
-Running this brings their newest text here:
+The roadmap, the films and each course's goal, theory and skills are edited here, and AruFlow takes them
+from here. The lesson steps are still edited in AruFlow. Running this brings their newest text here:
 
     python tools/import_from_aruflow.py --flow ../Karcytics-flow-cytometry --sdk ../Karcytics-SDK
 
@@ -19,6 +19,7 @@ import tempfile
 from pathlib import Path
 
 import yaml
+from build import DETAILS
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULE = "flow_cytometry"
@@ -33,8 +34,6 @@ COURSES = {
     "B1": ("course_spectral_basics", "b1-more-detectors-than-dyes", ["tongue-tumour"]),
     "B3": ("course_honest_negatives", "b3-honest-negatives", ["tongue-tumour"]),
 }
-# Their files are being replaced, and the text may change with them.
-WAITING_FOR_DATA = {"F1", "F2", "F3", "A1", "A2", "A3", "A4"}
 
 TYPES = {
     "InfoStep": "read",
@@ -147,10 +146,6 @@ def same_words(raw: dict, written: dict) -> bool:
     return all(a == to_aruflow(b) for a, b in pairs)
 
 
-def details(node: dict) -> dict:
-    return {d["kind"]: d.get("text") or d.get("items") for d in node.get("details", [])}
-
-
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--flow", type=Path, required=True)
@@ -159,15 +154,19 @@ def main() -> int:
     data = export(args.flow, args.sdk)
     web = yaml.safe_load((ROOT / "tools/web_text.yaml").read_text())
     by_var = {c["id"]: c for c in data["courses"]}
-    (roadmap,) = [r for r in data["roadmaps"] if r["id"] == "flow.expert"]
-    nodes = {n["code"]: n for s in roadmap["stages"] for n in s["nodes"]}
-    code_of = {n["id"]: n["code"] for n in nodes.values()}
-    note = "# Imported from AruFlow by tools/import_from_aruflow.py. Until AruFlow reads this file, edits here are suggestions.\n"
+    roadmap = yaml.safe_load((OUT / "roadmap.yaml").read_text())
+    stations = {s["code"]: s for stage in roadmap["stages"] for s in stage["stations"]}
+    note = (
+        "# The title, description, minutes, badge and steps are imported from AruFlow by tools/import_from_aruflow.py:\n"
+        "# edits to them here are suggestions. Everything else is edited here.\n"
+    )
 
     used: set[str] = set()
     missing: list[str] = []
     for code, (var, folder, datasets) in COURSES.items():
-        course, node = by_var[var], nodes[code]
+        course = by_var[var]
+        path = OUT / "courses" / folder / "course.yaml"
+        kept = yaml.safe_load(path.read_text()) if path.exists() else {}
         good: set[str] = set()
         fail: set[str] = set()
         for s in course["steps"]:
@@ -175,20 +174,19 @@ def main() -> int:
                 (fail if "fail" in k else good).add(v)
         steps = [step(s, fail - good, web) for s in course["steps"]]
         written = {
-            "id": node["id"],
+            "id": stations[code]["id"],
             "code": code,
             "title": course["title"],
             "description": course["description"],
             "minutes": course["estimated_minutes"],
-            "requires": [code_of[r] for r in node["requires"]] or (["F3"] if code in ("A6", "B1", "C1") else []),
+            "requires": kept.get("requires", []),
             "badge": course["badge_reward"],
             "license": "CC-BY-4.0",
             "authors": ["Karcytics"],
             "datasets": datasets,
-            **details(node),
+            **{k: kept[k] for k in kept if k in DETAILS},
             "steps": steps,
         }
-        path = OUT / "courses" / folder / "course.yaml"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(dump(written, note))
         back = yaml.safe_load(path.read_text())
@@ -207,28 +205,6 @@ def main() -> int:
     if stale:
         print(f"tools/web_text.yaml names steps that no longer exist: {sorted(stale)}", file=sys.stderr)
         return 1
-
-    def entry(n: dict) -> dict:
-        ready = n["code"] in COURSES
-        out = {"code": n["code"], "id": n["id"], "title": n["title"], "short": n.get("short", n["title"]), "kind": n["kind"]}
-        out["status"] = "open" if ready else "new-data" if n["code"] in WAITING_FOR_DATA else "planned"
-        if ready:
-            return out | {"course": COURSES[n["code"]][1]}
-        out |= {"description": n["description"], "minutes": n.get("minutes", 0), "requires": [code_of[r] for r in n["requires"]]}
-        return out | details(n)
-
-    stages = [
-        {
-            "id": s["id"],
-            "title": s["title"],
-            "kind": s["kind"],
-            "description": s["description"],
-            "stations": [entry(n) for n in s["nodes"]],
-        }
-        for s in roadmap["stages"]
-    ]
-    out = {"id": roadmap["id"], "title": roadmap["title"], "description": roadmap["description"], "stages": stages}
-    (OUT / "roadmap.yaml").write_text(dump(out, note))
     return 1 if missing else 0
 
 

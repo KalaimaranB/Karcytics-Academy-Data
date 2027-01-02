@@ -1,0 +1,1323 @@
+{
+  "format": 1,
+  "module": "flow_cytometry",
+  "roadmaps": [
+    {
+      "id": "flow.expert",
+      "title": "Flow Cytometry Expert",
+      "module": "flow_cytometry",
+      "description": "From your first gate to spectral panels and genetic circuits. Take the fundamentals, then the three tracks in any order, and finish with a case that needs them all.",
+      "stages": [
+        {
+          "id": "flow_trunk",
+          "title": "Fundamentals",
+          "kind": "trunk",
+          "description": "What every flow user needs: the instrument, compensation, clean-up gates and a gating strategy you can defend, each taught in the software as you learn it.",
+          "nodes": [
+            {
+              "id": "flow_course_1_fundamentals",
+              "title": "Flow Cytometry Fundamentals",
+              "description": "Your samples just arrived. We'll set up the experiment, draw the first gate, and solve a spillover mystery to see why and how the data is compensated.",
+              "kind": "course",
+              "status": "ready",
+              "minutes": 50,
+              "requires": [],
+              "badge": "Flow Fundamentalist",
+              "badge_icon": "",
+              "module": "",
+              "code": "F1",
+              "short": "Fundamentals",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12h6\"/><circle cx=\"12\" cy=\"12\" r=\"3.2\"/><path d=\"M15.6 9.2 19.5 6M16.6 12H21M15.6 14.8 19.5 18\"/></svg>",
+              "details": [
+                {
+                  "kind": "goal",
+                  "text": "Read the data as measurements, and find out why one detector sees more than one dye."
+                },
+                {
+                  "kind": "theory",
+                  "items": [
+                    "An event is one particle passing the lasers; each parameter is one detector",
+                    "Scatter: forward is roughly size, side is internal complexity",
+                    "Log and logicle axes change the picture, not the numbers",
+                    "Emission spectra overlap, so a dye shows up in its neighbours' detectors",
+                    "Compensation subtracts that spillover; the matrix says how much"
+                  ]
+                },
+                {
+                  "kind": "skills",
+                  "items": [
+                    "Importing an experiment and giving each tube its role",
+                    "Plots, axes and a first gate",
+                    "The Spectral viewer",
+                    "Turning compensation on and off, and reading the matrix"
+                  ]
+                },
+                {
+                  "kind": "story",
+                  "text": "Opens the case: three tubes, labels lost."
+                }
+              ],
+              "videos": [
+                {
+                  "id": "flow_video_cytometer",
+                  "title": "How a cytometer sees a cell",
+                  "minutes": 6,
+                  "scene": "videos/VideoA.qml"
+                },
+                {
+                  "id": "flow_video_numbers",
+                  "title": "From numbers to biology",
+                  "minutes": 4,
+                  "scene": "videos/VideoB.qml"
+                }
+              ]
+            },
+            {
+              "id": "flow_course_2_compensation",
+              "title": "Compensation & Clean-up Gates",
+              "description": "Build a spillover matrix from your FMO controls, check it against the cytometer's, then gate out dead cells and find the Leukocytes.",
+              "kind": "course",
+              "status": "ready",
+              "minutes": 50,
+              "requires": [
+                "flow_course_1_fundamentals"
+              ],
+              "badge": "Signal Cleaner",
+              "badge_icon": "",
+              "module": "",
+              "code": "F2",
+              "short": "Compensation",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 19c3 0 3.5-12 6.5-12S12 19 15 19\"/><path d=\"M9 19c3 0 3.5-9 6.5-9S19 19 22 19\" stroke-dasharray=\"2.2 2.4\"/></svg>",
+              "details": [
+                {
+                  "kind": "goal",
+                  "text": "Make the data trustworthy before counting anything: a correct compensation matrix, then the dead cells and debris out of the way."
+                },
+                {
+                  "kind": "theory",
+                  "items": [
+                    "Controls have different jobs: setting up, placing gates, comparing biology",
+                    "An FMO shows where 'positive' starts once every other dye has spilled in",
+                    "Compensation corrects the average, not the spread: values below zero afterwards are normal",
+                    "Dead cells take up PI and stick to antibodies, which fakes positives"
+                  ]
+                },
+                {
+                  "kind": "skills",
+                  "items": [
+                    "Building a matrix from the FMO controls",
+                    "Comparing it with the cytometer's own matrix",
+                    "Live and Leukocyte gates"
+                  ]
+                },
+                {
+                  "kind": "story",
+                  "text": "Before answering the lab, make sure you aren't counting junk."
+                }
+              ]
+            },
+            {
+              "id": "flow_course_3_gating",
+              "title": "Immunophenotyping & the Pipeline",
+              "description": "Identify T-cells and B-cells inside your Leukocytes, split T-cells into CD4/CD8 subsets, master the Pipeline view, and work out which organ each mystery sample came from.",
+              "kind": "course",
+              "status": "ready",
+              "minutes": 40,
+              "requires": [
+                "flow_course_2_compensation"
+              ],
+              "badge": "Immunophenotyper",
+              "badge_icon": "",
+              "module": "",
+              "code": "F3",
+              "short": "Gating strategy",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"2.5\" width=\"6\" height=\"4.5\" rx=\"1\"/><rect x=\"2.5\" y=\"16.5\" width=\"6\" height=\"4.5\" rx=\"1\"/><rect x=\"15.5\" y=\"16.5\" width=\"6\" height=\"4.5\" rx=\"1\"/><path d=\"M12 7v4.5M5.5 16.5v-5h13v5\"/></svg>",
+              "details": [
+                {
+                  "kind": "goal",
+                  "text": "Answer the case, with every number tied to the population it is a share of."
+                },
+                {
+                  "kind": "theory",
+                  "items": [
+                    "A gating strategy is a chain of decisions you can report",
+                    "% of parent and % of all events answer different questions",
+                    "Where T and B cells mature, and where mature cells live"
+                  ]
+                },
+                {
+                  "kind": "skills",
+                  "items": [
+                    "T and B cell gates, then CD4 and CD8",
+                    "The Pipeline view: one strategy across every sample"
+                  ]
+                },
+                {
+                  "kind": "story",
+                  "text": "The reveal: which sample is which organ."
+                }
+              ]
+            }
+          ],
+          "requires": [],
+          "complete_when": null,
+          "badge": "",
+          "badge_icon": "",
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 3 9 4.5-9 4.5-9-4.5z\"/><path d=\"m3 12 9 4.5 9-4.5\"/><path d=\"m3 16.5 9 4.5 9-4.5\"/></svg>",
+          "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M0 64 H320 M0 96 H320\"/><circle cx=\"19\" cy=\"85\" r=\"5\"/><circle cx=\"44\" cy=\"78\" r=\"7\"/><circle cx=\"68\" cy=\"75\" r=\"6\"/><circle cx=\"102\" cy=\"76\" r=\"8\"/><circle cx=\"136\" cy=\"81\" r=\"7\"/><circle cx=\"166\" cy=\"81\" r=\"7\"/><circle cx=\"198\" cy=\"76\" r=\"6\"/><circle cx=\"222\" cy=\"80\" r=\"6\"/><circle cx=\"253\" cy=\"74\" r=\"7\"/><circle cx=\"280\" cy=\"84\" r=\"5\"/><circle cx=\"316\" cy=\"86\" r=\"5\"/><path d=\"M206 0 V160\" stroke-width=\"3\" stroke-dasharray=\"1 7\"/><path d=\"M214 80 L284.9 24.6\"/><path d=\"M214 80 L299.6 52.2\"/><path d=\"M214 80 L304 80\"/><path d=\"M214 80 L299.6 107.8\"/><path d=\"M214 80 L284.9 135.4\"/><rect x=\"300\" y=\"12\" width=\"14\" height=\"16\" rx=\"3\"/><rect x=\"300\" y=\"44\" width=\"14\" height=\"16\" rx=\"3\"/><rect x=\"300\" y=\"72\" width=\"14\" height=\"16\" rx=\"3\"/><rect x=\"300\" y=\"100\" width=\"14\" height=\"16\" rx=\"3\"/><rect x=\"300\" y=\"132\" width=\"14\" height=\"16\" rx=\"3\"/></svg>",
+          "details": [
+            {
+              "kind": "question",
+              "text": "Which organ did each mystery sample come from?"
+            },
+            {
+              "kind": "story",
+              "text": "A teaching lab sends three unlabelled mouse tissues. You make the data trustworthy first, then answer them."
+            },
+            {
+              "kind": "data",
+              "title": "The MICB 323 set",
+              "text": "Ten tubes from one LSRII run in the UBC MICB 323 teaching lab: an unstained blank, a PI-only tube, five FMO controls and three mystery samples, A, B and C.",
+              "items": [
+                "CD45 APC: every leukocyte",
+                "CD3 Pacific Blue: T cells",
+                "CD4 PE and CD8 APC-Cy7: the T-cell subsets",
+                "B220 FITC: B cells",
+                "PI: dead cells"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "flow_conventional",
+          "title": "Conventional",
+          "kind": "track",
+          "description": "Go past hand gating: let clustering find populations, audit every gate against them, and analyse functional assays.",
+          "nodes": [
+            {
+              "id": "flow_course_4_analysis",
+              "title": "Population Analysis: Run & Validate",
+              "description": "Let UMAP and HDBSCAN independently cluster Sample C with zero manual gates, then prove the result out against your own hand-gating.",
+              "kind": "course",
+              "status": "ready",
+              "minutes": 55,
+              "requires": [],
+              "badge": "Population Analyst",
+              "badge_icon": "",
+              "module": "",
+              "code": "A1",
+              "short": "Population analysis",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v18h18\"/><ellipse cx=\"9.5\" cy=\"14.5\" rx=\"3.6\" ry=\"2.6\" transform=\"rotate(-30 9.5 14.5)\"/><ellipse cx=\"16.5\" cy=\"8\" rx=\"3.4\" ry=\"2.6\" transform=\"rotate(-30 16.5 8)\"/></svg>",
+              "details": [
+                {
+                  "kind": "goal",
+                  "text": "Let the data propose populations, then check them against the markers and your hand gates."
+                },
+                {
+                  "kind": "theory",
+                  "items": [
+                    "UMAP keeps neighbours, not distances: far apart on the map doesn't mean more different",
+                    "Density clustering (HDBSCAN), and why some cells are left as noise",
+                    "A cluster is a hypothesis until the markers and the gates back it"
+                  ]
+                },
+                {
+                  "kind": "skills",
+                  "items": [
+                    "UMAP and HDBSCAN on one sample",
+                    "Colouring the map by marker",
+                    "Comparing clusters with hand gates"
+                  ]
+                },
+                {
+                  "kind": "data",
+                  "text": "The MICB 323 set from Fundamentals, so the new tool meets tissue you already know."
+                }
+              ]
+            },
+            {
+              "id": "flow_course_5_sample_lens",
+              "title": "Sample Lens: Check Every Gate",
+              "description": "Hold your whole gating strategy up against A1's clusters: backgate every population (in a focus view built for it), find the cells no gate holds and turn them into real gates, read flags across samples, and catch a bad gate edge the moment you draw it.",
+              "kind": "course",
+              "status": "ready",
+              "minutes": 44,
+              "requires": [
+                "flow_course_4_analysis"
+              ],
+              "badge": "Gate Auditor",
+              "badge_icon": "",
+              "module": "",
+              "code": "A2",
+              "short": "Sample Lens",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m15.5 15.5 5.5 5.5\"/><circle cx=\"9\" cy=\"11.5\" r=\"1.1\" fill=\"#000\" stroke=\"none\"/><circle cx=\"12\" cy=\"9\" r=\"1.1\" fill=\"#000\" stroke=\"none\"/><circle cx=\"11.5\" cy=\"12.5\" r=\"1.1\" fill=\"#000\" stroke=\"none\"/></svg>",
+              "details": [
+                {
+                  "kind": "goal",
+                  "text": "Move between clusters and gates in both directions, and across samples."
+                },
+                {
+                  "kind": "theory",
+                  "items": [
+                    "Backgating: checking where a gate's cells sit upstream",
+                    "Cells no gate holds are a finding, not noise"
+                  ]
+                },
+                {
+                  "kind": "skills",
+                  "items": [
+                    "The Sample Lens",
+                    "Turning ungated cells into gates",
+                    "Flags across samples"
+                  ]
+                },
+                {
+                  "kind": "data",
+                  "text": "The MICB 323 set from Fundamentals, so the new tool meets tissue you already know."
+                }
+              ]
+            },
+            {
+              "id": "flow_course_clustering_methods",
+              "title": "Second Opinions: FlowSOM & PhenoGraph",
+              "description": "Run two more clustering methods on the cells UMAP clustered: read FlowSOM's tree and PhenoGraph's cluster graph, see how each chooses its grain, then ask the Sample Lens which findings the methods agree on.",
+              "kind": "course",
+              "status": "ready",
+              "minutes": 45,
+              "requires": [
+                "flow_course_5_sample_lens"
+              ],
+              "badge": "Second Opinion",
+              "badge_icon": "",
+              "module": "",
+              "code": "A3",
+              "short": "Second opinions",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v16M8 20h8M4 7h16\"/><path d=\"m4 7-2.5 6a2.5 2.5 0 0 0 5 0z\"/><path d=\"m20 7-2.5 6a2.5 2.5 0 0 0 5 0z\"/></svg>",
+              "details": [
+                {
+                  "kind": "goal",
+                  "text": "A population only one algorithm finds is a weak result."
+                },
+                {
+                  "kind": "theory",
+                  "items": [
+                    "FlowSOM: a self-organising map, then metaclusters",
+                    "PhenoGraph: a nearest-neighbour graph split into communities",
+                    "Resolution and neighbour count are your choices, and they set the grain"
+                  ]
+                },
+                {
+                  "kind": "skills",
+                  "items": [
+                    "FlowSOM and PhenoGraph",
+                    "Comparing methods on the same cells"
+                  ]
+                },
+                {
+                  "kind": "data",
+                  "text": "The MICB 323 set from Fundamentals, so the new tool meets tissue you already know."
+                }
+              ]
+            },
+            {
+              "id": "flow_course_6_reporting",
+              "title": "Derived Parameters, Statistics & Comparisons",
+              "description": "Build a per-cell B220 ÷ CD45 derived parameter, then use your A1 populations — the hand-gated B-cells and the UMAP-exported UMAP B Cells — to test whether they measure the same, with the Statistics table and charts and the Comparisons charts.",
+              "kind": "course",
+              "status": "ready",
+              "minutes": 35,
+              "requires": [
+                "flow_course_5_sample_lens"
+              ],
+              "badge": "Insight Reporter",
+              "badge_icon": "",
+              "module": "",
+              "code": "A4",
+              "short": "Stats & comparisons",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18\"/><path d=\"M6 21v-7M11 21V8M16 21v-10\"/><path d=\"m4 9 5-4 4 3 7-5\"/></svg>",
+              "details": [
+                {
+                  "kind": "goal",
+                  "text": "Turn populations into numbers a lab can use."
+                },
+                {
+                  "kind": "theory",
+                  "items": [
+                    "Derived parameters: a new value per cell, such as a ratio of two channels",
+                    "Median or mean on skewed data",
+                    "Why a comparison needs replicates"
+                  ]
+                },
+                {
+                  "kind": "skills",
+                  "items": [
+                    "A B220 ÷ CD45 derived parameter",
+                    "The Statistics table and charts",
+                    "Comparisons across samples"
+                  ]
+                },
+                {
+                  "kind": "data",
+                  "text": "The MICB 323 set from Fundamentals, so the new tool meets tissue you already know."
+                }
+              ]
+            },
+            {
+              "id": "flow_course_auto_gating",
+              "title": "Auto Gating: Let It Draw, Then Audit It",
+              "description": "Let Auto Gating build the whole hierarchy from your controls, then hold every gate it drew up against the Sample Lens and decide which ones you'd keep.",
+              "kind": "course",
+              "status": "planned",
+              "minutes": 40,
+              "requires": [],
+              "badge": "",
+              "badge_icon": "",
+              "module": "",
+              "code": "A5",
+              "short": "Auto Gating",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v18h18\"/><path d=\"m7 16 3-7 6 1 1 5-5 2z\"/><path d=\"M19 3v4M17 5h4\"/></svg>",
+              "details": [
+                {
+                  "kind": "goal",
+                  "text": "Treat an automatic gate like a junior analyst's work: check every one."
+                },
+                {
+                  "kind": "theory",
+                  "items": [
+                    "What a mixture model assumes about a population",
+                    "Where automatic gates fail: rare populations and continuous expression",
+                    "An audit trail: which gates you kept, changed or threw out, and why"
+                  ]
+                },
+                {
+                  "kind": "skills",
+                  "items": [
+                    "The Auto Gating tab end to end",
+                    "Auditing its gates in the Sample Lens"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "flow_course_functional_assays",
+              "title": "Functional Assays: Dividing or Dying?",
+              "description": "A cancer lab's knockdown slows its cells. Fit the cell cycle from DNA content and count divisions with CFSE to find out whether the cells stopped or died, and which gene is responsible.",
+              "kind": "course",
+              "status": "ready",
+              "minutes": 45,
+              "requires": [],
+              "badge": "Cell Cycle Analyst",
+              "badge_icon": "",
+              "module": "",
+              "code": "A6",
+              "short": "Dividing or dying?",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 12a8 8 0 1 1-3-6.2\"/><path d=\"M20 3.5V7h-3.5\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\" fill=\"#000\" stroke=\"none\"/></svg>",
+              "details": [
+                {
+                  "kind": "goal",
+                  "text": "Find out whether a knockdown stops cells dividing or kills them, from DNA content and a division dye."
+                },
+                {
+                  "kind": "story",
+                  "text": "A myeloma lab's IRE1 knockdown slows its cells. A second line loses XBP1, the message IRE1 cuts, instead. Fitting both tells the lab whether IRE1 acts through XBP1."
+                },
+                {
+                  "kind": "theory",
+                  "items": [
+                    "DNA content on a linear axis: G0/G1, S, G2/M at twice G1, and sub-G1",
+                    "Doublets gated on the DNA dye's own pulse: two G1 nuclei look like one in G2/M",
+                    "What a fit can't say: S and G2/M without a G2/M peak, and poor-fit warnings",
+                    "Sub-G1 is dying cells and debris, not a phase of the cycle",
+                    "Division dyes halve with each division; the undivided control sets generation 0"
+                  ]
+                },
+                {
+                  "kind": "skills",
+                  "items": [
+                    "Groups from a file keyword, to keep two experiments apart",
+                    "The Analyses tab: Cell Cycle and Proliferation fits"
+                  ]
+                },
+                {
+                  "kind": "data",
+                  "items": [
+                    "AMO1 myeloma cells with IRE1 or XBP1 knocked down: PI after 0-72 h of Dox, and CFSE at 12-48 h (Zuazo-Gaztelu et al. 2025, Zenodo 14928071, CC BY 4.0)"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "text": "Cytokine combinations wait for an openly licensed stimulated and unstimulated run."
+                }
+              ]
+            },
+            {
+              "id": "flow_challenge_who_responded",
+              "title": "Who Responded?",
+              "description": "An intracellular cytokine run, labels lost. Which tubes were stimulated, and which cytokine combination grew the most over background?",
+              "kind": "challenge",
+              "status": "planned",
+              "minutes": 25,
+              "requires": [
+                "flow_course_functional_assays"
+              ],
+              "badge": "",
+              "badge_icon": "",
+              "module": "",
+              "code": "AX1",
+              "short": "Who responded?",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"12\" width=\"4\" height=\"9\" rx=\"1\"/><rect x=\"10\" y=\"12\" width=\"4\" height=\"9\" rx=\"1\"/><rect x=\"17\" y=\"5\" width=\"4\" height=\"16\" rx=\"1\"/><path d=\"m17 3 2-2 2 2\"/></svg>",
+              "details": [
+                {
+                  "kind": "question",
+                  "text": "Which tubes were stimulated, and which cytokine combination grew the most over background?"
+                },
+                {
+                  "kind": "data",
+                  "text": "Still being chosen: it needs an openly licensed stimulation run."
+                }
+              ]
+            },
+            {
+              "id": "flow_challenge_cell_cycle",
+              "title": "Where Did the Cycle Stop?",
+              "description": "Cells treated several ways and stained for DNA. Which treatment holds cells in which phase, and does any of them push cells into sub-G1?",
+              "kind": "challenge",
+              "status": "planned",
+              "minutes": 25,
+              "requires": [
+                "flow_course_functional_assays"
+              ],
+              "badge": "",
+              "badge_icon": "",
+              "module": "",
+              "code": "AX2",
+              "short": "Cell cycle",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 12a8 8 0 1 1-3-6.2\"/><path d=\"M20 3.5V7h-3.5\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\" fill=\"#000\" stroke=\"none\"/></svg>",
+              "details": [
+                {
+                  "kind": "question",
+                  "text": "Which treatment stops the cycle, which kills, and which does both?"
+                },
+                {
+                  "kind": "data",
+                  "text": "U-87MG glioma cells under temozolomide, azithromycin and doxycycline, alone and together, with PI and Annexin V (Mendeley d4r5h95356, CC BY 4.0). A6 never shows it."
+                }
+              ]
+            },
+            {
+              "id": "flow_challenge_ungated_population",
+              "title": "The Population Nobody Gated",
+              "description": "Cluster a sample you haven't analysed with any method you like, find the cluster no gate holds, make it a gate and say what it is.",
+              "kind": "challenge",
+              "status": "planned",
+              "minutes": 25,
+              "requires": [
+                "flow_course_clustering_methods"
+              ],
+              "badge": "",
+              "badge_icon": "",
+              "module": "",
+              "code": "AX3",
+              "short": "Hidden population",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v18h18\"/><circle cx=\"7.5\" cy=\"16\" r=\"1.3\" fill=\"#000\" stroke=\"none\"/><circle cx=\"9.5\" cy=\"14.5\" r=\"1.3\" fill=\"#000\" stroke=\"none\"/><circle cx=\"8\" cy=\"13\" r=\"1.3\" fill=\"#000\" stroke=\"none\"/><circle cx=\"15.5\" cy=\"9\" r=\"4.5\" stroke-dasharray=\"2.4 2.3\"/></svg>",
+              "details": [
+                {
+                  "kind": "question",
+                  "text": "Which population did no gate catch, and what is it?"
+                },
+                {
+                  "kind": "data",
+                  "text": "A MICB 323 sample the courses never clustered."
+                }
+              ]
+            },
+            {
+              "id": "flow_challenge_report_it",
+              "title": "Report It",
+              "description": "Your PI wants the CD4:CD8 ratio across every sample by tonight: one figure and one statistics export, ready to send.",
+              "kind": "challenge",
+              "status": "planned",
+              "minutes": 20,
+              "requires": [
+                "flow_course_6_reporting"
+              ],
+              "badge": "",
+              "badge_icon": "",
+              "module": "",
+              "code": "AX4",
+              "short": "Report it",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 3 10 14\"/><path d=\"m21 3-7 18-4-7-7-4z\"/></svg>",
+              "details": [
+                {
+                  "kind": "question",
+                  "text": "What is the CD4:CD8 ratio in each sample, as a figure and a table?"
+                },
+                {
+                  "kind": "data",
+                  "text": "The MICB 323 set."
+                }
+              ]
+            }
+          ],
+          "requires": [
+            "flow_trunk"
+          ],
+          "complete_when": {
+            "count": null,
+            "items": [
+              "flow_course_4_analysis",
+              "flow_course_5_sample_lens",
+              "flow_course_clustering_methods",
+              "flow_course_6_reporting",
+              {
+                "count": 1,
+                "items": [
+                  "flow_course_auto_gating",
+                  "flow_course_functional_assays"
+                ]
+              },
+              {
+                "count": 3,
+                "items": [
+                  "flow_challenge_who_responded",
+                  "flow_challenge_cell_cycle",
+                  "flow_challenge_ungated_population",
+                  "flow_challenge_report_it"
+                ]
+              }
+            ]
+          },
+          "badge": "Conventional Specialist",
+          "badge_icon": "",
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v18h18\"/><circle cx=\"8\" cy=\"15\" r=\"1.3\" fill=\"#000\" stroke=\"none\"/><circle cx=\"10\" cy=\"13\" r=\"1.3\" fill=\"#000\" stroke=\"none\"/><circle cx=\"9\" cy=\"16.5\" r=\"1.3\" fill=\"#000\" stroke=\"none\"/><circle cx=\"15\" cy=\"8\" r=\"1.3\" fill=\"#000\" stroke=\"none\"/><circle cx=\"17\" cy=\"9.5\" r=\"1.3\" fill=\"#000\" stroke=\"none\"/><circle cx=\"16\" cy=\"6.5\" r=\"1.3\" fill=\"#000\" stroke=\"none\"/><circle cx=\"18\" cy=\"6.5\" r=\"1.3\" fill=\"#000\" stroke=\"none\"/></svg>",
+          "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 8 V148 H312\"/><circle cx=\"122.1\" cy=\"95.6\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"116.3\" cy=\"95.6\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"86\" cy=\"122.9\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"135\" cy=\"96.7\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"141.1\" cy=\"90.3\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"99.3\" cy=\"105\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"127.3\" cy=\"117.1\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"113.2\" cy=\"112.2\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"123.7\" cy=\"128.3\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"144.2\" cy=\"109.4\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"57\" cy=\"107.2\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"83.6\" cy=\"99.3\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"149.5\" cy=\"112.5\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"137\" cy=\"94.9\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"97.1\" cy=\"118.8\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"98\" cy=\"111.2\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"91.9\" cy=\"111.9\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"87.5\" cy=\"117.1\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"90.5\" cy=\"106.1\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"134.9\" cy=\"86.4\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"105.1\" cy=\"99.9\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"112.9\" cy=\"107.1\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"83.6\" cy=\"117.1\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"102.5\" cy=\"88.9\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"42.6\" cy=\"112.1\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"104.8\" cy=\"102\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"99.2\" cy=\"117\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"91.2\" cy=\"101.8\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"142\" cy=\"110.6\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"110.5\" cy=\"122.8\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"125.6\" cy=\"113.8\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"123.6\" cy=\"123.6\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"80.4\" cy=\"118.5\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"161.5\" cy=\"101.8\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"42.7\" cy=\"116.1\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"142.2\" cy=\"109.1\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"132.4\" cy=\"123.2\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"74.7\" cy=\"102.8\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"78.5\" cy=\"116.2\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"80.8\" cy=\"96.4\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"121.8\" cy=\"101.4\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"130.1\" cy=\"104.3\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"109.7\" cy=\"139\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"90.9\" cy=\"106\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"108.9\" cy=\"128.9\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"48.6\" cy=\"99.5\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"117.7\" cy=\"98.6\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"134.9\" cy=\"131.4\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"92.9\" cy=\"87.7\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"106.3\" cy=\"109.5\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"87.6\" cy=\"97\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"113.1\" cy=\"133.3\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"203.3\" cy=\"62.2\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"214.3\" cy=\"48.8\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"227.8\" cy=\"49.5\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"258.5\" cy=\"24.8\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"194.9\" cy=\"54.6\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"206.1\" cy=\"61.9\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"235.8\" cy=\"50.5\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"201.1\" cy=\"43.8\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"202.9\" cy=\"53.8\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"230.9\" cy=\"54.5\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"243.2\" cy=\"32.7\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"171.2\" cy=\"52.7\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"266.5\" cy=\"34.4\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"217.8\" cy=\"39.5\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"261.7\" cy=\"54\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"228.8\" cy=\"35.7\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"172.6\" cy=\"55.8\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"190.2\" cy=\"50.2\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"239.8\" cy=\"27.3\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"268.2\" cy=\"54.7\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"216.6\" cy=\"74.6\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"267.6\" cy=\"65.2\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"139.2\" cy=\"37.3\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"259.2\" cy=\"45.8\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"241.1\" cy=\"75.5\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"220.2\" cy=\"49.5\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"250.4\" cy=\"60.7\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"248.7\" cy=\"45.8\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"243.4\" cy=\"77\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"211.4\" cy=\"40.5\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"278.4\" cy=\"64\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"193.7\" cy=\"63.3\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"199.5\" cy=\"47\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"269.7\" cy=\"66.6\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"226.1\" cy=\"54.7\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"220.1\" cy=\"39.1\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"240.4\" cy=\"37.6\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"200.7\" cy=\"102.4\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"246.2\" cy=\"72.5\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"224.3\" cy=\"16.1\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"297.7\" cy=\"33.5\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"263.9\" cy=\"49.7\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"239.5\" cy=\"56.1\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"195.8\" cy=\"30.2\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"201.9\" cy=\"36.7\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"233.3\" cy=\"33.8\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"256.8\" cy=\"63\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"162.3\" cy=\"72\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"250\" cy=\"68.7\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"315.4\" cy=\"77.5\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"185.1\" cy=\"49.8\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"198.5\" cy=\"27.3\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"260.1\" cy=\"45.6\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"281.8\" cy=\"54.4\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"224.6\" cy=\"57.8\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"154.6\" cy=\"61.4\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"201.6\" cy=\"92.7\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"191.1\" cy=\"52.5\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"258.1\" cy=\"46.6\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"215.5\" cy=\"80.7\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"58.7\" cy=\"40.2\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"82.2\" cy=\"31.4\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"69\" cy=\"46.1\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"56.3\" cy=\"42.9\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"71.9\" cy=\"45.8\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"66.5\" cy=\"37.1\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"73\" cy=\"37.3\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"68.9\" cy=\"28.3\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"57.6\" cy=\"24.6\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><circle cx=\"80.8\" cy=\"27.5\" r=\"1.8\" fill=\"#000\" stroke=\"none\"/><path d=\"M178 30 L226 18 L272 34 L276 76 L232 90 L186 76 L178 30\"/></svg>",
+          "details": [
+            {
+              "kind": "question",
+              "text": "What did the treatment actually do to these cells?"
+            },
+            {
+              "kind": "story",
+              "text": "Two requests. A cancer lab asks whether its knockdown stops cells dividing or kills them. Another lab asks what its hand gating missed. You learn each tool on tissue you already know, then the challenges test it on data you haven't seen."
+            }
+          ]
+        },
+        {
+          "id": "flow_spectral",
+          "title": "Spectral",
+          "kind": "track",
+          "description": "From compensation to unmixing: signatures across every detector, checking them before you trust them, and the autofluorescence that tissue brings.",
+          "nodes": [
+            {
+              "id": "flow_course_spectral_basics",
+              "title": "More Detectors Than Dyes",
+              "description": "A 26-dye tumour panel on 64 detectors. See each dye's signature across every detector, why compensation is the square case of unmixing, and unmix your first sample.",
+              "kind": "course",
+              "status": "ready",
+              "minutes": 45,
+              "requires": [],
+              "badge": "Spectrum Reader",
+              "badge_icon": "",
+              "module": "",
+              "code": "B1",
+              "short": "Unmixing basics",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18\"/><path d=\"M4.5 21v-3M7.5 21v-7M10.5 21V6M13.5 21V9M16.5 21v-6M19.5 21v-2\"/></svg>",
+              "details": [
+                {
+                  "kind": "goal",
+                  "text": "See a dye as a whole spectrum, and unmixing as compensation's big brother."
+                },
+                {
+                  "kind": "theory",
+                  "items": [
+                    "A dye has a signature across every detector, not one peak channel",
+                    "Compensation is the square case of unmixing",
+                    "Reference controls: beads or cells, and the negative that matches them",
+                    "Autofluorescence is one more signature",
+                    "Why spectra that look alike are a problem"
+                  ]
+                },
+                {
+                  "kind": "skills",
+                  "items": [
+                    "Building signatures from single stains",
+                    "A first unmix with the defaults"
+                  ]
+                },
+                {
+                  "kind": "data",
+                  "text": "One tongue tumour, stained and unstained, with its 25 bead references and the viability dye on cells, cut down by events (Petti et al., Zenodo 23265727, CC BY 4.0)."
+                }
+              ]
+            },
+            {
+              "id": "flow_course_spectral_checks",
+              "title": "Check Before You Trust",
+              "description": "One wrong signature costs more than any solver choice. Check every signature, pick a solver and know why, then review the unmix for false spread.",
+              "kind": "course",
+              "status": "planned",
+              "minutes": 45,
+              "requires": [
+                "flow_course_spectral_basics"
+              ],
+              "badge": "",
+              "badge_icon": "",
+              "module": "",
+              "code": "B2",
+              "short": "Check signatures",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 17c2.5 0 3-9 5.5-9S10 17 12 17\"/><path d=\"m14 13 3 3 5-6\"/></svg>",
+              "details": [
+                {
+                  "kind": "goal",
+                  "text": "Catch a bad control before it becomes a fake population."
+                },
+                {
+                  "kind": "theory",
+                  "items": [
+                    "One wrong spectrum costs more than any choice of solver",
+                    "Weighted or ordinary least squares, and when each fits",
+                    "Reading an unmix: false spread on N×N plots, and the pair check"
+                  ]
+                },
+                {
+                  "kind": "skills",
+                  "items": [
+                    "Signature checks",
+                    "Choosing the solver",
+                    "The review step"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "flow_course_spectral_negatives",
+              "title": "Honest Negatives: Autofluorescence and FMOs",
+              "description": "Tumour tissue glows. See which dye the glow hides in, narrow wide FMO gates with a guarded fix, then gate immune, T and myeloid cells in three tumours.",
+              "kind": "course",
+              "status": "ready",
+              "minutes": 50,
+              "requires": [
+                "flow_course_spectral_basics"
+              ],
+              "badge": "Negative Thinker",
+              "badge_icon": "",
+              "module": "",
+              "code": "B3",
+              "short": "Honest negatives",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8\"/></svg>",
+              "details": [
+                {
+                  "kind": "goal",
+                  "text": "Get the negative boundary right in a tissue that glows."
+                },
+                {
+                  "kind": "theory",
+                  "items": [
+                    "Why tumour tissue is autofluorescent",
+                    "One autofluorescence spectrum or a learned model of it, and when each helps",
+                    "FMOs in a spectral panel, and the guard on the FMO fix"
+                  ]
+                },
+                {
+                  "kind": "skills",
+                  "items": [
+                    "Autofluorescence extraction",
+                    "FMO-guided gates",
+                    "Immune, T-cell and myeloid gates on three tumours"
+                  ]
+                },
+                {
+                  "kind": "data",
+                  "text": "B1's tumour, two more tumours and seven tumour FMO controls, cut down by events (Petti et al., Zenodo 23265727, CC BY 4.0)."
+                },
+                {
+                  "kind": "story",
+                  "text": "Ends with the track's answer, in your own Statistics table."
+                }
+              ]
+            },
+            {
+              "id": "flow_challenge_broken_control",
+              "title": "The Broken Control",
+              "description": "One single-stain control in this set has a wrong signature. Find it, and say what went wrong with it.",
+              "kind": "challenge",
+              "status": "planned",
+              "minutes": 20,
+              "requires": [
+                "flow_course_spectral_checks"
+              ],
+              "badge": "",
+              "badge_icon": "",
+              "module": "",
+              "code": "BX1",
+              "short": "Broken control",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 2h6M10 2v13.5a2 2 0 0 0 4 0V2\"/><path d=\"m16 8 3 2-3 2 3 2\"/><path d=\"M10 10h4\"/></svg>",
+              "details": [
+                {
+                  "kind": "question",
+                  "text": "Which reference control is bad, and what is wrong with it?"
+                },
+                {
+                  "kind": "data",
+                  "text": "Reference controls from a 42-colour mouse panel built to be hard to unmix, whose authors documented what went wrong (AutoSpectral, Burton, Dooley & Liston; Mendeley y2zp5xx2hg, CC BY 4.0)."
+                }
+              ]
+            },
+            {
+              "id": "flow_challenge_unmix_yourself",
+              "title": "Unmix It Yourself",
+              "description": "A tumour you haven't seen, no guidance: unmix it from its own controls, gate the immune cells and report how many of the live cells they are.",
+              "kind": "challenge",
+              "status": "planned",
+              "minutes": 35,
+              "requires": [
+                "flow_course_spectral_negatives"
+              ],
+              "badge": "",
+              "badge_icon": "",
+              "module": "",
+              "code": "BX2",
+              "short": "Unmix it yourself",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12h7\"/><path d=\"M10 12c3 0 4-6 8-6h3M10 12h11M10 12c3 0 4 6 8 6h3\"/></svg>",
+              "details": [
+                {
+                  "kind": "question",
+                  "text": "In a tumour you haven't seen, what share of live cells are immune cells?"
+                },
+                {
+                  "kind": "data",
+                  "text": "A tumour from the Petti set that the courses never use."
+                }
+              ]
+            },
+            {
+              "id": "flow_challenge_dont_unmix_twice",
+              "title": "Don't Unmix Twice",
+              "description": "Some of these files were already unmixed by the cytometer. Which ones, and what should happen to each?",
+              "kind": "challenge",
+              "status": "planned",
+              "minutes": 15,
+              "requires": [
+                "flow_course_spectral_basics"
+              ],
+              "badge": "",
+              "badge_icon": "",
+              "module": "",
+              "code": "BX3",
+              "short": "Unmix twice?",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 9h5c3 0 3-4 6-4M7 9c3 0 3 4 6 4\"/><path d=\"M11 17h5c3 0 3-4 6-4M16 17c3 0 3 4 6 4\"/></svg>",
+              "details": [
+                {
+                  "kind": "question",
+                  "text": "Which of these files are already unmixed, and must be left alone?"
+                },
+                {
+                  "kind": "data",
+                  "text": "An earlier, already-unmixed release of the Petti set (Zenodo 17568671, CC BY 4.0) mixed in with raw files."
+                }
+              ]
+            },
+            {
+              "id": "flow_challenge_two_greens",
+              "title": "Two Greens",
+              "description": "Four fluorescent proteins on a spectral cytometer. Which two can't be told apart in one channel, and can unmixing separate them?",
+              "kind": "challenge",
+              "status": "planned",
+              "minutes": 20,
+              "requires": [
+                "flow_course_spectral_checks"
+              ],
+              "badge": "",
+              "badge_icon": "",
+              "module": "",
+              "code": "BX4",
+              "short": "Two greens",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"12\" r=\"6\"/><circle cx=\"15\" cy=\"12\" r=\"6\"/></svg>",
+              "details": [
+                {
+                  "kind": "question",
+                  "text": "Can one conventional channel tell GFP from YFP? Can unmixing?"
+                },
+                {
+                  "kind": "data",
+                  "text": "C. elegans carrying GFP, YFP, mCherry and mKO2, with a control strain for each (CELeidoscope, Zenodo 19221995, CC BY 4.0)."
+                }
+              ]
+            }
+          ],
+          "requires": [
+            "flow_trunk"
+          ],
+          "complete_when": {
+            "count": null,
+            "items": [
+              "flow_course_spectral_basics",
+              "flow_course_spectral_checks",
+              "flow_course_spectral_negatives",
+              "flow_challenge_broken_control",
+              "flow_challenge_unmix_yourself",
+              {
+                "count": 1,
+                "items": [
+                  "flow_challenge_dont_unmix_twice",
+                  "flow_challenge_two_greens"
+                ]
+              }
+            ]
+          },
+          "badge": "Spectral Specialist",
+          "badge_icon": "",
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 18a9 9 0 0 1 18 0\"/><path d=\"M6.5 18a5.5 5.5 0 0 1 11 0\"/><path d=\"M10 18a2 2 0 0 1 4 0\"/></svg>",
+          "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 148 H312\"/><path d=\"M12 148 v6\"/><path d=\"M21 148 v6\"/><path d=\"M30 148 v6\"/><path d=\"M39 148 v6\"/><path d=\"M48 148 v6\"/><path d=\"M57 148 v6\"/><path d=\"M66 148 v6\"/><path d=\"M75 148 v6\"/><path d=\"M84 148 v6\"/><path d=\"M93 148 v6\"/><path d=\"M102 148 v6\"/><path d=\"M111 148 v6\"/><path d=\"M120 148 v6\"/><path d=\"M129 148 v6\"/><path d=\"M138 148 v6\"/><path d=\"M147 148 v6\"/><path d=\"M156 148 v6\"/><path d=\"M165 148 v6\"/><path d=\"M174 148 v6\"/><path d=\"M183 148 v6\"/><path d=\"M192 148 v6\"/><path d=\"M201 148 v6\"/><path d=\"M210 148 v6\"/><path d=\"M219 148 v6\"/><path d=\"M228 148 v6\"/><path d=\"M237 148 v6\"/><path d=\"M246 148 v6\"/><path d=\"M255 148 v6\"/><path d=\"M264 148 v6\"/><path d=\"M273 148 v6\"/><path d=\"M282 148 v6\"/><path d=\"M291 148 v6\"/><path d=\"M300 148 v6\"/><path d=\"M309 148 v6\"/><path d=\"M8 145.9 L14 143.7 L20 139.7 L26 133.1 L32 123.3 L38 109.8 L44 93.3 L50 75.2 L56 58.2 L62 45 L68 38.5 L74 39.8 L80 48.8 L86 63.6 L92 81.3 L98 99.1 L104 114.7 L110 126.9 L116 135.6 L122 141.3 L128 144.6 L134 146.4 L140 147.3 L146 147.7 L152 147.9 L158 148 L164 148 L170 148 L176 148 L182 148 L188 148 L194 148 L200 148 L206 148 L212 148 L218 148 L224 148 L230 148 L236 148 L242 148 L248 148 L254 148 L260 148 L266 148 L272 148 L278 148 L284 148 L290 148 L296 148 L302 148 L308 148\"/><path d=\"M8 147.9 L14 147.8 L20 147.7 L26 147.4 L32 146.9 L38 146.1 L44 144.8 L50 142.7 L56 139.8 L62 135.7 L68 130.2 L74 123.3 L80 115.1 L86 105.9 L92 96.2 L98 86.9 L104 78.6 L110 72.3 L116 68.7 L122 68.2 L128 70.8 L134 76.3 L140 83.9 L146 93 L152 102.7 L158 112.1 L164 120.7 L170 128.1 L176 134 L182 138.5 L188 141.9 L194 144.2 L200 145.7 L206 146.7 L212 147.3 L218 147.6 L224 147.8 L230 147.9 L236 148 L242 148 L248 148 L254 148 L260 148 L266 148 L272 148 L278 148 L284 148 L290 148 L296 148 L302 148 L308 148\"/><path d=\"M8 148 L14 148 L20 148 L26 148 L32 148 L38 148 L44 148 L50 148 L56 148 L62 148 L68 148 L74 148 L80 147.9 L86 147.9 L92 147.7 L98 147.3 L104 146.4 L110 144.7 L116 141.8 L122 136.8 L128 129.2 L134 118.3 L140 103.8 L146 86.3 L152 67.1 L158 48.4 L164 32.8 L170 22.7 L176 20.1 L182 25.3 L188 37.5 L194 54.4 L200 73.6 L206 92.4 L212 109 L218 122.3 L224 132.1 L230 138.7 L236 142.9 L242 145.4 L248 146.7 L254 147.4 L260 147.8 L266 147.9 L272 148 L278 148 L284 148 L290 148 L296 148 L302 148 L308 148\"/><path d=\"M8 148 L14 148 L20 148 L26 148 L32 148 L38 148 L44 148 L50 148 L56 148 L62 148 L68 148 L74 148 L80 148 L86 148 L92 148 L98 147.9 L104 147.8 L110 147.7 L116 147.4 L122 147 L128 146.4 L134 145.4 L140 143.8 L146 141.6 L152 138.5 L158 134.4 L164 129 L170 122.3 L176 114.4 L182 105.3 L188 95.5 L194 85.3 L200 75.5 L206 66.7 L212 59.7 L218 55 L224 53 L230 54 L236 57.8 L242 64.2 L248 72.4 L254 82 L260 92.1 L266 102.1 L272 111.5 L278 119.8 L284 126.9 L290 132.7 L296 137.3 L302 140.7 L308 143.2\"/><path d=\"M8 148 L14 148 L20 148 L26 148 L32 148 L38 148 L44 148 L50 148 L56 148 L62 148 L68 148 L74 148 L80 148 L86 148 L92 148 L98 148 L104 148 L110 148 L116 148 L122 148 L128 148 L134 148 L140 148 L146 148 L152 148 L158 148 L164 148 L170 148 L176 148 L182 148 L188 148 L194 147.9 L200 147.8 L206 147.6 L212 147 L218 145.6 L224 143 L230 138.5 L236 131.5 L242 121.7 L248 109.8 L254 97.2 L260 86.2 L266 79.4 L272 78.3 L278 83.4 L284 93.2 L290 105.5 L296 117.9 L302 128.5 L308 136.5\"/></svg>",
+          "details": [
+            {
+              "kind": "question",
+              "text": "What is really infiltrating this tumour, compared with its lymph node?"
+            },
+            {
+              "kind": "story",
+              "text": "A tumour-immunology lab sends a 26-colour panel. One bad reference control, or autofluorescence left in, would invent populations that aren't there, so you check everything before you trust it."
+            },
+            {
+              "kind": "data",
+              "text": "Mouse tongue tumours and their draining lymph nodes, 26 colours on a five-laser spectral cytometer, with unstained cells, 25 FMOs per tissue and bead references (Petti et al., Zenodo 23265727, CC BY 4.0). The courses use a smaller copy."
+            }
+          ]
+        },
+        {
+          "id": "flow_reporter",
+          "title": "Reporters (synbio)",
+          "kind": "track",
+          "description": "Flow as synthetic biologists use it: reading what a genetic circuit does, one cell at a time, with derived parameters that take the noise out.",
+          "nodes": [
+            {
+              "id": "flow_course_reporter_basics",
+              "title": "Reading a Reporter",
+              "description": "Gate microbes near the noise floor, set the autofluorescence baseline, and learn when a reporter's median is the honest number and when % positive is.",
+              "kind": "course",
+              "status": "ready",
+              "minutes": 40,
+              "requires": [],
+              "badge": "Reporter Reader",
+              "badge_icon": "",
+              "module": "",
+              "code": "C1",
+              "short": "Reading reporters",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"8\" rx=\"4\"/><circle cx=\"9\" cy=\"15\" r=\"1.6\" fill=\"#000\" stroke=\"none\"/><path d=\"M12 3v4M6 4.5l1.8 3M18 4.5l-1.8 3\"/></svg>",
+              "details": [
+                {
+                  "kind": "goal",
+                  "text": "Measure a microbe's reporter honestly, from the noise floor up."
+                },
+                {
+                  "kind": "theory",
+                  "items": [
+                    "Bacteria sit near the scatter noise floor: telling cells from debris",
+                    "The non-fluorescent strain sets the autofluorescence floor",
+                    "Graded and bimodal responses",
+                    "Median, % positive and the 'on' level answer different questions"
+                  ]
+                },
+                {
+                  "kind": "skills",
+                  "items": [
+                    "Log-scatter and singlet gates for microbes",
+                    "Histogram overlays",
+                    "Statistics: median and % positive"
+                  ]
+                },
+                {
+                  "kind": "story",
+                  "text": "Before trusting its own sensor, a student team measures the iGEM InterLab promoters, and finds the strongest one splits its cells into on and off."
+                },
+                {
+                  "kind": "data",
+                  "text": "E. coli with no GFP and three promoter strengths, three wells each (FlopR, Robinson, Fedorec et al. 2020, Zenodo 3977408, CC BY 4.0)."
+                }
+              ]
+            },
+            {
+              "id": "flow_course_reporter_derived",
+              "title": "Derived Parameters for Circuits",
+              "description": "Test a common correction instead of trusting it: read a reporter's slope against cell size, build a ratio and a formula of your own, and see from the CVs how much of the spread is size.",
+              "kind": "course",
+              "status": "ready",
+              "minutes": 40,
+              "requires": [
+                "flow_course_reporter_basics"
+              ],
+              "badge": "Signal Sharpener",
+              "badge_icon": "",
+              "module": "",
+              "code": "C2",
+              "short": "Derived parameters",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h16\"/><circle cx=\"12\" cy=\"6\" r=\"2.5\"/><rect x=\"9.5\" y=\"15.5\" width=\"5\" height=\"5\" rx=\"1\"/></svg>",
+              "details": [
+                {
+                  "kind": "story",
+                  "text": "A labmate says to divide GFP by side scatter to take out cell size. Before the student team takes the advice, it tests it on C1's pMed wells."
+                },
+                {
+                  "kind": "goal",
+                  "text": "Check whether a correction helps before using it: read the slope, then divide by just enough."
+                },
+                {
+                  "kind": "theory",
+                  "items": [
+                    "Amount, not concentration: a bigger cell holds more GFP",
+                    "Reading a slope on log × log: 1 is in proportion, 0 is no link",
+                    "Why GFP ÷ SSC overcorrects when the slope is under 1, and dividing by just enough",
+                    "A ratio carries the noise of both its parts",
+                    "Cell-to-cell noise is real biology, and size explains little of it"
+                  ]
+                },
+                {
+                  "kind": "skills",
+                  "items": [
+                    "Derived parameters: the ratio template and a custom formula with a power",
+                    "Plotting a derived parameter",
+                    "CV statistics on real and derived channels"
+                  ]
+                },
+                {
+                  "kind": "data",
+                  "text": "C1's files: E. coli with no GFP and three promoter strengths, three wells each (FlopR, Robinson, Fedorec et al. 2020, Zenodo 3977408, CC BY 4.0)."
+                }
+              ]
+            },
+            {
+              "id": "flow_course_reporter_induction",
+              "title": "Induction Series",
+              "description": "One strain, a range of inducer doses on a plate. Fill the design from the plate layout, then chart the response: leakiness, fold change and dynamic range.",
+              "kind": "course",
+              "status": "ready",
+              "minutes": 45,
+              "requires": [
+                "flow_course_reporter_derived"
+              ],
+              "badge": "Dose Responder",
+              "badge_icon": "",
+              "module": "",
+              "code": "C3",
+              "short": "Induction series",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v18h18\"/><path d=\"M6 18c4 0 4-1 6-5s3-6 8-6\"/><circle cx=\"6\" cy=\"18\" r=\"1.1\" fill=\"#000\" stroke=\"none\"/><circle cx=\"9.5\" cy=\"16.6\" r=\"1.1\" fill=\"#000\" stroke=\"none\"/><circle cx=\"12\" cy=\"13\" r=\"1.1\" fill=\"#000\" stroke=\"none\"/><circle cx=\"15\" cy=\"9\" r=\"1.1\" fill=\"#000\" stroke=\"none\"/><circle cx=\"19\" cy=\"7.2\" r=\"1.1\" fill=\"#000\" stroke=\"none\"/></svg>",
+              "details": [
+                {
+                  "kind": "story",
+                  "text": "Before building on a published inducible plasmid, the student team tests it: ten IPTG doses on three days, beside the same cells with no GFP."
+                },
+                {
+                  "kind": "goal",
+                  "text": "Read a dose response honestly: dimmer or switch, leakiness, fold change, half-way."
+                },
+                {
+                  "kind": "theory",
+                  "items": [
+                    "How the lac repressor and IPTG make a dial",
+                    "Dimmer (one peak that slides) or switch (two peaks)",
+                    "Leakiness, measured against the autofluorescence floor",
+                    "Fold change with the floor taken out, and the half-way dose (EC50)",
+                    "Why doses step by multiplying, and why days are repeats"
+                  ]
+                },
+                {
+                  "kind": "skills",
+                  "items": [
+                    "Experiment Design filled from the file names",
+                    "One gate checked across three days",
+                    "Histogram overlay of a dose series",
+                    "Medians across 33 tubes, exported with their design"
+                  ]
+                },
+                {
+                  "kind": "data",
+                  "text": "E. coli with GFP under the lac repressor (pJS102) at ten IPTG doses and a strain with no GFP, on three days (Silva, Lopes, Grilo & Hensel 2019, Zenodo 2671633, MIT)."
+                }
+              ]
+            },
+            {
+              "id": "flow_course_reporter_spectra",
+              "title": "Fluorescent Proteins on a Spectral Cytometer",
+              "description": "An elective that joins two tracks: why GFP and YFP clash in one channel, and how their full signatures separate them.",
+              "kind": "course",
+              "status": "planned",
+              "minutes": 30,
+              "requires": [
+                "flow_course_reporter_basics",
+                "flow_course_spectral_basics"
+              ],
+              "badge": "",
+              "badge_icon": "",
+              "module": "",
+              "code": "C4",
+              "short": "Proteins, spectral",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"12\" cy=\"5\" rx=\"6\" ry=\"2.5\"/><path d=\"M6 5v14c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V5\"/><path d=\"M9.5 7.3v13.6M14.5 7.3v13.6\"/></svg>",
+              "details": [
+                {
+                  "kind": "goal",
+                  "text": "Separate fluorescent proteins by their whole signatures."
+                },
+                {
+                  "kind": "data",
+                  "text": "C. elegans carrying GFP, mCherry and mKO2 on a spectral cytometer (CELeidoscope, Zenodo 19221995, CC BY 4.0)."
+                }
+              ]
+            },
+            {
+              "id": "flow_challenge_is_it_on",
+              "title": "Is It On?",
+              "description": "Six strains, one reporter. Call each one off, graded or bimodal, and choose the number you'd report for it.",
+              "kind": "challenge",
+              "status": "planned",
+              "minutes": 20,
+              "requires": [
+                "flow_course_reporter_basics"
+              ],
+              "badge": "",
+              "badge_icon": "",
+              "module": "",
+              "code": "CX1",
+              "short": "Is it on?",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"7\" width=\"20\" height=\"10\" rx=\"5\"/><circle cx=\"17\" cy=\"12\" r=\"3\"/></svg>",
+              "details": [
+                {
+                  "kind": "question",
+                  "text": "Is each strain off, graded or bimodal, and which number would you report for it?"
+                },
+                {
+                  "kind": "data",
+                  "text": "An aTc titration of TetR circuits the courses never show (Hensel 2017, Zenodo 944156, CC BY 4.0)."
+                }
+              ]
+            },
+            {
+              "id": "flow_challenge_remove_the_noise",
+              "title": "Take Out the Noise",
+              "description": "This reporter rises with cell size. Build a derived parameter that doesn't.",
+              "kind": "challenge",
+              "status": "planned",
+              "minutes": 20,
+              "requires": [
+                "flow_course_reporter_derived"
+              ],
+              "badge": "",
+              "badge_icon": "",
+              "module": "",
+              "code": "CX2",
+              "short": "Take out noise",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 4h18l-7 8.5V19l-4 2v-8.5z\"/></svg>",
+              "details": [
+                {
+                  "kind": "question",
+                  "text": "Can you build a channel that no longer tracks cell size?"
+                },
+                {
+                  "kind": "data",
+                  "text": "The Hensel 2019 aTc series, which the courses leave out."
+                }
+              ]
+            },
+            {
+              "id": "flow_challenge_find_the_switch",
+              "title": "Where's the Switch?",
+              "description": "An induction series, no guidance. Which dose gives half the maximal response, and how leaky is the circuit with no inducer at all?",
+              "kind": "challenge",
+              "status": "planned",
+              "minutes": 30,
+              "requires": [
+                "flow_course_reporter_induction"
+              ],
+              "badge": "",
+              "badge_icon": "",
+              "module": "",
+              "code": "CX3",
+              "short": "Find the switch",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 19c6 0 6-14 12-14h6\"/><path d=\"M9 21V3\" stroke-dasharray=\"2 2.6\"/><circle cx=\"9\" cy=\"12\" r=\"2\" fill=\"#000\" stroke=\"none\"/></svg>",
+              "details": [
+                {
+                  "kind": "question",
+                  "text": "At what dose is the switch half on, and how leaky is it?"
+                },
+                {
+                  "kind": "data",
+                  "text": "One LacI circuit from the Phillips lab's dose-response study (Razo-Mejia et al. 2018, CaltechDATA D1.224, CC BY)."
+                }
+              ]
+            }
+          ],
+          "requires": [
+            "flow_trunk"
+          ],
+          "complete_when": {
+            "count": null,
+            "items": [
+              "flow_course_reporter_basics",
+              "flow_course_reporter_derived",
+              "flow_course_reporter_induction",
+              "flow_challenge_is_it_on",
+              "flow_challenge_find_the_switch",
+              {
+                "count": 1,
+                "items": [
+                  "flow_challenge_remove_the_noise",
+                  "flow_course_reporter_spectra"
+                ]
+              }
+            ]
+          },
+          "badge": "Reporter Specialist",
+          "badge_icon": "",
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18h6M10 21h4\"/><path d=\"M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z\"/></svg>",
+          "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"19.5\" y=\"33\" width=\"41\" height=\"14\" rx=\"7\" fill=\"#000\" transform=\"rotate(-44.5 40 40)\"/><path d=\"M68 40 L76 40\"/><path d=\"M59.8 54.1 L65.5 59.1\"/><path d=\"M40 60 L40 67\"/><path d=\"M20.2 54.1 L14.5 59.1\"/><path d=\"M12 40 L4 40\"/><path d=\"M20.2 25.9 L14.5 20.9\"/><path d=\"M40 20 L40 13\"/><path d=\"M59.8 25.9 L65.5 20.9\"/><rect x=\"89\" y=\"23\" width=\"42\" height=\"14\" rx=\"7\" transform=\"rotate(-3.7 110 30)\"/><rect x=\"170.1\" y=\"39\" width=\"39.9\" height=\"14\" rx=\"7\" transform=\"rotate(3.4 190 46)\"/><rect x=\"252.7\" y=\"27\" width=\"34.5\" height=\"14\" rx=\"7\" fill=\"#000\" transform=\"rotate(-8.8 270 34)\"/><path d=\"M298 34 L306 34\"/><path d=\"M289.8 48.1 L295.5 53.1\"/><path d=\"M270 54 L270 61\"/><path d=\"M250.2 48.1 L244.5 53.1\"/><path d=\"M242 34 L234 34\"/><path d=\"M250.2 19.9 L244.5 14.9\"/><path d=\"M270 14 L270 7\"/><path d=\"M289.8 19.9 L295.5 14.9\"/><rect x=\"41.6\" y=\"105\" width=\"36.8\" height=\"14\" rx=\"7\" transform=\"rotate(-32.4 60 112)\"/><rect x=\"118.3\" y=\"91\" width=\"43.4\" height=\"14\" rx=\"7\" transform=\"rotate(-3.9 140 98)\"/><rect x=\"198.7\" y=\"111\" width=\"42.7\" height=\"14\" rx=\"7\" fill=\"#000\" transform=\"rotate(-19.9 220 118)\"/><path d=\"M248 118 L256 118\"/><path d=\"M239.8 132.1 L245.5 137.1\"/><path d=\"M220 138 L220 145\"/><path d=\"M200.2 132.1 L194.5 137.1\"/><path d=\"M192 118 L184 118\"/><path d=\"M200.2 103.9 L194.5 98.9\"/><path d=\"M220 98 L220 91\"/><path d=\"M239.8 103.9 L245.5 98.9\"/><rect x=\"270.3\" y=\"97\" width=\"43.5\" height=\"14\" rx=\"7\" transform=\"rotate(-9.7 292 104)\"/><rect x=\"-2.8\" y=\"71\" width=\"37.6\" height=\"14\" rx=\"7\" transform=\"rotate(29.9 16 78)\"/><rect x=\"148.4\" y=\"135\" width=\"43.1\" height=\"14\" rx=\"7\" fill=\"#000\" transform=\"rotate(-2.8 170 142)\"/><path d=\"M198 142 L206 142\"/><path d=\"M189.8 156.1 L195.5 161.1\"/><path d=\"M170 162 L170 169\"/><path d=\"M150.2 156.1 L144.5 161.1\"/><path d=\"M142 142 L134 142\"/><path d=\"M150.2 127.9 L144.5 122.9\"/><path d=\"M170 122 L170 115\"/><path d=\"M189.8 127.9 L195.5 122.9\"/><rect x=\"228.3\" y=\"67\" width=\"43.4\" height=\"14\" rx=\"7\" transform=\"rotate(-17.2 250 74)\"/><rect x=\"77.8\" y=\"63\" width=\"36.4\" height=\"14\" rx=\"7\" transform=\"rotate(-30.5 96 70)\"/></svg>",
+          "details": [
+            {
+              "kind": "question",
+              "text": "Does our sensor switch on, at what dose, and is it a dimmer or an all-or-none switch?"
+            },
+            {
+              "kind": "story",
+              "text": "A student iGEM-style team has built a sensor. When 88 labs once measured the same constructs, their instruments disagreed until they calibrated, so you measure carefully from the noise floor up. Then a yeast collaborator's median triples while most of their cells stay off."
+            },
+            {
+              "kind": "data",
+              "items": [
+                "E. coli with a ladder of constitutive promoters, plus beads from four days (FlopR, Robinson, Fedorec et al. 2020, Zenodo 3977408, CC BY 4.0)",
+                "E. coli induction series on three days (Silva, Lopes, Grilo & Hensel 2019, Zenodo 2671633, MIT)",
+                "Yeast GAL1 reporter with all-or-none responses (Palme et al. 2021, Zenodo 5514346, CC0)",
+                "LacI dose-responses (Razo-Mejia et al. 2018, CaltechDATA D1.224, CC BY)"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "flow_capstone",
+          "title": "Capstone",
+          "kind": "capstone",
+          "description": "One case that needs all three tracks.",
+          "nodes": [
+            {
+              "id": "flow_challenge_collaborators_files",
+              "title": "The Collaborator's Files",
+              "description": "A collaborator sends a spectral panel run on reporter mice and on wild-type mice, and one population looks wrong in the reporter mice. Unmix it, gate it, measure the reporter, find out why, and send them a clean result.",
+              "kind": "challenge",
+              "status": "planned",
+              "minutes": 60,
+              "requires": [],
+              "badge": "",
+              "badge_icon": "",
+              "module": "",
+              "code": "CAP",
+              "short": "The final case",
+              "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6.5A1.5 1.5 0 0 1 4.5 5h4l2 2.5h9A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z\"/><path d=\"m9 14 2 2 4-4\"/></svg>",
+              "details": [
+                {
+                  "kind": "question",
+                  "text": "In the reporter mice a population appears that wild-type mice don't have. Is it biology?"
+                },
+                {
+                  "kind": "skills",
+                  "title": "What it takes",
+                  "items": [
+                    "Checking the run before analysing it",
+                    "Unmixing with the reporter as its own signature",
+                    "Gating the immune hierarchy with honest boundaries",
+                    "Measuring the reporter in the cells that should carry it",
+                    "Sending back a figure, statistics and what you found"
+                  ]
+                },
+                {
+                  "kind": "data",
+                  "text": "Spleen and lung from reporter and wild-type mice, stained with 42 colours on a five-laser spectral cytometer (AutoSpectral, Burton, Dooley & Liston; Mendeley y2zp5xx2hg, CC BY 4.0)."
+                }
+              ]
+            }
+          ],
+          "requires": [
+            "flow_conventional",
+            "flow_spectral",
+            "flow_reporter"
+          ],
+          "complete_when": null,
+          "badge": "",
+          "badge_icon": "",
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z\"/></svg>",
+          "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M0 20 L10 20.3 L20 21.1 L30 22 L40 23.2 L50 24.6 L60 26.1 L70 27.8 L80 29.7 L90 31.7 L100 33.8 L110 36.1 L120 38.5 L130 41.1 L140 43.7 L150 46.5 L160 49.4 L170 52.4 L180 55.5 L190 58.7 L200 62 L210 65.4 L220 68.9 L230 72.5 L240 76.2 L250 80\"/><circle cx=\"20\" cy=\"21.1\" r=\"3\" fill=\"#000\" stroke=\"none\"/><circle cx=\"70\" cy=\"27.8\" r=\"3\" fill=\"#000\" stroke=\"none\"/><circle cx=\"120\" cy=\"38.5\" r=\"3\" fill=\"#000\" stroke=\"none\"/><circle cx=\"170\" cy=\"52.4\" r=\"3\" fill=\"#000\" stroke=\"none\"/><circle cx=\"220\" cy=\"68.9\" r=\"3\" fill=\"#000\" stroke=\"none\"/><path d=\"M0 80 L10 80 L20 80 L30 80 L40 80 L50 80 L60 80 L70 80 L80 80 L90 80 L100 80 L110 80 L120 80 L130 80 L140 80 L150 80 L160 80 L170 80 L180 80 L190 80 L200 80 L210 80 L220 80 L230 80 L240 80 L250 80\"/><circle cx=\"20\" cy=\"80\" r=\"3\" fill=\"#000\" stroke=\"none\"/><circle cx=\"70\" cy=\"80\" r=\"3\" fill=\"#000\" stroke=\"none\"/><circle cx=\"120\" cy=\"80\" r=\"3\" fill=\"#000\" stroke=\"none\"/><circle cx=\"170\" cy=\"80\" r=\"3\" fill=\"#000\" stroke=\"none\"/><circle cx=\"220\" cy=\"80\" r=\"3\" fill=\"#000\" stroke=\"none\"/><path d=\"M0 140 L10 139.7 L20 138.9 L30 138 L40 136.8 L50 135.4 L60 133.9 L70 132.2 L80 130.3 L90 128.3 L100 126.2 L110 123.9 L120 121.5 L130 118.9 L140 116.3 L150 113.5 L160 110.6 L170 107.6 L180 104.5 L190 101.3 L200 98 L210 94.6 L220 91.1 L230 87.5 L240 83.8 L250 80\"/><circle cx=\"20\" cy=\"138.9\" r=\"3\" fill=\"#000\" stroke=\"none\"/><circle cx=\"70\" cy=\"132.2\" r=\"3\" fill=\"#000\" stroke=\"none\"/><circle cx=\"120\" cy=\"121.5\" r=\"3\" fill=\"#000\" stroke=\"none\"/><circle cx=\"170\" cy=\"107.6\" r=\"3\" fill=\"#000\" stroke=\"none\"/><circle cx=\"220\" cy=\"91.1\" r=\"3\" fill=\"#000\" stroke=\"none\"/><path d=\"M262 52 L269.1 70.3 L288.6 71.3 L273.4 83.7 L278.5 102.7 L262 92 L245.5 102.7 L250.6 83.7 L235.4 71.3 L254.9 70.3 L262 52\"/><path d=\"M298 80 L308 80\"/><path d=\"M293.2 98 L301.8 103\"/><path d=\"M280 111.2 L285 119.8\"/><path d=\"M262 116 L262 126\"/><path d=\"M244 111.2 L239 119.8\"/><path d=\"M230.8 98 L222.2 103\"/><path d=\"M226 80 L216 80\"/><path d=\"M230.8 62 L222.2 57\"/><path d=\"M244 48.8 L239 40.2\"/><path d=\"M262 44 L262 34\"/><path d=\"M280 48.8 L285 40.2\"/><path d=\"M293.2 62 L301.8 57\"/></svg>",
+          "details": [
+            {
+              "kind": "question",
+              "text": "Can a weak GFP reporter be trusted inside a 42-colour panel, in tissue that glows?"
+            },
+            {
+              "kind": "story",
+              "text": "Where the tracks meet: a reporter (reporter track) inside a spectral panel (spectral track) on immune cells (conventional track)."
+            }
+          ]
+        }
+      ],
+      "badge": "Flow Cytometry Expert",
+      "badge_icon": "",
+      "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 3h10v6a5 5 0 0 1-10 0z\"/><path d=\"M7 5H4.5v1.5A3.5 3.5 0 0 0 7.4 10\"/><path d=\"M17 5h2.5v1.5a3.5 3.5 0 0 1-2.9 3.5\"/><path d=\"M12 14v3.5M8 21h8M9.5 17.5h5\"/><circle cx=\"12\" cy=\"8\" r=\"1.6\" fill=\"#000\" stroke=\"none\"/></svg>",
+      "details": [
+        {
+          "kind": "question",
+          "title": "The thread through every track",
+          "text": "Is this difference biology, or an artefact of the instrument, the controls, the display or the analysis?"
+        },
+        {
+          "kind": "story",
+          "text": "You're the new analyst at a shared flow core facility. Each track is one lab's request, built on real published data, and each one only comes out right if the analysis is done honestly: a bad control, a clog or a day-to-day shift would change the answer."
+        }
+      ],
+      "cases": [
+        {
+          "id": "flow_mystery_organs",
+          "title": "Mystery Organs",
+          "nodes": [
+            "flow_course_1_fundamentals",
+            "flow_course_2_compensation",
+            "flow_course_3_gating",
+            "flow_course_4_analysis",
+            "flow_course_5_sample_lens",
+            "flow_course_clustering_methods",
+            "flow_course_6_reporting"
+          ],
+          "description": "Mouse thymus, bone marrow and spleen on an LSR II: work out which organ each sample came from."
+        },
+        {
+          "id": "flow_interlab_promoters",
+          "title": "InterLab Promoters",
+          "nodes": [
+            "flow_course_reporter_basics",
+            "flow_course_reporter_derived"
+          ],
+          "description": "E. coli carrying promoters of three strengths: read the reporter, then take cell size out of it."
+        },
+        {
+          "id": "flow_iptg_series",
+          "title": "IPTG Series",
+          "nodes": [
+            "flow_course_reporter_induction"
+          ],
+          "description": "One strain across a range of IPTG doses: is the switch a dimmer or a toggle?"
+        },
+        {
+          "id": "flow_dividing_or_dying",
+          "title": "Dividing or Dying?",
+          "nodes": [
+            "flow_course_functional_assays"
+          ],
+          "description": "A knockdown slows a cancer lab's cells: read their DNA content and find out whether they stopped dividing or died."
+        },
+        {
+          "id": "flow_tongue_tumour",
+          "title": "Tongue Tumour",
+          "nodes": [
+            "flow_course_spectral_basics",
+            "flow_course_spectral_negatives"
+          ],
+          "description": "Mouse tongue tumours stained with 26 dyes on a spectral cytometer: unmix them, make the negatives honest, and find what infiltrates them."
+        }
+      ]
+    }
+  ]
+}

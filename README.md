@@ -29,8 +29,13 @@ ready.
 
 Found a mistake, or have a better explanation? Open an issue or a pull request. Edit
 `course.yaml`, not the pages in `read/`: those are made from it with `python tools/build.py`, which
-also checks the course. For now the courses are still edited in AruFlow and imported here, so we
-carry accepted changes across by hand.
+also checks the course.
+
+This repository is the one place for what the Academy teaches. Each module has a folder in `modules/`:
+`module.yaml` (its name and words), `roadmap.yaml` with `icons/`, `courses/` and `videos/`. AruFlow, the
+Karcytics Hub and our websites all use `roadmap.json`, which the build makes from those files. The steps
+inside a lesson are still edited in AruFlow and imported here, so we carry accepted changes to them
+across by hand.
 
 ## Datasets
 

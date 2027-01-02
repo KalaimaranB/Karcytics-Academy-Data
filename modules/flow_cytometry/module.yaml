@@ -1,0 +1,9 @@
+# What a website or the app needs to show this module. A new module starts with this file.
+id: flow_cytometry
+slug: flow-cytometry
+name: AruFlow
+subject: Flow cytometry
+summary: |-
+  From your first gate to spectral panels and genetic circuits, on real data.
+files: FCS files
+get: https://karcytics.ca/modules/flow-cytometry/

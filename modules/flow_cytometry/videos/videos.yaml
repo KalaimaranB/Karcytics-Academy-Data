@@ -1,12 +1,16 @@
 - id: how-a-cytometer-sees-a-cell
   title: How a cytometer sees a cell
   before: F1
+  minutes: 6
+  app: {id: flow_video_cytometer, scene: videos/VideoA.qml}
   file: Part1_How_a_cytometer_sees_a_cell.mp4
   license: CC-BY-4.0
   summary: One cell's trip past the lasers, and how light becomes numbers.
 - id: from-numbers-to-biology
   title: From numbers to biology
   before: F1
+  minutes: 4
+  app: {id: flow_video_numbers, scene: videos/VideoB.qml}
   file: Part2_From_numbers_to_biology.mp4
   license: CC-BY-4.0
   summary: How those numbers become plots, gates and an answer.
