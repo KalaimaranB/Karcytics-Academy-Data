@@ -4,6 +4,8 @@ Measure GFP promoters in E. coli from the noise floor up: gate bacteria, set the
 
 About 40 minutes. Licence: CC BY 4.0, Karcytics.
 
+Written with AI. Not verified yet.
+
 <details><summary>The result, in one picture (gives away the answer)</summary>
 
 ![Figure](../../modules/flow_cytometry/courses/c1-reading-a-reporter/images/figure.svg)

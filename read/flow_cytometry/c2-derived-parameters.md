@@ -4,6 +4,8 @@ Test a common correction instead of trusting it: read GFP's slope against cell s
 
 About 40 minutes. Licence: CC BY 4.0, Karcytics.
 
+Written with AI. Not verified yet.
+
 <details><summary>The result, in one picture (gives away the answer)</summary>
 
 ![Figure](../../modules/flow_cytometry/courses/c2-derived-parameters/images/figure.svg)

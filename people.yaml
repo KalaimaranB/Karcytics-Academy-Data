@@ -1,0 +1,36 @@
+# The people named on the Authors page, and who may mark a course as verified (verifies: true).
+- id: kalaimaran
+  name: Kalaimaran Balasothy
+  role: Author and co-founder
+  part: author
+  verifies: true
+  about: |-
+    Biomedical Engineering student at the University of British Columbia, specializing in bioinformatics and cellular engineering. Founded Karcytics, builds AruFlow and its courses. Taught first-year engineering programming at UBC as a teaching assistant from 2024 to 2026, and works as a software engineering co-op in biotech.
+  link: https://kalaimaran-portfolio.netlify.app/
+  link_text: Portfolio
+- id: samarth
+  name: Samarth Gupta
+  role: Co-founder
+  part: author
+  about: |-
+    Applied Animal Biology student at the University of British Columbia, with lab training in PCR, culture technique and sequence analysis. Leads product: scoping, user research and releases.
+- id: sreeparna
+  name: Dr. Sreeparna Vappala
+  role: Lecturer, UBC Microbiology and Immunology
+  part: advisor
+  about: |-
+    Teaches an undergraduate laboratory course and the First-Year Seminar in Science. PhD in Pathology and Laboratory Medicine from UBC. Advised on the development of Karcytics Academy.
+  link: https://mbim.ubc.ca/news/welcome-sreeparna-vappala
+  link_text: UBC announcement
+- id: kabir
+  name: Kabir Bhalla
+  role: Postdoctoral researcher, UBC Microbiology and Immunology
+  part: advisor
+  about: |-
+    Works on fungal cell biology and science education. Advised on testing, and on making Karcytics accessible to students.
+- id: cynthia
+  name: Cynthia Chung
+  role: PhD candidate, UBC Microbiology and Immunology
+  part: advisor
+  about: |-
+    Advised on testing and gathered feedback.

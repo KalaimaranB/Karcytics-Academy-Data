@@ -4,6 +4,8 @@ A 26-dye tumour panel on 64 detectors. See each dye's signature across every det
 
 About 45 minutes. Licence: CC BY 4.0, Karcytics.
 
+Written with AI. Not verified yet.
+
 <details><summary>The result, in one picture (gives away the answer)</summary>
 
 ![Figure](../../modules/flow_cytometry/courses/b1-more-detectors-than-dyes/images/figure.svg)

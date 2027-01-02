@@ -16,6 +16,7 @@ import re
 import sys
 from pathlib import Path
 
+import verify
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -103,9 +104,9 @@ def _seconds(time: str) -> float:
     return sum(float(x) * 60**i for i, x in enumerate(reversed(time.split(":"))))
 
 
-def page(c: dict, module: str, folder: str) -> str:
+def page(c: dict, module: str, folder: str, checked: str) -> str:
     out = [f"# {c['code']} · {c['title']}", "", c["description"], ""]
-    out += [f"About {c['minutes']} minutes. Licence: CC BY 4.0, Karcytics.", ""]
+    out += [f"About {c['minutes']} minutes. Licence: CC BY 4.0, Karcytics.", "", checked, ""]
     if (ROOT / "modules" / module / "courses" / folder / "images/figure.svg").exists():
         out += [
             "<details><summary>The result, in one picture (gives away the answer)</summary>",
@@ -234,8 +235,15 @@ def outputs() -> dict[Path, str]:
         for v in load(module / "videos/videos.yaml") if (module / "videos/videos.yaml").exists() else []:
             folder = module / "videos" / v["id"]
             out[folder / "transcript.md"] = transcript((folder / "captions.vtt").read_text(), v["title"])
+        records, good, people = verify.records(module), verify.current(module), verify.people()
         for path in sorted(module.glob("courses/*/course.yaml")):
-            out[ROOT / "read" / module.name / f"{path.parent.name}.md"] = page(load(path), module.name, path.parent.name)
+            code = load(path)["code"]
+            checked = "Written with AI. Not verified yet."
+            if code in good:
+                checked = f"Written with AI. **Verified** by {people[good[code]['by']]['name']} on {good[code]['date']}."
+            elif code in records:
+                checked = "Written with AI. Changed since it was verified, so it needs checking again."
+            out[ROOT / "read" / module.name / f"{path.parent.name}.md"] = page(load(path), module.name, path.parent.name, checked)
     return out
 
 
@@ -247,7 +255,7 @@ def main() -> int:
     datasets = {p.stem for p in (ROOT / "datasets").glob("*.md")}
     problems = checksums(json.loads((ROOT / "manifest.json").read_text()))
     for module in sorted((ROOT / "modules").iterdir()):
-        problems += check_roadmap(module)
+        problems += check_roadmap(module) + verify.problems(module)
         for path in sorted(module.glob("courses/*/course.yaml")):
             problems += check_course(path, datasets)
     for path, words in outputs().items():

@@ -4,6 +4,8 @@ One plasmid, ten inducer doses, three days. Record the design, tell a dimmer fro
 
 About 45 minutes. Licence: CC BY 4.0, Karcytics.
 
+Written with AI. Not verified yet.
+
 <details><summary>The result, in one picture (gives away the answer)</summary>
 
 ![Figure](../../modules/flow_cytometry/courses/c3-induction-series/images/figure.svg)

@@ -4,6 +4,8 @@ Tumour tissue glows. See which dye the glow hides in, narrow wide FMO gates with
 
 About 50 minutes. Licence: CC BY 4.0, Karcytics.
 
+Written with AI. Not verified yet.
+
 <details><summary>The result, in one picture (gives away the answer)</summary>
 
 ![Figure](../../modules/flow_cytometry/courses/b3-honest-negatives/images/figure.svg)

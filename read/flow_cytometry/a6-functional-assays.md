@@ -4,6 +4,8 @@ A cancer lab's knockdown slows its cells. Fit the cell cycle from DNA content an
 
 About 45 minutes. Licence: CC BY 4.0, Karcytics.
 
+Written with AI. Not verified yet.
+
 <details><summary>The result, in one picture (gives away the answer)</summary>
 
 ![Figure](../../modules/flow_cytometry/courses/a6-functional-assays/images/figure.svg)

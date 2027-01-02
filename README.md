@@ -37,6 +37,21 @@ Karcytics Hub and our websites all use `roadmap.json`, which the build makes fro
 inside a lesson are still edited in AruFlow and imported here, so we carry accepted changes to them
 across by hand.
 
+## Verified courses
+
+The courses are written with AI. Someone listed in [`people.yaml`](people.yaml) as a verifier then works
+through a course and marks it verified:
+
+```bash
+python tools/verify.py                      # every course's status
+python tools/verify.py C1 --by kalaimaran   # asks you to confirm what you checked
+python tools/verify.py C1 --remove
+```
+
+The mark is in the module's `verified.yaml`, with a fingerprint of the lesson, its images and its data.
+It stays until a verifier removes it, or until any of those change. Then the course reads as unverified
+everywhere until it's checked again. Run `python tools/build.py` afterwards, and commit.
+
 ## Datasets
 
 > **Mystery Organs is withdrawn for now.** Its files are offline until the course and the lab
