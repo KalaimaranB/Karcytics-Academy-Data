@@ -10,6 +10,7 @@ only clean-up is the one each caption gives.
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 
 import flowio
@@ -261,6 +262,16 @@ def b3(files: Files) -> str:
     )
 
 
+def find_the_floor(files: Files) -> dict:
+    """Counts for the website's drag-the-line demo: a strain with no GFP, and one with a little."""
+    low, high, bins, strains = 1.0, 4.0, 150, []
+    for name in ("pNeg", "pWeak"):
+        d = files.read(f"Reporter_{name}_1.fcs")
+        gfp = log10(d["BL1-H"][main_cloud(d, "FSC-A", "SSC-A")])
+        strains.append({"name": name, "counts": np.histogram(np.clip(gfp, low, high), bins=bins, range=(low, high))[0].tolist()})
+    return {"dataset": "flopr-promoters", "channel": "BL1-H", "log10_low": low, "log10_high": high, "strains": strains}
+
+
 FIGURES = {
     "a6-functional-assays": a6,
     "c1-reading-a-reporter": c1,
@@ -283,6 +294,9 @@ def main() -> int:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(draw(files))
         print(out.relative_to(ROOT), f"{out.stat().st_size // 1024} KB")
+    demo = COURSES.parent / "demos/find-the-floor.json"
+    demo.parent.mkdir(exist_ok=True)
+    demo.write_text(json.dumps(find_the_floor(files)) + "\n")
     return 0
 
 
