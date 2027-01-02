@@ -309,11 +309,11 @@ steps:
     web_text: |-
       The labmate's fix on the plot: SSC-A across, GFP ÷ SSC up. Which way does the cloud lean now?
     choices:
-      - text: '{…}'
+      - text: 'Down to the right: the biggest cells now look dimmest'
         correct: true
-      - text: '{…}'
+      - text: 'About flat: no trend left'
         feedback: Dividing by SSC takes out a slope of 1.
-      - text: '{…}'
+      - text: Still up to the right
         feedback: Dividing by SSC takes out a slope of 1.
     explanation: Dividing by SSC takes out a slope of exactly 1, more than your cells had.
     question_id: cd_ratio_lean
@@ -382,11 +382,11 @@ steps:
     type: question
     text: GFP ÷ SSC^b on the plot. Which way does the cloud lean now?
     choices:
-      - text: '{…}'
+      - text: 'Down to the right: the biggest cells now look dimmest'
         feedback: Dividing by SSC^b takes out a slope of b.
-      - text: '{…}'
+      - text: 'About flat: no trend left'
         correct: true
-      - text: '{…}'
+      - text: Still up to the right
         feedback: Dividing by SSC^b takes out a slope of b.
     explanation: Dividing by SSC^b takes out a slope of b, your own slope rounded.
     question_id: cd_power_lean

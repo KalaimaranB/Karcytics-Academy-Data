@@ -41,7 +41,8 @@ def check_course(path: Path, datasets: set[str]) -> list[str]:
         if s["type"] not in TYPES:
             out.append(f"{at}: unknown type {s['type']}")
         shown = s.get("web_text", s["text"])
-        if s.get("web") is not False and "{…}" in shown:
+        words = [shown, s.get("explanation", "")] + [x.get(k, "") for x in s.get("choices", []) for k in ("text", "feedback")]
+        if s.get("web") is not False and any("{…}" in w for w in words):
             out.append(f"{at}: a blank would show on the web")
         if s["type"] in ("question", "prediction") and not s.get("open"):
             right = sum(bool(x.get("correct")) for x in s.get("choices", []))

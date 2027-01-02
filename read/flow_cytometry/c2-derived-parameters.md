@@ -139,13 +139,13 @@ The formula fills in as **[BL1-H] / [SSC-A]**. Keep the name and click **Save**.
 
 **Question.** The labmate's fix on the plot: SSC-A across, GFP ÷ SSC up. Which way does the cloud lean now?
 
-- {…}
-- {…}
-- {…}
+- Down to the right: the biggest cells now look dimmest
+- About flat: no trend left
+- Still up to the right
 
 <details><summary>Answer</summary>
 
-**{…}**
+**Down to the right: the biggest cells now look dimmest**
 
 Dividing by SSC takes out a slope of exactly 1, more than your cells had.
 
@@ -177,13 +177,13 @@ Keep **Log** and click **Save**.
 
 **Question.** GFP ÷ SSC^b on the plot. Which way does the cloud lean now?
 
-- {…}
-- {…}
-- {…}
+- Down to the right: the biggest cells now look dimmest
+- About flat: no trend left
+- Still up to the right
 
 <details><summary>Answer</summary>
 
-**{…}**
+**About flat: no trend left**
 
 Dividing by SSC^b takes out a slope of b, your own slope rounded.
 
