@@ -1,0 +1,584 @@
+# Imported from AruFlow by tools/import_from_aruflow.py. Until AruFlow reads this file, edits here are suggestions.
+id: flow_course_spectral_negatives
+code: B3
+title: 'Honest Negatives: Autofluorescence and FMOs'
+description: |-
+  Tumour tissue glows. See which dye the glow hides in, narrow wide FMO gates with a guarded fix, then gate immune, T and myeloid cells in three tumours and answer the lab's question.
+minutes: 50
+requires:
+  - B1
+badge: Negative Thinker
+license: CC-BY-4.0
+authors:
+  - Karcytics
+datasets:
+  - tongue-tumour
+goal: Get the negative boundary right in a tissue that glows.
+theory:
+  - Why tumour tissue is autofluorescent
+  - One autofluorescence spectrum or a learned model of it, and when each helps
+  - FMOs in a spectral panel, and the guard on the FMO fix
+skills:
+  - Autofluorescence extraction
+  - FMO-guided gates
+  - Immune, T-cell and myeloid gates on three tumours
+data: |-
+  B1's tumour, two more tumours and seven tumour FMO controls, cut down by events (Petti et al., Zenodo 23265727, CC BY 4.0).
+story: Ends with the track's answer, in your own Statistics table.
+steps:
+
+  - id: b3_s01_intro
+    type: read
+    text: |-
+      Chapter 1 of 5 · The case 🔬
+
+      The tumour lab is back with their real question: *"What is actually infiltrating these tumours? We have three."*
+
+      Unmixing is done, but a tumour **glows** by itself, and a negative that's too wide hides dim cells or invents positive ones. Today you make the negatives honest: the tissue's own glow, and the **FMO** controls the lab ran for seven markers. Then you answer their question.
+    next: b3_s02_warmup_fmo
+
+  - id: b3_s02_warmup_fmo
+    type: question
+    text: |-
+      Warm-up from F3 🔁 The **FMO CD45 PerCP** tube has all 26 dyes but PerCP. What should its cells read in the PerCP channel?
+    choices:
+      - text: About zero, give or take the spread the other dyes cause
+        correct: true
+      - text: As bright as CD45+ cells
+        feedback: No cell in that tube carries PerCP, so none should look CD45+.
+      - text: Exactly zero for every cell
+        feedback: Noise and the other 25 dyes' light leave a spread around zero.
+    explanation: |-
+      Around zero, with a spread. How wide that spread is tells you where CD45+ can honestly start: that is the FMO's job.
+    question_id: b3_warmup_fmo
+    next: b3_s03_glow
+
+  - id: b3_s03_glow
+    type: read
+    text: |-
+      Why a tumour glows ✨
+
+      - Cells carry molecules that fluoresce by themselves: **NADH** and **flavins** in their mitochondria, mostly under violet and blue light.
+      - **Macrophages** glow most: their stores of digested material build up fluorescent pigment, and tumours are full of them.
+      - **Dead and dying cells**, common in a tumour, glow more than live ones.
+
+      In B1 you met the answer: measure the glow on an **unstained** sample of the same tissue and unmix it as one more signature.
+    next: b3_s04_predict
+
+  - id: b3_s04_predict
+    type: prediction
+    text: |-
+      Your prediction 🔮 Suppose you **leave the glow in**: unmix with no autofluorescence signature. Which marker's FMO gate will widen the most?
+    choices:
+      - text: CD45 PerCP
+      - text: B220 BV510
+      - text: CD3 BV786
+      - text: All about the same
+    explanation: You'll test it in Chapter 3.
+    question_id: b3_glow_dye
+    next: b3_s05_check_b1
+
+  - id: b3_s05_check_b1
+    type: do
+    web: false
+    text: Looking for your B1 experiment...
+    next: b3_s06_found
+    on_fail: b3_s05b_check_empty
+
+  - id: b3_s06_found
+    type: read
+    web: false
+    text: |-
+      Chapter 2 of 5 · Three tumours 📂
+
+      Your B1 experiment is open. Today adds {…} files: **Tumour 4** and **Tumour 7**, stained the same way, and seven **FMO** tubes made from the tumours.
+    next: b3_s07_ask_download
+
+  - id: b3_s05b_check_empty
+    type: do
+    web: false
+    text: Checking this workspace is ready...
+    next: b3_s06b_fresh
+    on_fail: b3_s05c_busy
+
+  - id: b3_s05c_busy
+    type: read
+    web: false
+    text: |-
+      This workspace has other samples 📁
+
+      B3 picks up from B1's experiment. In the Hub, open the workflow you saved at the end of B1 and start B3 there. Or create a new, empty Flow Cytometry workflow and start B3 in it: I'll help you set the experiment up again. Everything here stays as it is.
+    next: __abandon__
+
+  - id: b3_s06b_fresh
+    type: read
+    text: |-
+      Chapter 2 of 5 · Three tumours 📂
+
+      This is a new workspace, so you'll set up B1's experiment again, with more files: three tumours, their unstained tumour, seven FMO tubes and B1's reference controls.
+    next: b3_s07_ask_download
+
+  - id: b3_s07_ask_download
+    type: app
+    web: false
+    text: |-
+      Do you need the files? I can fetch them now. Any you already have from B1 aren't downloaded again. If you have them all, skip.
+    accept: Download Files
+    decline: Skip
+    on_accept: b3_s07b_download
+    on_decline: b3_s09_locate
+
+  - id: b3_s07b_download
+    type: app
+    web: false
+    text: Preparing your files...
+    next: b3_s08_wait
+
+  - id: b3_s08_wait
+    type: do
+    web: false
+    text: |-
+      Getting your {…} files ready 📂
+
+      If they're already on this computer, this is instant. Otherwise Karcytics downloads the ones you don't have yet ({…} in all, once).
+    hint: 'Still downloading: a few minutes on a slower connection.'
+    wordings:
+      - '{…}'
+    next: b3_s09_locate
+
+  - id: b3_s09_locate
+    type: app
+    web: false
+    text: Locating your files...
+    next: b3_s10_import
+
+  - id: b3_s10_import
+    type: do
+    text: Click **➕ Add Samples** (highlighted).
+    hint: |-
+      All {…} files loaded, and nothing else: B1's 29, Tumour 4 and 7, and the seven Tumour FMO tubes.
+    wordings:
+      - 'Click **➕ Add Samples** (highlighted) to open the file picker: {…}. Select {…}.'
+    next: b3_s11_files
+
+  - id: b3_s11_files
+    type: read
+    text: |-
+      The new files 🗂️
+
+      - **Tumour 4** and **Tumour 7 Full stain**: two more tumours, all 26 dyes.
+      - **Tumour FMO …**: cells pooled from the tumours, stained with every dye but one. **Tumour FMO CD45 PerCP** lacks PerCP, the dye on CD45.
+
+      The lab ran FMOs for the seven markers they gate on, the ones where a wrong boundary would change their answer.
+    next: b3_s12_roles
+
+  - id: b3_s12_roles
+    type: do
+    text: |-
+      Set the roles 🏷️ **Roles & Groups → 🏷️ Bulk Assign Roles…**, a filter per line (B1's files keep theirs; a fresh workspace needs them all):
+
+      - **FMO** → **FMO Control** (7)
+      - **Full stain** → **Full Panel** (3)
+      - **(Beads)** and **FVS** → **Single Stain** (26)
+      - **Unstained** → **Unstained** (2)
+    hint: 7 FMO Control, 3 Full Panel, 26 Single Stain and 2 Unstained.
+    next: b3_s13_group_q
+
+  - id: b3_s13_group_q
+    type: question
+    text: Should the FMO tubes go in the **Tumour** group, to be unmixed with the tumours?
+    choices:
+      - text: 'No: they''re controls, like the bead tubes'
+        feedback: |-
+          The bead tubes teach the signatures. An FMO is checked against the tumours, so it must be unmixed exactly as they are.
+      - text: 'Yes: an FMO only means something unmixed the same way'
+        correct: true
+    explanation: |-
+      An FMO shows the spread the unmixing leaves in the missing dye. Unmixed any other way, it would show some other spread.
+    question_id: b3_fmo_group
+    next: b3_s14_group
+
+  - id: b3_s14_group
+    type: do
+    text: |-
+      Put all **11 Tumour** files in the **{…}** group 📁 Select them in the table, right-click and choose **Add to Group → {…}** (in a fresh workspace: **New Group…**, named {…}).
+    web_text: |-
+      Put all **11 Tumour** files in the **Tumour** group 📁 Select them in the table, right-click and choose **Add to Group → Tumour** (in a fresh workspace: **New Group…**, named Tumour).
+    hint: |-
+      {…} holds the 11 files whose names start with Tumour: three Full stain, Tumour 2 Unstained and seven FMOs. Nothing else.
+    next: b3_s15_unmix_tab
+
+  - id: b3_s15_unmix_tab
+    type: do
+    text: |-
+      Chapter 3 of 5 · The glow ✨
+
+      Click the **Spillover** tab and set **Group** to **{…}**.
+    web_text: |-
+      Chapter 3 of 5 · The glow ✨
+
+      Click the **Spillover** tab and set **Group** to **Tumour**.
+    hint: The Spillover tab, with {…} picked in the Group menu.
+    next: b3_s16_check
+
+  - id: b3_s16_check
+    type: do
+    text: |-
+      The group has new tubes, so unmix it from the start. If the tab opens on step 4 (B1's unmixing, which doesn't cover them), click **1  Controls** in the steps bar. Then click **Check signatures →**.
+    next: b3_s17_same
+
+  - id: b3_s17_same
+    type: question
+    text: |-
+      Step 2 shows the same 26 spectra as in B1, with the same one flag. Why didn't two more tumours and seven FMO tubes change them?
+    choices:
+      - text: The new tubes are too few to matter
+        feedback: Nine tubes of 100,000 cells or more is plenty. Numbers aren't the reason.
+      - text: Spectra come from the reference controls, which didn't change
+        correct: true
+      - text: Karcytics kept B1's spectra without checking
+        feedback: 'It just checked them again: that''s what step 2 did.'
+    explanation: |-
+      Signatures are learned from the single-stain controls alone. The tumours are what gets unmixed; only the glow is read from them, from the unstained tumour.
+    question_id: b3_same_spectra
+    next: b3_s18_to_method
+
+  - id: b3_s18_to_method
+    type: do
+    text: Click **Choose a method →** (highlighted).
+    next: b3_s19_none
+
+  - id: b3_s19_none
+    type: do
+    text: |-
+      Test your prediction 🧪
+
+      Keep **Per-cell weighted least squares**, but under autofluorescence click the **None** card: the glow stays in. Click **Unmix {…}**, and wait for step 4 to finish its review.
+    web_text: |-
+      Test your prediction 🧪
+
+      Keep **Per-cell weighted least squares**, but under autofluorescence click the **None** card: the glow stays in. Click **Unmix Tumour**, and wait for step 4 to finish its review.
+    hint: The None card under autofluorescence, then Unmix. Step 4's review takes a few seconds.
+    next: b3_s21_read_none
+
+  - id: b3_s21_read_none
+    type: app
+    web: false
+    text: Reading your FMO gates...
+    next: b3_s22_left_in
+
+  - id: b3_s22_left_in
+    type: read
+    text: With the glow left in 🔍
+    web_text: |-
+      With the glow left in
+
+      For each FMO tube, look at the dye it's missing: how far do its brightest cells reach, as a share of that dye's real brightness? Above **5%**, dim positive cells could hide under it.
+    wordings:
+      - |-
+        With the glow left in 🔍
+
+        Step 4 measured each FMO tube's missing dye: how far its brightest cells reach, as a share of that dye's real brightness. Above **5%**, dim positive cells could hide under it. Yours:
+
+        {…}
+    next: b3_s23_take_out
+
+  - id: b3_s23_take_out
+    type: do
+    text: |-
+      Now take the glow out ✂️
+
+      Click **3  Choose a method** in the steps bar, click **One autofluorescence spectrum**, and **Unmix {…}** again. Karcytics reads the glow from **Tumour 2 Unstained** and unmixes it as a 27th signature.
+    web_text: |-
+      Now take the glow out ✂️
+
+      Click **3  Choose a method** in the steps bar, click **One autofluorescence spectrum**, and **Unmix Tumour** again. Karcytics reads the glow from **Tumour 2 Unstained** and unmixes it as a 27th signature.
+    hint: Step 3, the One autofluorescence spectrum card, then Unmix again.
+    next: b3_s24_read_single
+
+  - id: b3_s24_read_single
+    type: app
+    web: false
+    text: Comparing your two runs...
+    next: b3_s25_reveal
+
+  - id: b3_s25_reveal
+    type: read
+    text: |-
+      Your prediction 🔮
+
+      You predicted: **{answer:b3_glow_dye}**.
+    web_text: |-
+      Your prediction
+
+      You predicted: **{answer:b3_glow_dye}**.
+
+      The tumour's glow is brightest in detector **V7**, BV510's own peak: of all 26 dyes, BV510's spectrum is the closest to the glow. Left in, the glow is read as BV510, and B220's negative widens. Taken out, it has a signature of its own.
+    wordings:
+      - |-
+        Your prediction 🔮
+
+        You predicted: **{answer:b3_glow_dye}**.
+
+        Your FMO gates, glow left in → taken out:
+        {…}
+
+        {…} The tumour's glow is brightest in detector **V7**, BV510's own peak: of all 26 dyes, BV510's spectrum is the closest to the glow. Left in, the glow is read as BV510, and B220's negative widens. Taken out, it has a signature of its own.
+    next: b3_s26_learned
+
+  - id: b3_s26_learned
+    type: question
+    text: |-
+      The third card, **Learned per cell**, goes further: it predicts each cell's own glow from unstained cells like it. When is it worth choosing?
+    choices:
+      - text: 'Always: it''s the more precise option'
+        feedback: |-
+          It learns from the unstained sample you give it. In the benchmark, trained on another tissue it made one 47% worse, and trained on cells carrying GFP it removed the GFP.
+      - text: For beads
+        feedback: 'Beads barely glow: one spectrum, or none, is enough for them.'
+      - text: Very glowing tissue, with an unstained sample of that same tissue
+        correct: true
+    explanation: |-
+      Lung, brain and tumours glow strongly and unevenly, which is where a per-cell model helps. It needs an unstained sample of the same tissue, carrying no dye or fluorescent protein, or it learns the wrong thing.
+    question_id: b3_learned
+    next: b3_s27_cd45
+
+  - id: b3_s27_cd45
+    type: read
+    text: |-
+      Chapter 4 of 5 · The FMO check 🎯
+
+      Look at **CD45 PerCP** in step 4: its FMO gate is far above 5%, even with the glow taken out. Cells with **no PerCP at all** reach as high as real CD45+ cells would. A CD45+ gate drawn without this FMO would count some of them.
+    next: b3_s28_why
+
+  - id: b3_s28_why
+    type: question
+    text: The glow is out. What else pushes PerCP up on cells that carry none?
+    choices:
+      - text: PerCP is a dim dye
+        feedback: A dim dye has a small brightness, but it doesn't make the FMO's cells read PerCP.
+      - text: The FMO tube was stained with PerCP by mistake
+        feedback: |-
+          Then its PerCP cells would form a positive population. Here the whole negative is smeared upward, which is leakage.
+      - text: Other dyes' light leaks into PerCP, because cells don't match the bead spectra exactly
+        correct: true
+    explanation: |-
+      The signatures came from beads. On cells, a dye (tandems most) can look slightly different, so part of a bright dye's light is left over and given to a dye whose spectrum fits it. On the FMO, where PerCP should be zero, that leakage shows.
+    question_id: b3_leak
+    next: b3_s29_fix_idea
+
+  - id: b3_s29_fix_idea
+    type: read
+    text: |-
+      The FMO fix 🛠️
+
+      On an FMO, the missing dye's value shouldn't depend on any other dye. Where it does, the fix fits that dependence (a straight line through the other dyes' values) and takes it back out, from the whole group.
+
+      It's guarded: fitted on **half** of the FMO's cells, checked on the other half, and kept only if it narrows the gate there.
+    next: b3_s30_fix
+
+  - id: b3_s30_fix
+    type: do
+    text: Click **Reduce wide FMO gates** (highlighted), and wait for the review to finish.
+    hint: The button sits in step 4's FMO section. Its review takes a few seconds.
+    next: b3_s30b_read_trials
+
+  - id: b3_s30b_read_trials
+    type: app
+    web: false
+    text: Reading what the fix did...
+    next: b3_s31_trials
+
+  - id: b3_s31_trials
+    type: read
+    text: What the fix did 🛠️
+    web_text: |-
+      What the fix did
+
+      Compare each wide gate before and after the fix, on cells that weren't used to work it out (AruFlow shows the comparison here).
+    wordings:
+      - |-
+        What the fix did 🛠️
+
+        It was tried on each wide gate (on the cells held back from the fit):
+        {…}
+
+        {…}
+    next: b3_s32_guard_q
+
+  - id: b3_s32_guard_q
+    type: question
+    text: |-
+      These fixes were learned from tumour FMOs. Would you apply them to the lab's lymph node samples too?
+    choices:
+      - text: 'Yes: the same dyes leak the same way everywhere'
+        feedback: |-
+          The leakage depends on the cells. In the benchmark, a fix learned on one tissue's FMO and moved to the other made wide gates 22-77% worse.
+      - text: 'No: a fix belongs to the kind of sample its FMO came from'
+        correct: true
+    explanation: |-
+      That's why Karcytics fits a fix only from FMOs in the same group as the samples, and only for wide gates: on narrow ones it could do more harm than good.
+    question_id: b3_same_tissue
+    next: b3_s33_trust
+
+  - id: b3_s33_trust
+    type: read
+    text: |-
+      What you can trust now ✅
+
+      A marker whose FMO gate is under 5% can be gated close to its negative. One still above 5% can be trusted for its **bright** cells, but not to call dim ones. Keep that in mind for the gates you draw next: CD3, CD4 and CD8 were narrow from the start.
+    next: b3_s34_gating_tab
+
+  - id: b3_s34_gating_tab
+    type: do
+    text: |-
+      Chapter 5 of 5 · The answer 🧭
+
+      Click the **Gating** tab, then click **Tumour** in the Groups panel (highlighted): gates drawn now are copied to every sample in that group, and to nothing else.
+    hint: The Gating tab, with the Tumour group selected in the Groups panel.
+    next: b3_s35_open
+
+  - id: b3_s35_open
+    type: do
+    text: |-
+      Double-click **Tumour 2 Full stain**. Set **X** to **FSC-A** and **Y** to **SSC-A**, then draw a **Rect** named **Cells**: leave out the small debris on the left and the events piled against the right edge.
+    hint: A gate named exactly Cells on Tumour 2, keeping the main cloud.
+    next: b3_s36_singlets
+
+  - id: b3_s36_singlets
+    type: do
+    text: |-
+      Double-click **Cells**, set **X** to **FSC-A** and **Y** to **FSC-H**, and draw a **Polygon** named **Singlets** along the diagonal.
+
+      Keep its **top edge well above** the cells: only doublets, below the diagonal, should go. Small round immune cells sit along the top edge.
+    hint: Singlets drawn inside Cells, keeping most of the diagonal.
+    next: b3_s37_dead_q
+
+  - id: b3_s37_dead_q
+    type: question
+    text: |-
+      **FVS440UV** is a viability dye: it gets into cells whose membrane is broken. Where are the dead cells?
+    choices:
+      - text: Bright in FVS440UV
+        correct: true
+      - text: Dim in FVS440UV
+        feedback: A live cell's membrane keeps the dye out, so live cells are the dim ones.
+    explanation: |-
+      Dead cells take the dye up and glow brightly in it. They also stick antibodies and glow by themselves, so they're removed before any marker is gated.
+    question_id: b3_dead
+    next: b3_s38_live
+
+  - id: b3_s38_live
+    type: do
+    text: |-
+      Double-click **Singlets**, set **X** to **FVS440UV** and **Y** to **FSC-A**, and draw a **Rect** named **Live** around the dim cells, left of about 3×10⁴.
+    hint: Live drawn inside Singlets, around the FVS440UV-dim cells.
+    next: b3_s39_cd45
+
+  - id: b3_s39_cd45
+    type: do
+    text: |-
+      Double-click **Live**, set **X** to **PerCP** (CD45) and **Y** to **BB515** (EpCAM). Draw a **Rect** named **CD45+** around the right-hand population, from about 10⁴.
+
+      To place its left edge with the FMO: switch the plot to **Histogram** and pick **Tumour FMO CD45 PerCP** in the **FMO** menu. Positives start where the FMO ends.
+    hint: CD45+ drawn inside Live, on PerCP, around the CD45-bright cells.
+    next: b3_s40_lineages
+
+  - id: b3_s40_lineages
+    type: do
+    text: |-
+      Double-click **CD45+**, set **X** to **BV786** (CD3) and **Y** to **PerCP-Cy5.5** (CD11b). Two Rects inside it:
+
+      - **T cells**: lower right (CD3+, CD11b−)
+      - **Myeloid**: upper left (CD3−, CD11b+)
+    hint: T cells and Myeloid, both drawn inside CD45+, on BV786 × PerCP-Cy5.5.
+    next: b3_s41_others
+
+  - id: b3_s41_others
+    type: read
+    text: |-
+      Check them on the other tumours 👀
+
+      Your gates were copied to Tumour 4 and Tumour 7. Double-click each in the Sample List and step through the gates: a gate drawn on one tumour is a guess about the others. Tumour 7 has more dead cells, so its Live gate matters most.
+    next: b3_s42_stats_tab
+
+  - id: b3_s42_stats_tab
+    type: do
+    text: Click the **Statistics** tab.
+    next: b3_s43_pops
+
+  - id: b3_s43_pops
+    type: do
+    text: |-
+      Click **Edit Population Selection** (highlighted), click **None**, then check the **CD45+**, **T cells** and **Myeloid** rows. Close the picker.
+    hint: The CD45+, T cells and Myeloid rows checked, then the picker closed.
+    next: b3_s44_stat
+
+  - id: b3_s44_stat
+    type: do
+    text: Keep **Percent Parent** checked and uncheck the rest.
+    next: b3_s45_compute
+
+  - id: b3_s45_compute
+    type: do
+    text: Click **📊 Compute Statistics** (highlighted). Cyto carries on once it's ready.
+    next: b3_s46_read
+
+  - id: b3_s46_read
+    type: app
+    web: false
+    text: Reading your numbers...
+    next: b3_s50_numbers
+
+  - id: b3_s50_numbers
+    type: read
+    text: Your numbers 🔢
+    web_text: |-
+      Your numbers
+
+      Note each tumour's numbers from your own gates (AruFlow lists them for you here).
+    wordings:
+      - |-
+        Your numbers 🔢
+
+        From your gates:
+        {…}
+    next: b3_s51_most_t
+
+  - id: b3_s51_most_t
+    type: question
+    text: |-
+      From your numbers: which tumour has the largest share of **T cells** among its immune cells?
+    open: true
+    explanation: |-
+      Read from your own gates. In the files' authors' numbers, too, one tumour stands out: more immune cells, and a larger share of them T cells.
+    question_id: b3_most_t
+    next: b3_s52_answer
+
+  - id: b3_s52_answer
+    type: read
+    text: |-
+      The lab's answer 🧭
+
+      - Most immune cells in these tumours are **myeloid**: macrophages, monocytes, neutrophils. T cells are a small share.
+      - One tumour has more immune cells, and more of them T cells, than the other two.
+      - These are three single tumours: describe the difference, but don't claim it as a finding without more animals.
+
+      And every number rests on honest negatives: the glow taken out, and gates placed with FMOs whose spread you checked.
+    next: b3_s53_save
+
+  - id: b3_s53_save
+    type: do
+    text: 'Save your work: click **⚠️ Save Workspace** (highlighted) at the top right.'
+    hint: Click **⚠️ Save Workspace**, give it a name, and click Save.
+    next: b3_s54_done
+
+  - id: b3_s54_done
+    type: read
+    text: |-
+      Course complete ✨
+
+      - Tissue **glows**, most in the dyes whose spectrum looks like the glow: take it out with an unstained sample of the same tissue.
+      - An **FMO** measures how wide a negative really is, after unmixing.
+      - The **FMO fix** takes leakage out, only when it holds up on cells it wasn't fitted on, and only for that kind of sample.
+      - A marker with a wide FMO is trusted for its bright cells, not its dim ones.

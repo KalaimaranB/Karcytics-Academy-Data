@@ -1,0 +1,96 @@
+# How some steps read outside AruFlow.
+#
+# In the app, a few sentences are filled in while the course runs (a channel name, a learner's own
+# result). Those appear as {…} in the imported text. This file says what the website and the
+# readable pages show instead. It never changes what learners see in the app.
+#
+#   fill: what goes in each {…}, in order
+#   {answer:id} shows the reader their own earlier answer, or nothing if they skipped it
+#   text: different wording for the whole step
+#   hide: the step only makes sense inside the app
+fill:
+  cd_s15_axes: [SSC-A, BL1-H]
+  cd_s21_build_ratio: [BL1-H, SSC-A, "[BL1-H] / [SSC-A]"]
+  cd_s23_plot_ratio: [SSC-A]
+  cd_s24_ratio_lean: [SSC-A]
+  cd_s34_cv_channels: [BL1-H]
+  ci_s10_files: ["33"]
+  ci_s24_overlay_settings: [FL1-AREA]
+  ci_s33_channel: [FL1-AREA]
+  b1_s11_files: ["29"]
+  b1_s15_make_group: [Tumour]
+  b1_s17_pick_group: [Tumour]
+  b1_s24_dim: [BV711]
+  b1_s30_unmix: [Tumour]
+  b3_s14_group: [Tumour, Tumour, Tumour]
+  b3_s15_unmix_tab: [Tumour]
+  b3_s19_none: [Tumour]
+  b3_s23_take_out: [Tumour]
+text:
+  rr_s43_your_numbers: |
+    Your numbers
+
+    Read the median of **BL1-H** for each strain from your own gates (AruFlow lists them for you here).
+
+    Three questions about them.
+  cd_s18_your_trend: |
+    Your trend
+
+    Put a line through your pMed_1 Singlets, on log × log, and note its slope. Bigger cells hold more GFP, but on these files less than in proportion: the slope sits between 0 and 1. And the cloud is wide, so size explains little of the spread.
+
+    You predicted: **{answer:cd_slope_guess}**.
+  cd_s28_build_power: |
+    Your own formula
+
+    Make a second derived parameter with your own slope, *b*, as the power:
+
+    - **Start from:** Custom formula
+    - **Formula:** [BL1-H] / [SSC-A]^b, with your slope in place of b (^ means to the power of)
+    - **Name:** GFP/SSC^b
+
+    Keep **Log** and click **Save**.
+  cd_s37_your_numbers: |
+    Your numbers
+
+    Read each pMed well's CV from your own table: GFP alone, ÷ SSC and ÷ SSC^b.
+
+    You predicted: **{answer:cd_cv_guess}**.
+
+    Three questions about them.
+  cd_s42_case_closed: |
+    Case closed
+
+    **Is the spread cell size?** Barely. GFP rises with SSC, but size explains only a little of the spread.
+    **Does ÷ SSC help?** Dividing by a slope of 1 takes out more than your cells' slope put in.
+    **What would?** Dividing by just enough (SSC to your own slope) flattens the trend, but leaves the spread: it's noise in how each cell makes GFP, and it's real biology.
+
+    The team's verdict: report pMed's median and its CV as they are, and don't divide by side scatter. A spread that survives a fair correction is a measurement, not a mistake.
+  ci_s38_your_numbers: |
+    Your numbers
+
+    Read the medians of **FL1-AREA** in your Bacteria gate, for every tube (AruFlow lists them for you here).
+
+    Four questions about them.
+  b3_s22_left_in: |
+    With the glow left in
+
+    For each FMO tube, look at the dye it's missing: how far do its brightest cells reach, as a share of that dye's real brightness? Above **5%**, dim positive cells could hide under it.
+  b3_s25_reveal: |
+    Your prediction
+
+    You predicted: **{answer:b3_glow_dye}**.
+
+    The tumour's glow is brightest in detector **V7**, BV510's own peak: of all 26 dyes, BV510's spectrum is the closest to the glow. Left in, the glow is read as BV510, and B220's negative widens. Taken out, it has a signature of its own.
+  b3_s31_trials: |
+    What the fix did
+
+    Compare each wide gate before and after the fix, on cells that weren't used to work it out (AruFlow shows the comparison here).
+  b3_s50_numbers: |
+    Your numbers
+
+    Note each tumour's numbers from your own gates (AruFlow lists them for you here).
+hide:
+  - cd_s07_found        # only when C1's experiment is already open
+  - b3_s06_found        # only when B1's experiment is already open
+  - b1_s25_kept
+  - b1_s25b_retick

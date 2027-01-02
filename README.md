@@ -1,12 +1,35 @@
-# Karcytics Academy Data
+# Karcytics Education
 
-Real flow cytometry data for learning flow cytometry analysis. These are the FCS files that the
-[Karcytics](https://karcytics.ca) Academy's courses use, published in one place, with where each
-dataset came from, its licence, and exactly how our copy differs from the original.
+Open teaching material for learning flow cytometry: courses, short films and real data. It's what
+the [Karcytics](https://karcytics.ca) Academy teaches from, and you don't need Karcytics to use it.
 
-You can use them with any flow cytometry software that opens FCS files, not just Karcytics. Every
-dataset is under an open licence or awaiting one (see [LICENSE.md](LICENSE.md)); please cite its
-authors (see each dataset's page).
+| | |
+| --- | --- |
+| **Read a course** | [`read/flow_cytometry/`](read/flow_cytometry): every open lesson as a plain page |
+| **Edit or adapt one** | [`modules/flow_cytometry/courses/`](modules/flow_cytometry/courses): one `course.yaml` each |
+| **Get the data** | [Datasets](#datasets) below: FCS files for any flow cytometry software |
+| **Watch the films** | [`modules/flow_cytometry/videos/`](modules/flow_cytometry/videos): captions and transcripts |
+
+## Courses
+
+| Course | About | Data |
+| --- | --- | --- |
+| [A6 · Functional Assays: Dividing or Dying?](read/flow_cytometry/a6-functional-assays.md) | DNA content and division dyes | [IRE1 knock-down](datasets/ire1-cell-cycle.md) |
+| [C1 · Reading a Reporter](read/flow_cytometry/c1-reading-a-reporter.md) | Bacteria, GFP and the noise floor | [Promoter strengths](datasets/flopr-promoters.md) |
+| [C2 · Derived Parameters for Circuits](read/flow_cytometry/c2-derived-parameters.md) | Is the spread just cell size? | [Promoter strengths](datasets/flopr-promoters.md) |
+| [C3 · Induction Series](read/flow_cytometry/c3-induction-series.md) | Dose response: dimmer or switch? | [IPTG induction](datasets/iptg-induction.md) |
+| [B1 · More Detectors Than Dyes](read/flow_cytometry/b1-more-detectors-than-dyes.md) | Spectral unmixing | [Tongue tumour](datasets/tongue-tumour.md) |
+| [B3 · Honest Negatives](read/flow_cytometry/b3-honest-negatives.md) | Autofluorescence and FMO controls | [Tongue tumour](datasets/tongue-tumour.md) |
+
+The first seven courses (F1 to F3 and A1 to A4) are getting new data and will join these when it's
+ready.
+
+## Changing something
+
+Found a mistake, or have a better explanation? Open an issue or a pull request. Edit
+`course.yaml`, not the pages in `read/`: those are made from it with `python tools/build.py`, which
+also checks the course. For now the courses are still edited in AruFlow and imported here, so we
+carry accepted changes across by hand.
 
 ## Datasets
 
@@ -16,11 +39,11 @@ authors (see each dataset's page).
 <!-- generated:start -->
 | Dataset | Academy courses | Files | Size | Licence | Source | Download |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Mystery Organs: mouse thymus, spleen and bone marrow](datasets/mystery-organs.md) | F1, F2, F3, A1, A2, A3, A4 | 10 | 111.8 MB | To be confirmed | [UBC MICB 323](https://github.com/KalaimaranB/Karcytics-flow-cytometry-Releases/releases/tag/tutorial-assets) | [zip](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/Organs_all.zip) |
-| [IRE1 knock-down: cell cycle (PI) and proliferation (CFSE) in myeloma cells](datasets/ire1-cell-cycle.md) | A6 | 14 | 33.7 MB | CC BY 4.0 | [Zenodo 14928071](https://doi.org/10.5281/zenodo.14928071) | [zip](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/CellCycle_all.zip) |
-| [Promoter strengths: E. coli GFP reporters (iGEM InterLab devices)](datasets/flopr-promoters.md) | C1, C2 | 12 | 4.5 MB | CC BY 4.0 | [Zenodo 3977408](https://doi.org/10.5281/zenodo.3977408) | [zip](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/Reporter_all.zip) |
-| [IPTG induction series: an E. coli GFP dose response on three days](datasets/iptg-induction.md) | C3 | 33 | 85.2 MB | MIT | [Zenodo 2671633](https://doi.org/10.5281/zenodo.2671633) | [zip](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/Induction_all.zip) |
-| [Tongue tumour: a 26-dye spectral panel with references, FMOs and three tumours](datasets/tongue-tumour.md) | B1, B3 | 38 | 425.2 MB | CC BY 4.0 | [Zenodo 23265727](https://doi.org/10.5281/zenodo.23265727) | [zip](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/Spectral_all.zip) |
+| [Mystery Organs: mouse thymus, spleen and bone marrow](datasets/mystery-organs.md) | F1, F2, F3, A1, A2, A3, A4 | 10 | 111.8 MB | To be confirmed | [UBC MICB 323](https://github.com/KalaimaranB/Karcytics-flow-cytometry-Releases/releases/tag/tutorial-assets) | [zip](https://github.com/Karcytics/Karcytics-Education/releases/download/data/Organs_all.zip) |
+| [IRE1 knock-down: cell cycle (PI) and proliferation (CFSE) in myeloma cells](datasets/ire1-cell-cycle.md) | A6 | 14 | 33.7 MB | CC BY 4.0 | [Zenodo 14928071](https://doi.org/10.5281/zenodo.14928071) | [zip](https://github.com/Karcytics/Karcytics-Education/releases/download/data/CellCycle_all.zip) |
+| [Promoter strengths: E. coli GFP reporters (iGEM InterLab devices)](datasets/flopr-promoters.md) | C1, C2 | 12 | 4.5 MB | CC BY 4.0 | [Zenodo 3977408](https://doi.org/10.5281/zenodo.3977408) | [zip](https://github.com/Karcytics/Karcytics-Education/releases/download/data/Reporter_all.zip) |
+| [IPTG induction series: an E. coli GFP dose response on three days](datasets/iptg-induction.md) | C3 | 33 | 85.2 MB | MIT | [Zenodo 2671633](https://doi.org/10.5281/zenodo.2671633) | [zip](https://github.com/Karcytics/Karcytics-Education/releases/download/data/Induction_all.zip) |
+| [Tongue tumour: a 26-dye spectral panel with references, FMOs and three tumours](datasets/tongue-tumour.md) | B1, B3 | 38 | 425.2 MB | CC BY 4.0 | [Zenodo 23265727](https://doi.org/10.5281/zenodo.23265727) | [zip](https://github.com/Karcytics/Karcytics-Education/releases/download/data/Spectral_all.zip) |
 <!-- generated:end -->
 
 Each dataset's page has its panel, its controls, the question it answers, and a download link
@@ -35,7 +58,7 @@ and SHA-256 checksum for every file.
   gives both names.
 - **Everything at once, or from a script**: [`manifest.json`](manifest.json) lists every file
   with its download address, size and SHA-256.
-- All files are in the [`data` release](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/tag/data).
+- All files are in the [`data` release](https://github.com/Karcytics/Karcytics-Education/releases/tag/data).
 
 To check a download: `shasum -a 256 FILE` (macOS, Linux) or `certutil -hashfile FILE SHA256`
 (Windows) should print the checksum on the dataset's page.
@@ -71,4 +94,6 @@ Each dataset keeps the licence its authors chose (see the table and [LICENSE.md]
 Using a dataset means crediting its authors: cite the record and paper given on its page, and say
 if you used our modified copy.
 
-The text of this repository (this README and the dataset pages) is CC BY 4.0, by Karcytics.
+Our own text and films (the courses, this README, the dataset pages, captions and transcripts) are CC BY 4.0,
+by Karcytics. Credit them like this: *"Reading a Reporter" by Karcytics, CC BY 4.0,
+https://github.com/Karcytics/Karcytics-Education*. The Karcytics and AruFlow names and logos aren't included.

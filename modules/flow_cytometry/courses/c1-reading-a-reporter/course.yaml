@@ -1,0 +1,612 @@
+# Imported from AruFlow by tools/import_from_aruflow.py. Until AruFlow reads this file, edits here are suggestions.
+id: flow_course_reporter_basics
+code: C1
+title: Reading a Reporter
+description: |-
+  Measure GFP promoters in E. coli from the noise floor up: gate bacteria, set the autofluorescence line from a strain with no GFP, and learn when the median is the honest number and when % positive is.
+minutes: 40
+requires:
+  - F3
+badge: Reporter Reader
+license: CC-BY-4.0
+authors:
+  - Karcytics
+datasets:
+  - flopr-promoters
+goal: Measure a microbe's reporter honestly, from the noise floor up.
+theory:
+  - 'Bacteria sit near the scatter noise floor: telling cells from debris'
+  - The non-fluorescent strain sets the autofluorescence floor
+  - Graded and bimodal responses
+  - Median, % positive and the 'on' level answer different questions
+skills:
+  - Log-scatter and singlet gates for microbes
+  - Histogram overlays
+  - 'Statistics: median and % positive'
+story: |-
+  Before trusting its own sensor, a student team measures the iGEM InterLab promoters, and finds the strongest one splits its cells into on and off.
+data: |-
+  E. coli with no GFP and three promoter strengths, three wells each (FlopR, Robinson, Fedorec et al. 2020, Zenodo 3977408, CC BY 4.0).
+steps:
+
+  - id: rr_s01_intro
+    type: read
+    text: |-
+      Chapter 1 of 5 · The case 💡
+
+      A student team is building a biosensor in *E. coli*: a promoter that should switch on **GFP**. Before they trust their own sensor, they measure parts everyone knows: the iGEM **InterLab** promoters, which hundreds of teams have measured.
+
+      - **pNeg**: the same cells with no GFP gene
+      - **pWeak**, **pMed**, **pStrong**: three promoters, J23117, J23106 and J23101, each driving GFP
+
+      Two questions: **how bright is each promoter**, and **is every cell doing the same thing?** The files are real, shared with the FlopR paper (Robinson, Fedorec et al. 2020).
+    next: rr_s02_warmup_fmo
+
+  - id: rr_s02_warmup_fmo
+    type: question
+    text: |-
+      Warm-up from F1 🔁 An **FMO** control has every stain but one. What does it tell you about that missing stain?
+    choices:
+      - text: How bright the stain's positive cells are
+        feedback: The FMO has none of that stain at all, so it can't show its positives.
+      - text: Where negative ends for it, in these cells
+        correct: true
+      - text: How much the stain spills into others
+        feedback: That's a single-stain control's job, for compensation.
+    explanation: |-
+      An FMO shows how bright cells look without the stain, so you know where real signal starts. Today pNeg plays that part for GFP: the same cells, with no GFP.
+    question_id: rr_warmup_fmo
+    next: rr_s03_warmup_range
+
+  - id: rr_s03_warmup_range
+    type: question
+    text: |-
+      Warm-up from F3 🔁 You gated B cells with a **Range** gate on a histogram, with the FMO overlaid. Where did its left edge go?
+    choices:
+      - text: At the top of the FMO's peak
+        feedback: Half the FMO's cells are brighter than its peak, so they'd count as positive.
+      - text: Just past where the FMO's curve ends
+        correct: true
+      - text: At the far right of the axis
+        feedback: 'That leaves almost nothing in the gate: positives start much lower.'
+    explanation: |-
+      Past the control's tail, so almost no unstained cell is counted as positive. You'll draw GFP+ the same way, past pNeg's tail.
+    question_id: rr_warmup_range
+    next: rr_s04_microbes
+
+  - id: rr_s04_microbes
+    type: read
+    text: |-
+      Flow for microbes 🦠
+
+      - **They're tiny.** An *E. coli* is about 2 µm long, a tenth of a lymphocyte. Its scatter is faint, close to the instrument's own noise, so scatter is read on a **log** scale.
+      - **The trigger.** The cytometer only records an event bright enough to cross a threshold. Anything fainter was never saved, so the data has a floor.
+      - **Not everything is a cell.** Media and buffers carry particles that scatter light like small bacteria.
+      - **GFP reports.** A cell glows in proportion to the GFP it made, so brightness reads how hard the promoter worked. Cells glow faintly by themselves too: **autofluorescence**.
+    next: rr_s05_predict
+
+  - id: rr_s05_predict
+    type: prediction
+    text: |-
+      Your prediction 🔮 pStrong has the strongest of the three promoters. Plot 10,000 pStrong cells' GFP as a histogram. What shape do you expect?
+    choices:
+      - text: 'One bright peak: every cell about the same'
+      - text: One bright peak, but very wide
+      - text: 'Two peaks: bright cells and dim ones'
+      - text: Not sure yet
+    explanation: You'll see it in Chapter 5.
+    question_id: rr_strong_shape
+    next: rr_s06_check_workspace
+
+  - id: rr_s06_check_workspace
+    type: do
+    web: false
+    text: Checking this workspace is ready for a new experiment...
+    next: rr_s07_ask_download
+    on_fail: rr_s06_busy
+
+  - id: rr_s06_busy
+    type: read
+    web: false
+    text: |-
+      This workspace has other samples 📁
+
+      This course is a new experiment, so it needs a workspace of its own. In the Hub, create a new workflow for Flow Cytometry, then start this course from the Academy there. Everything here stays as it is.
+    next: __abandon__
+
+  - id: rr_s07_ask_download
+    type: app
+    web: false
+    text: |-
+      Chapter 2 of 5 · The files 📂
+
+      Do you need the course's files? I can fetch them now ({…}, once). If you already have them, skip.
+    accept: Download Files
+    decline: Skip
+    on_accept: rr_s07b_download
+    on_decline: rr_s08b_import_text
+
+  - id: rr_s07b_download
+    type: app
+    web: false
+    text: Preparing your files...
+    next: rr_s08_wait
+
+  - id: rr_s08_wait
+    type: do
+    web: false
+    text: |-
+      Getting your 12 files ready 📂
+
+      If they're already on this computer, this is instant. Otherwise Karcytics downloads the authors' record from Zenodo ({…}, once) and keeps the 12 files this course uses.
+    hint: 'Still downloading: a minute or two on a slower connection.'
+    wordings:
+      - '{…}'
+    next: rr_s08b_import_text
+
+  - id: rr_s10_files
+    type: read
+    text: |-
+      What's in the 12 files 🗂️
+
+      Three wells of each strain, grown in LB and run on the same day on an Attune NxT. Each name is the strain and the well: **pStrong_4** is pStrong's well 4.
+
+      **BL1** is the detector for GFP: excited by the blue 488 nm laser, read through a 530 nm filter. Each signal comes as **-H** (height), **-A** (area) and **-W** (width), so this data can be gated for singlets.
+    next: rr_s11_pneg_role
+
+  - id: rr_s11_pneg_role
+    type: question
+    text: 'Which **role** fits pNeg: the same cells, with no GFP gene?'
+    choices:
+      - text: Full Panel
+        feedback: Full Panel is for samples you analyse. pNeg is there to compare against.
+      - text: Unstained
+        correct: true
+      - text: FMO Control
+        feedback: An FMO leaves out one of several stains. Here there's only one signal.
+      - text: Single Stain
+        feedback: A single stain carries one dye, for compensation. pNeg carries none.
+    explanation: |-
+      With one fluorescent protein, the strain without it is the unstained control: it shows how bright these cells are on their own.
+    question_id: rr_pneg_role
+    next: rr_s12_roles
+
+  - id: rr_s12_roles
+    type: do
+    text: |-
+      Set the roles: the three **pNeg** tubes **Unstained**, the other nine **Full Panel**. **Roles & Groups → 🏷️ Bulk Assign Roles…** sets several at once, or set each tube's **Role** cell.
+    hint: pNeg_1, _2 and _3 are Unstained; every pWeak, pMed and pStrong is Full Panel.
+    next: rr_s13_gating_tab
+
+  - id: rr_s13_gating_tab
+    type: do
+    text: |-
+      Chapter 3 of 5 · Finding the cells 🔎
+
+      Click the **Gating** tab at the top.
+    next: rr_s14_open_pneg
+
+  - id: rr_s14_open_pneg
+    type: do
+    text: 'Double-click **pNeg_1** in the Sample List: the strain with no GFP.'
+    next: rr_s15_squeezed
+
+  - id: rr_s15_squeezed
+    type: question
+    text: |-
+      The plot opens on linear **FSC-A × SSC-A**, and the cells are a smudge in the bottom-left corner. Why?
+    choices:
+      - text: The sample is mostly empty
+        feedback: 'There are about 10,000 events: they''re all squeezed into the corner.'
+      - text: Bacteria scatter little light, and linear axes squash small values
+        correct: true
+      - text: The laser was too weak
+        feedback: The settings were the authors' usual ones. The axis is the problem.
+    explanation: |-
+      On a linear axis a few bright events set the range and the faint majority shares the first sliver of it. A log axis gives each tenfold step the same room.
+    question_id: rr_squeezed
+    next: rr_s16_log
+
+  - id: rr_s16_log
+    type: do
+    text: |-
+      Put both axes on log 📐
+
+      Click **⚙ Transforms** (highlighted). On the **X-Axis** tab choose **Log** under Scale Type, then do the same on the **Y-Axis** tab. Close the dialog when the plot looks right.
+    hint: 'Both tabs need Log: X-Axis (FSC-A) and Y-Axis (SSC-A).'
+    next: rr_s17_bacteria
+
+  - id: rr_s17_bacteria
+    type: do
+    text: |-
+      Your turn ✍️
+
+      Draw a **Polygon** around the main cloud of bacteria and name it **Bacteria**. Leave out the scattered events far from it.
+
+      Leave some room above and to the right: other strains may not sit exactly where pNeg does. Auto-Copy gives the gate to all 12 tubes.
+    hint: Name it exactly Bacteria, and keep most of pNeg_1's cloud inside it.
+    stuck_hint: |-
+      Need a hand? Click **Polygon** in the Gating ribbon, click around the cloud, double-click to close it, and name it **Bacteria**.
+    next: rr_s18_look_strong
+
+  - id: rr_s18_look_strong
+    type: do
+    text: |-
+      Check it on another strain 👀
+
+      A gate drawn on one tube is a guess about the others. Double-click **pStrong_1** in the Sample List. If it opens on Bacteria (the population you were viewing), click **↑ Parent Gate** to see all its events with your gate drawn over them.
+    next: rr_s19_strong_kept
+
+  - id: rr_s19_strong_kept
+    type: do
+    web: false
+    text: Checking your gate against pStrong's bright cells...
+    next: rr_s20_strong_fine
+    on_fail: rr_s19b_widen
+
+  - id: rr_s19b_widen
+    type: do
+    web: false
+    text: |-
+      Your gate cuts off some of pStrong's cells ✂️
+
+      pStrong's bright cells are **bigger** than pNeg's: their cloud reaches further up and to the right. Drag your gate's corners out to make room, right here on pStrong_1: with Auto-Copy on, the change reaches all 12 tubes.
+    hint: Widen it up and to the right until pStrong's cloud fits, and keep pNeg's inside.
+    next: rr_s20_strong_fine
+
+  - id: rr_s20_strong_fine
+    type: read
+    text: |-
+      The gate holds every strain ✅
+
+      pStrong's bright cells scatter more light than pNeg's, so a gate drawn tightly on the control would have dropped them, and with them a share of the brightest cells. Whenever strains or treatments differ, check a gate on each kind of sample before you trust it.
+    next: rr_s21_singlet_q
+
+  - id: rr_s21_singlet_q
+    type: question
+    text: |-
+      Next, singlets. F1 showed them on FSC-A × FSC-H. The FlopR authors gated bacteria on side scatter, **SSC-A × SSC-H**. Two cells stuck together sit...
+    choices:
+      - text: On the diagonal, just further out
+        feedback: Further out, yes, but area grows more than height, so they leave the line.
+      - text: 'Below the diagonal: more area for their height'
+        correct: true
+      - text: 'Above the diagonal: more height for their area'
+        feedback: Two cells in a row make a longer pulse, not a taller one.
+    explanation: |-
+      A longer pulse of about the same height has more area, so with SSC-A across and SSC-H up, clumps fall below the line of single cells.
+    question_id: rr_singlet_side
+    next: rr_s22_open_bacteria
+
+  - id: rr_s22_open_bacteria
+    type: do
+    text: |-
+      On **pNeg_1**, double-click **Bacteria** in the gating hierarchy to plot just those events. Set **X** to **SSC-A** and **Y** to **SSC-H**, both on **Log** (⚙ Transforms).
+    hint: pNeg_1's Bacteria, with SSC-A across and SSC-H up, both on Log.
+    next: rr_s23_singlets
+
+  - id: rr_s23_singlets
+    type: do
+    text: |-
+      Single cells make a tight diagonal line. Draw a **Polygon** along it, leaving out the events that fall below it, and name it **Singlets**.
+    hint: Draw it inside Bacteria, name it Singlets, and keep the diagonal line inside.
+    stuck_hint: |-
+      Need a hand? Plot Bacteria first, then click **Polygon**, click a narrow band along the diagonal, double-click to close it, and name it **Singlets**.
+    next: rr_s24_floor_theory
+
+  - id: rr_s24_floor_theory
+    type: read
+    text: |-
+      Chapter 4 of 5 · The floor 🧱
+
+      pNeg has no GFP gene, but it isn't dark. Cells hold molecules that glow faintly in the same colours as GFP, such as flavins, and the detector adds its own noise. Together they make the **autofluorescence floor**.
+
+      A reporter is only on where it rises above that floor, measured on the same cells, in the same medium, on the same day. That's why pNeg is in this plate, and why signal at the floor isn't 'leakiness'.
+    next: rr_s25_histogram
+
+  - id: rr_s25_histogram
+    type: do
+    text: |-
+      Plot pNeg's GFP 📊
+
+      On **pNeg_1**, double-click **Singlets** in the gating hierarchy. Switch **Pseudocolor** to **Histogram** and set **X** to **BL1-H**.
+
+      BL1-H opens on **Biexponential**, which squeezes the values near zero where pNeg sits. In **⚙ Transforms** choose **Log**, so the axis reads in plain tenfold steps.
+    hint: pNeg_1's Singlets, as a Histogram of BL1-H on a log scale.
+    next: rr_s26_not_zero
+
+  - id: rr_s26_not_zero
+    type: question
+    text: pNeg's GFP peak sits at about 100, not at 0. Where does that signal come from?
+    choices:
+      - text: A little GFP leaking from the promoter
+        feedback: pNeg has no GFP gene at all, so there's nothing to leak.
+      - text: The cells' own glow, plus detector noise
+        correct: true
+      - text: GFP from the other strains' wells
+        feedback: Each well is measured on its own, and the cells never mix.
+    explanation: |-
+      Autofluorescence and noise. Any reporter strain carries the same floor, so a reporter only counts as on where it rises above pNeg.
+    question_id: rr_not_zero
+    next: rr_s27_gfp_gate
+
+  - id: rr_s27_gfp_gate
+    type: do
+    text: |-
+      Draw the line ✍️
+
+      Click **Range** in the Gating ribbon and drag from **just past the right end of pNeg's curve** to the right edge of the plot. Name it **GFP+**.
+
+      Almost none of pNeg should fall inside it. Auto-Copy gives it to every tube.
+    hint: 'Draw GFP+ inside Singlets, starting where pNeg''s curve ends: under 2% of pNeg in it.'
+    stuck_hint: |-
+      Need a hand? Click **Range**, press at the point where pNeg's curve meets the baseline, drag to the right edge, release, and name it **GFP+**.
+    next: rr_s28_line_set
+
+  - id: rr_s28_line_set
+    type: read
+    text: |-
+      The line is set ✅
+
+      Almost no pNeg cell is past it, so a cell past it is making GFP you can believe. It's your call where exactly it goes, and Chapter 5 shows when that call matters.
+    next: rr_s29_comparisons
+
+  - id: rr_s29_comparisons
+    type: do
+    text: |-
+      Chapter 5 of 5 · Reading the ladder 🪜
+
+      Overlay the strains to see their whole curves. Click the **Comparisons** tab.
+    next: rr_s30_pick_singlets
+
+  - id: rr_s30_pick_singlets
+    type: do
+    text: |-
+      Click **Edit Population Selection** (highlighted). Click **None**, then check **Singlets** in four columns: **pNeg_1**, **pWeak_1**, **pMed_1** and **pStrong_1**. Close the picker when they're checked.
+    hint: Four Singlets cells checked, one per strain, and the picker closed.
+    next: rr_s31_overlay_type
+
+  - id: rr_s31_overlay_type
+    type: do
+    text: Select **📊 Histogram Overlay** as the plot type.
+    next: rr_s32_overlay_settings
+
+  - id: rr_s32_overlay_settings
+    type: do
+    text: |-
+      Set it up 🎛️
+
+      - **Channels:** check only **BL1-H**.
+      - **Layout:** **Overlay (all on one axis)**.
+      - **X-axis scale:** **Log₁₀**, so a tenfold step is the same width everywhere.
+    next: rr_s33_generate
+
+  - id: rr_s33_generate
+    type: do
+    text: Click **🔬 Generate Plot** (highlighted). Cyto carries on once it's ready.
+    next: rr_s34_weak_shape
+
+  - id: rr_s34_weak_shape
+    type: question
+    text: Compare **pWeak_1**'s curve with **pNeg_1**'s. What happened to pWeak?
+    choices:
+      - text: 'Nothing: the two curves match'
+        feedback: 'Look at the peaks: pWeak''s sits a little to the right of pNeg''s.'
+      - text: A few cells switched on, the rest stayed off
+        feedback: There's no separate bright hump. The whole curve moved together.
+      - text: The whole curve moved a little to the right
+        correct: true
+    explanation: |-
+      One population, every cell a little brighter: a graded response. A weak promoter makes a little GFP in each cell, not a lot in a few.
+    question_id: rr_weak_shape
+    next: rr_s35_strong_shape
+
+  - id: rr_s35_strong_shape
+    type: question
+    text: Now **pStrong_1**. How many peaks does its curve have, and where?
+    choices:
+      - text: One, far to the right
+        feedback: 'Look near pNeg''s peak too: some of pStrong''s events sit down there.'
+      - text: 'Two: a big bright one, and a small one near pNeg''s'
+        correct: true
+      - text: Two of about the same size
+        feedback: Close, but in this well most events are in the bright peak.
+    explanation: |-
+      pStrong is bimodal: most cells very bright, and a smaller group as dim as cells with no GFP. Two populations, not one.
+    question_id: rr_strong_peaks
+    next: rr_s36_reveal
+
+  - id: rr_s36_reveal
+    type: read
+    text: |-
+      Your prediction 🔮
+
+      You predicted: **{answer:rr_strong_shape}**.
+
+      pStrong turned out to hold two populations: bright cells, and events no brighter than pNeg's. A single number can't describe two populations, which is what the Statistics tab is about to show.
+    next: rr_s37_statistics
+
+  - id: rr_s37_statistics
+    type: do
+    text: Click the **Statistics** tab.
+    next: rr_s38_stat_pops
+
+  - id: rr_s38_stat_pops
+    type: do
+    text: |-
+      Click **Edit Population Selection** (highlighted), click **None**, then check the **Singlets** and **GFP+** rows (every tube). Close the picker.
+    hint: Only the Singlets and GFP+ rows checked, then the picker closed.
+    next: rr_s39_stats
+
+  - id: rr_s39_stats
+    type: do
+    text: |-
+      Keep **Percent Parent** and **MFI** checked and uncheck **Count**. MFI is the median, here of GFP; Percent Parent of GFP+ is the share of Singlets past your line.
+    next: rr_s40_mfi_channel
+
+  - id: rr_s40_mfi_channel
+    type: do
+    text: |-
+      Click the channel button beside **MFI** (highlighted), tick **BL1-H** and untick any other channel.
+    next: rr_s41_compute
+
+  - id: rr_s41_compute
+    type: do
+    text: Click **📊 Compute Statistics** (highlighted). Cyto carries on once it's ready.
+    next: rr_s42_read_numbers
+
+  - id: rr_s42_read_numbers
+    type: app
+    web: false
+    text: Reading your numbers...
+    next: rr_s43_your_numbers
+
+  - id: rr_s43_your_numbers
+    type: read
+    text: Your numbers 🔢
+    web_text: |-
+      Your numbers
+
+      Read the median of **BL1-H** for each strain from your own gates (AruFlow lists them for you here).
+
+      Three questions about them.
+    wordings:
+      - |-
+        Your numbers 🔢
+
+        From your gates, on BL1-H (the Statistics table has every tube):
+        {…}
+
+        Three questions about them.
+    next: rr_s44_weak_off
+
+  - id: rr_s44_weak_off
+    type: question
+    text: pWeak_1 has few GFP+ cells, yet its median is above pNeg's. Is pWeak mostly off?
+    choices:
+      - text: 'Yes: most of its cells make no GFP'
+        feedback: Its whole curve sits right of pNeg's, so nearly every cell makes a little GFP.
+      - text: 'No: every cell is a little brighter, but few cross the line'
+        correct: true
+      - text: Can't tell without more wells
+        feedback: More wells help with spread. The overlay already shows the whole curve moved.
+    explanation: |-
+      pWeak is graded: one population, shifted a little. % GFP+ only counts cells past your line, so here it describes the line. Report the median, as a fold over pNeg.
+    wordings:
+      - |-
+        pWeak_1 is only **{…} GFP+**, yet its median is {…} against pNeg's {…}. Is pWeak mostly off?
+    question_id: rr_weak_off
+    next: rr_s45_move_line
+
+  - id: rr_s45_move_line
+    type: question
+    text: |-
+      Suppose you moved GFP+'s left edge from about 250 to about 600, both past pNeg's tail. What would happen to pWeak's % GFP+?
+    choices:
+      - text: Almost nothing
+        feedback: pWeak's cells crowd just past pNeg's tail, right where the line moves.
+      - text: It would fall from about a third to about 1%
+        correct: true
+      - text: It would rise
+        feedback: Moving the line right leaves fewer cells past it, never more.
+    explanation: |-
+      On these files pWeak goes from about 37% to 1%, while pMed stays above 95% and pStrong_1 near 87%. For a graded response, % positive measures your line.
+    question_id: rr_move_line
+    next: rr_s46_strong4
+
+  - id: rr_s46_strong4
+    type: question
+    text: '**pStrong_4**''s median is about as low as pNeg''s. Is pStrong''s well 4 switched off?'
+    choices:
+      - text: 'Yes: its median says so'
+        feedback: Check its GFP+ share and the GFP+ cells' median before deciding.
+      - text: 'No: a minority is on, as bright as well 1''s on cells'
+        correct: true
+      - text: The well failed and should be deleted
+        feedback: 'It isn''t empty: it holds bright cells, just fewer of them.'
+    explanation: |-
+      More than half its events are dim, so the median lands among them. The on cells are as bright as in well 1; there are just fewer of them.
+    question_id: rr_strong4
+    next: rr_s47_strong7
+
+  - id: rr_s47_strong7
+    type: question
+    text: |-
+      **pStrong_7** is roughly half on. Its median sits between its two populations. Which cells is it a typical value for?
+    choices:
+      - text: The on cells
+        feedback: The on cells' own median is several times higher.
+      - text: The off cells
+        feedback: The off cells sit near pNeg, far below it.
+      - text: 'Neither: few cells are anywhere near it'
+        correct: true
+    explanation: |-
+      With two populations, the median can land in the gap between them, a value almost no cell has. It's a number about the mixture, not about any cell.
+    question_id: rr_strong7
+    next: rr_s48_report_strong
+
+  - id: rr_s48_report_strong
+    type: question
+    text: So for a bimodal strain like pStrong, which numbers describe it honestly?
+    choices:
+      - text: The median of all its cells
+        feedback: That's the number that fell into the gap in well 7.
+      - text: '% GFP+ and the GFP+ cells'' median'
+        correct: true
+      - text: The mean of all its cells
+        feedback: A mean mixes the two populations just as a median does.
+    explanation: |-
+      How many cells are on, and how bright the on cells are. For a graded strain like pWeak it's the reverse: report the median as a fold over pNeg.
+    question_id: rr_report_strong
+    next: rr_s49_off_events
+
+  - id: rr_s49_off_events
+    type: read
+    text: |-
+      Who are pStrong's dim events? 🤔
+
+      On scatter they're **smaller** than pNeg's cells, which is why some read even dimmer than pNeg. The data can't say what they are: debris, damaged cells, or cells that stopped making GFP. A very strong promoter costs a cell a lot, and synthetic biologists watch for cells that escape it, but this record doesn't test that.
+
+      What is certain: report what you can see, and say what you can't.
+    next: rr_s50_wells_differ
+
+  - id: rr_s50_wells_differ
+    type: question
+    text: pStrong's three wells are about 87%, 57% and 16% GFP+. What goes in the team's report?
+    choices:
+      - text: Just well 1, the cleanest
+        feedback: Picking the best-looking well hides what the other two showed.
+      - text: The average, about 53%
+        feedback: An average alone hides how far apart the wells are.
+      - text: All three, or their mean with the spread
+        correct: true
+    explanation: |-
+      The wells disagree, and that's a finding in itself: pStrong is the least predictable strain on this plate. Replicates exist to show exactly this.
+    question_id: rr_wells_differ
+    next: rr_s51_case_closed
+
+  - id: rr_s51_case_closed
+    type: read
+    text: |-
+      Case closed 🧾
+
+      **How bright is each promoter?** pWeak sits about 2× above the floor, pMed about 150×, and pStrong's on cells far above both.
+
+      **Is every cell doing the same thing?** For pWeak and pMed, yes: one population each. pStrong splits into on and off, in shares that differ well to well.
+
+      The rule to keep: a **graded** response gets a median (as a fold over the floor); a **bimodal** one gets % on plus the on cells' median.
+    next: rr_s52_save
+
+  - id: rr_s52_save
+    type: do
+    text: 'Save your work: click **⚠️ Save Workspace** (highlighted) at the top right.'
+    hint: Click **⚠️ Save Workspace**, give it a name, and click Save.
+    next: rr_s53_done
+
+  - id: rr_s53_done
+    type: read
+    web: false
+    text: |-
+      Reading a Reporter complete. You're a **Reporter Reader**! 🏆
+
+      You gated bacteria near the noise floor, set a line from the control, and chose the honest number for each kind of response. Next on the map: derived parameters, to take cell size out of the reporter.

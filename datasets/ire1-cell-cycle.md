@@ -35,27 +35,27 @@ doi:10.5281/zenodo.14928071.
 <!-- generated:start -->
 ## Download
 
-- **Everything, as one zip** (30.2 MB): [CellCycle_all.zip](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/CellCycle_all.zip).
+- **Everything, as one zip** (30.2 MB): [CellCycle_all.zip](https://github.com/Karcytics/Karcytics-Education/releases/download/data/CellCycle_all.zip).
   It unpacks into a folder named `Karcytics Academy Cell Cycle Files`. Put that folder in your
   Downloads folder and the Academy finds the files there without downloading them.
 - **One file at a time**: the table below. The release renames files for the web (spaces and brackets become `_`, and every name starts with `CellCycle_`).
 
 | File | Download | Size | SHA-256 |
 | --- | --- | --- | --- |
-| Specimen_001_AI_0_001.fcs | [CellCycle_Specimen_001_AI_0_001.fcs](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/CellCycle_Specimen_001_AI_0_001.fcs) | 2.8 MB | `1020ef06de47f56650968d51a3a39bc86a0d3b27a2d159d74440a1bdcc8df3e0` |
-| Specimen_001_AI_24_002.fcs | [CellCycle_Specimen_001_AI_24_002.fcs](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/CellCycle_Specimen_001_AI_24_002.fcs) | 2.8 MB | `4434f864649cee173b600d062625de9f15cc5f0e673a50350aec1842a77993b0` |
-| Specimen_001_AI_48_003.fcs | [CellCycle_Specimen_001_AI_48_003.fcs](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/CellCycle_Specimen_001_AI_48_003.fcs) | 3.1 MB | `1d93272343ba75dfda6d11e4f6ddd4684754c1f1be0d9311ff4c7ce292ecfa25` |
-| Specimen_001_AI_72_004.fcs | [CellCycle_Specimen_001_AI_72_004.fcs](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/CellCycle_Specimen_001_AI_72_004.fcs) | 3.6 MB | `597bb0596ab9f815955b77ea50c0dd8ed8181d6766ae61c955f7615536f7d6ae` |
-| Specimen_001_AX_0_005.fcs | [CellCycle_Specimen_001_AX_0_005.fcs](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/CellCycle_Specimen_001_AX_0_005.fcs) | 2.8 MB | `2c16faab44df16355850d16283dcc71fb715d65894ea62229c3dc1e376aa40af` |
-| Specimen_001_AX_24_006.fcs | [CellCycle_Specimen_001_AX_24_006.fcs](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/CellCycle_Specimen_001_AX_24_006.fcs) | 2.8 MB | `c4f07d701e0a53e1a7c223b7a77b55075754aa705dc0dd0044bf502d9f511832` |
-| Specimen_001_AX_48_007.fcs | [CellCycle_Specimen_001_AX_48_007.fcs](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/CellCycle_Specimen_001_AX_48_007.fcs) | 2.8 MB | `9cbf772db3eecbf13b087e44d8f8540ff7506e6fcc6a4476a3eba02f363c5a54` |
-| Specimen_001_AX_72_008.fcs | [CellCycle_Specimen_001_AX_72_008.fcs](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/CellCycle_Specimen_001_AX_72_008.fcs) | 2.8 MB | `3707f6108d51190efe7b85f199558ad92377c2e33135a563babfc4a738c5b6ff` |
-| Specimen_001_12_001.fcs | [CellCycle_Specimen_001_12_001.fcs](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/CellCycle_Specimen_001_12_001.fcs) | 1.6 MB | `3a6668107574617605b3629b85b265d5714684e143b7cba5f6baee8ae258cd6d` |
-| Specimen_001_12_002.fcs | [CellCycle_Specimen_001_12_002.fcs](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/CellCycle_Specimen_001_12_002.fcs) | 1.7 MB | `52e0eae1a65dff4389064a60443930ea85eb1abed78d8a71071e99363814bf36` |
-| Specimen_001_24_001.fcs | [CellCycle_Specimen_001_24_001.fcs](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/CellCycle_Specimen_001_24_001.fcs) | 1.7 MB | `d060c24a1a6d0a0371392f26be33b3fde90fa527d60e402abb0ed0ce83de7496` |
-| Specimen_001_24_002.fcs | [CellCycle_Specimen_001_24_002.fcs](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/CellCycle_Specimen_001_24_002.fcs) | 1.7 MB | `3e4acbd8c21f8ec79dbb39657a7f5b461e8fe9f7d4fc524519edb50b6156be2b` |
-| Specimen_001_48_001.fcs | [CellCycle_Specimen_001_48_001.fcs](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/CellCycle_Specimen_001_48_001.fcs) | 1.7 MB | `8990fad54b82a6bedc42e5743b3dd3f5a1a56bef863bacd62451d6842f72258c` |
-| Specimen_001_48_002.fcs | [CellCycle_Specimen_001_48_002.fcs](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/CellCycle_Specimen_001_48_002.fcs) | 1.7 MB | `b54dbd81ecb26e372d12b9b9fd205e976dc148447ade8c92d281855b4f38265f` |
+| Specimen_001_AI_0_001.fcs | [CellCycle_Specimen_001_AI_0_001.fcs](https://github.com/Karcytics/Karcytics-Education/releases/download/data/CellCycle_Specimen_001_AI_0_001.fcs) | 2.8 MB | `1020ef06de47f56650968d51a3a39bc86a0d3b27a2d159d74440a1bdcc8df3e0` |
+| Specimen_001_AI_24_002.fcs | [CellCycle_Specimen_001_AI_24_002.fcs](https://github.com/Karcytics/Karcytics-Education/releases/download/data/CellCycle_Specimen_001_AI_24_002.fcs) | 2.8 MB | `4434f864649cee173b600d062625de9f15cc5f0e673a50350aec1842a77993b0` |
+| Specimen_001_AI_48_003.fcs | [CellCycle_Specimen_001_AI_48_003.fcs](https://github.com/Karcytics/Karcytics-Education/releases/download/data/CellCycle_Specimen_001_AI_48_003.fcs) | 3.1 MB | `1d93272343ba75dfda6d11e4f6ddd4684754c1f1be0d9311ff4c7ce292ecfa25` |
+| Specimen_001_AI_72_004.fcs | [CellCycle_Specimen_001_AI_72_004.fcs](https://github.com/Karcytics/Karcytics-Education/releases/download/data/CellCycle_Specimen_001_AI_72_004.fcs) | 3.6 MB | `597bb0596ab9f815955b77ea50c0dd8ed8181d6766ae61c955f7615536f7d6ae` |
+| Specimen_001_AX_0_005.fcs | [CellCycle_Specimen_001_AX_0_005.fcs](https://github.com/Karcytics/Karcytics-Education/releases/download/data/CellCycle_Specimen_001_AX_0_005.fcs) | 2.8 MB | `2c16faab44df16355850d16283dcc71fb715d65894ea62229c3dc1e376aa40af` |
+| Specimen_001_AX_24_006.fcs | [CellCycle_Specimen_001_AX_24_006.fcs](https://github.com/Karcytics/Karcytics-Education/releases/download/data/CellCycle_Specimen_001_AX_24_006.fcs) | 2.8 MB | `c4f07d701e0a53e1a7c223b7a77b55075754aa705dc0dd0044bf502d9f511832` |
+| Specimen_001_AX_48_007.fcs | [CellCycle_Specimen_001_AX_48_007.fcs](https://github.com/Karcytics/Karcytics-Education/releases/download/data/CellCycle_Specimen_001_AX_48_007.fcs) | 2.8 MB | `9cbf772db3eecbf13b087e44d8f8540ff7506e6fcc6a4476a3eba02f363c5a54` |
+| Specimen_001_AX_72_008.fcs | [CellCycle_Specimen_001_AX_72_008.fcs](https://github.com/Karcytics/Karcytics-Education/releases/download/data/CellCycle_Specimen_001_AX_72_008.fcs) | 2.8 MB | `3707f6108d51190efe7b85f199558ad92377c2e33135a563babfc4a738c5b6ff` |
+| Specimen_001_12_001.fcs | [CellCycle_Specimen_001_12_001.fcs](https://github.com/Karcytics/Karcytics-Education/releases/download/data/CellCycle_Specimen_001_12_001.fcs) | 1.6 MB | `3a6668107574617605b3629b85b265d5714684e143b7cba5f6baee8ae258cd6d` |
+| Specimen_001_12_002.fcs | [CellCycle_Specimen_001_12_002.fcs](https://github.com/Karcytics/Karcytics-Education/releases/download/data/CellCycle_Specimen_001_12_002.fcs) | 1.7 MB | `52e0eae1a65dff4389064a60443930ea85eb1abed78d8a71071e99363814bf36` |
+| Specimen_001_24_001.fcs | [CellCycle_Specimen_001_24_001.fcs](https://github.com/Karcytics/Karcytics-Education/releases/download/data/CellCycle_Specimen_001_24_001.fcs) | 1.7 MB | `d060c24a1a6d0a0371392f26be33b3fde90fa527d60e402abb0ed0ce83de7496` |
+| Specimen_001_24_002.fcs | [CellCycle_Specimen_001_24_002.fcs](https://github.com/Karcytics/Karcytics-Education/releases/download/data/CellCycle_Specimen_001_24_002.fcs) | 1.7 MB | `3e4acbd8c21f8ec79dbb39657a7f5b461e8fe9f7d4fc524519edb50b6156be2b` |
+| Specimen_001_48_001.fcs | [CellCycle_Specimen_001_48_001.fcs](https://github.com/Karcytics/Karcytics-Education/releases/download/data/CellCycle_Specimen_001_48_001.fcs) | 1.7 MB | `8990fad54b82a6bedc42e5743b3dd3f5a1a56bef863bacd62451d6842f72258c` |
+| Specimen_001_48_002.fcs | [CellCycle_Specimen_001_48_002.fcs](https://github.com/Karcytics/Karcytics-Education/releases/download/data/CellCycle_Specimen_001_48_002.fcs) | 1.7 MB | `b54dbd81ecb26e372d12b9b9fd205e976dc148447ade8c92d281855b4f38265f` |
 
 Zip SHA-256: `954340d6c381c10094603d437dbb2695dcc4a99a75dc46e2190e87feffee4a01`
 <!-- generated:end -->

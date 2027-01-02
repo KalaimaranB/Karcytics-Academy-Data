@@ -1,0 +1,491 @@
+# Imported from AruFlow by tools/import_from_aruflow.py. Until AruFlow reads this file, edits here are suggestions.
+id: flow_course_functional_assays
+code: A6
+title: 'Functional Assays: Dividing or Dying?'
+description: |-
+  A cancer lab's knockdown slows its cells. Fit the cell cycle from DNA content and count divisions with CFSE to find out whether the cells stopped or died, and which gene is responsible.
+minutes: 45
+requires:
+  - F3
+badge: Cell Cycle Analyst
+license: CC-BY-4.0
+authors:
+  - Karcytics
+datasets:
+  - ire1-cell-cycle
+goal: |-
+  Find out whether a knockdown stops cells dividing or kills them, from DNA content and a division dye.
+story: |-
+  A myeloma lab's IRE1 knockdown slows its cells. A second line loses XBP1, the message IRE1 cuts, instead. Fitting both tells the lab whether IRE1 acts through XBP1.
+theory:
+  - 'DNA content on a linear axis: G0/G1, S, G2/M at twice G1, and sub-G1'
+  - 'Doublets gated on the DNA dye''s own pulse: two G1 nuclei look like one in G2/M'
+  - 'What a fit can''t say: S and G2/M without a G2/M peak, and poor-fit warnings'
+  - Sub-G1 is dying cells and debris, not a phase of the cycle
+  - Division dyes halve with each division; the undivided control sets generation 0
+skills:
+  - Groups from a file keyword, to keep two experiments apart
+  - 'The Analyses tab: Cell Cycle and Proliferation fits'
+data:
+  - |-
+    AMO1 myeloma cells with IRE1 or XBP1 knocked down: PI after 0-72 h of Dox, and CFSE at 12-48 h (Zuazo-Gaztelu et al. 2025, Zenodo 14928071, CC BY 4.0)
+note: Cytokine combinations wait for an openly licensed stimulated and unstimulated run.
+steps:
+
+  - id: fa_s01_intro
+    type: read
+    text: |-
+      Chapter 1 of 5 · The case 🧫
+
+      A myeloma lab has a puzzle. Their cancer cells carry an shRNA against **IRE1**, a stress sensor in the endoplasmic reticulum, that switches on with the drug **doxycycline (Dox)**. With Dox, the cells grow more slowly.
+
+      Two questions:
+      - **Dividing or dying?** Did the cells stop dividing, or are they dying?
+      - **IRE1 or XBP1?** IRE1's best-known job is to cut the message for **XBP1**. A second line carries an shRNA against XBP1 instead. Does it do the same?
+
+      The files are the lab's own, shared with their paper (Zuazo-Gaztelu et al. 2025, *PLoS Biology*).
+    next: fa_s02_warmup_doublet
+
+  - id: fa_s02_warmup_doublet
+    type: question
+    text: |-
+      Warm-up from F1 🔁 Two cells stuck together pass the laser as one event. Compared with a single cell, its signal's **area** is...
+    choices:
+      - text: About the same
+        feedback: 'Area adds up the whole pulse: two cells give about twice as much.'
+      - text: About twice as large
+        correct: true
+      - text: Half as large
+        feedback: 'Nothing is split: the pulse holds both cells'' light.'
+    explanation: |-
+      Twice the area for about the same height. Keep that in mind: a DNA stain makes two stuck-together cells look like one cell with twice the DNA.
+    question_id: fa_warmup_doublet
+    next: fa_s03_warmup_groups
+
+  - id: fa_s03_warmup_groups
+    type: question
+    text: Warm-up from F1 🔁 What does a **group** decide?
+    choices:
+      - text: Which plots are coloured alike
+        feedback: Colours are a display setting. Groups decide something about gates.
+      - text: Which compensation matrix is used
+        feedback: Compensation is set on its own tab. Think of what Auto-Copy does.
+      - text: Which samples a new gate is copied to
+        correct: true
+    explanation: |-
+      A gate drawn on one sample is copied to the others in its group. Today's files hold two experiments, and they'll need separate groups.
+    question_id: fa_warmup_groups
+    next: fa_s04_predict
+
+  - id: fa_s04_predict
+    type: prediction
+    text: |-
+      Your prediction 🔮 A cell copies its DNA in S phase, then divides after G2/M. If knocking down IRE1 stops cells dividing, where would most of them pile up?
+    choices:
+      - text: In G0/G1, before copying their DNA
+      - text: In S, halfway through copying
+      - text: In G2/M, with their DNA copied
+      - text: Nowhere in particular
+    explanation: We'll check it against the fit in Chapter 4.
+    question_id: fa_pile_up
+    next: fa_s05_check_workspace
+
+  - id: fa_s05_check_workspace
+    type: do
+    web: false
+    text: Checking this workspace is ready for a new experiment...
+    next: fa_s05b_ask_download
+    on_fail: fa_s05_busy
+
+  - id: fa_s05_busy
+    type: read
+    web: false
+    text: |-
+      This workspace has other samples 📁
+
+      This course is a new experiment, so it needs a workspace of its own. In the Hub, create a new workflow for Flow Cytometry, then start this course from the Academy there. Everything here stays as it is.
+    next: __abandon__
+
+  - id: fa_s05b_ask_download
+    type: app
+    web: false
+    text: |-
+      Do you need the course's files? 📂
+
+      I can fetch the 14 files now ({…}). If you already have them, skip.
+    accept: Download Files
+    decline: Skip
+    on_accept: fa_s05c_download
+    on_decline: fa_s06b_import_text
+
+  - id: fa_s05c_download
+    type: app
+    web: false
+    text: Preparing your files...
+    next: fa_s06_wait
+
+  - id: fa_s06_wait
+    type: do
+    web: false
+    text: |-
+      Getting your 14 files ready 📂
+
+      If they're already on this computer, this is instant. Otherwise Karcytics downloads them now ({…}) from the authors' own Zenodo record.
+    hint: 'Still downloading: about a minute on a slower connection.'
+    wordings:
+      - '{…}'
+    next: fa_s06b_import_text
+
+  - id: fa_s08_files
+    type: read
+    text: |-
+      What's in the 14 files 🗂️
+
+      **8 DNA-content tubes**, stained with **PI**, run in April 2023:
+      - **AI** = the shIRE1 cells, **AX** = the shXBP1 cells
+      - the number is **hours on Dox**: 0 (no Dox), 24, 48 and 72
+
+      **6 division tubes**, stained with **CFSE**, run in September 2022: two tubes each at **12**, **24** and **48 hours**.
+
+      Two experiments, months apart, with different dyes.
+    next: fa_s09_suggested_role
+
+  - id: fa_s09_suggested_role
+    type: question
+    text: |-
+      Chapter 2 of 5 · Set-up 🏷️ Each PI tube carries **one dye**, just like a single-stain control. Is that what they are here?
+    choices:
+      - text: 'Yes: PI is the only dye'
+        feedback: One dye, yes, but a single stain is a compensation control. These tubes are the data.
+      - text: Yes, for the 0 h tubes
+        feedback: 'The 0 h tubes are the untreated condition: data too, not controls.'
+      - text: 'No: every tube here is a sample to analyse'
+        correct: true
+    explanation: |-
+      A role says what a tube is for, not how many dyes it holds. Every PI tube is a sample whose DNA we measure, and with one dye there is nothing to compensate.
+    question_id: fa_suggested_role
+    next: fa_s10_roles
+
+  - id: fa_s10_roles
+    type: do
+    text: |-
+      Give all 14 tubes the role **Full Panel**: **Roles & Groups → 🏷️ Bulk Assign Roles…** sets them in one go, or set each tube's **Role** cell.
+    hint: Every tube needs Full Panel, the CFSE ones too.
+    next: fa_s11_two_groups
+
+  - id: fa_s11_two_groups
+    type: read
+    text: |-
+      Two experiments, two groups 📁
+
+      In F1 you met groups. These two runs have different dyes and different scatter, so a gate drawn on a PI tube must not be copied to the CFSE tubes.
+
+      You don't have to sort them by hand: each file records the experiment it came from, in its **Experiment** keyword.
+    next: fa_s12_make_groups
+
+  - id: fa_s12_make_groups
+    type: do
+    text: |-
+      Click **+ Column** (highlighted) and tick **Experiment** to show the keyword. Then open **+ Column** again and click **Make Groups by Experiment**.
+    hint: 'One group per experiment: the 8 PI tubes in one, the 6 CFSE tubes in the other.'
+    next: fa_s13_groups_made
+
+  - id: fa_s13_groups_made
+    type: read
+    text: |-
+      Two groups ✅
+
+      They're named after the experiments: **…17042023…** holds the 8 PI tubes (17 April 2023), **…010922…** the 6 CFSE tubes (1 September 2022).
+
+      A keyword the cytometer saved did the sorting: one reason to name experiments and tubes carefully when you acquire.
+    next: fa_s14_dna_theory
+
+  - id: fa_s14_dna_theory
+    type: read
+    text: |-
+      Chapter 3 of 5 · Reading DNA content 🧬
+
+      **PI** binds DNA in proportion to how much there is. In a cell-cycle stain the cells are fixed and their RNA digested, so DNA is all PI sees, and its brightness counts DNA:
+      - **G0/G1**: one copy of the genome, the tallest peak
+      - **S**: partway through copying, between the peaks
+      - **G2/M**: two copies, twice as bright
+      - **sub-G1**: less than one copy: broken DNA of dying cells, and debris
+
+      Because *twice* matters, DNA is read on a **linear** scale, not a log one.
+    next: fa_s15_where_g2
+
+  - id: fa_s15_where_g2
+    type: question
+    text: |-
+      On a linear PI-A axis, the G0/G1 peak sits at about 45,000. Where should the G2/M peak sit?
+    choices:
+      - text: About 46,000, just above it
+        feedback: G2/M cells have twice the DNA, so twice the brightness, not a little more.
+      - text: About 450,000
+        feedback: That's ten times. On a linear scale twice the DNA is twice the number.
+      - text: About 90,000
+        correct: true
+    explanation: |-
+      Twice G1. The fit reports it as G2/G1: close to 2 when the channel is linear and on scale. A value far from 2 is a sign the set-up is off.
+    question_id: fa_where_g2
+    next: fa_s16_gating_tab
+
+  - id: fa_s16_gating_tab
+    type: do
+    text: Click the **Gating** tab at the top.
+    next: fa_s17_pick_group
+
+  - id: fa_s17_pick_group
+    type: do
+    text: In the **Groups** panel (highlighted), click the April 2023 group, **…17042023…**.
+    next: fa_s18_open_baseline
+
+  - id: fa_s18_open_baseline
+    type: do
+    text: 'Double-click **AI_0_001** in the Sample List: shIRE1 cells with no Dox, our baseline.'
+    next: fa_s19_your_turn_cells
+
+  - id: fa_s19_your_turn_cells
+    type: do
+    text: |-
+      Your turn ✍️
+
+      You drew **Cells** in F1. Do it again here: on **FSC-A × SSC-A**, draw a gate around the cells and leave the debris in the bottom-left corner out. Name it **Cells**.
+
+      Auto-Copy gives it to every PI tube in the group.
+    hint: Name the gate exactly **Cells**, on a PI tube, with the April 2023 group selected.
+    stuck_hint: |-
+      Need a hand? Click **Polygon** in the Gating ribbon, click around the cell cloud, double-click to close it, and name it **Cells**.
+    next: fa_s20_why_not_fsc
+
+  - id: fa_s20_why_not_fsc
+    type: question
+    text: |-
+      F1 showed the usual singlet gate, on FSC-A × FSC-H. Why does the cell-cycle fit gate doublets on the **PI** pulse instead?
+    choices:
+      - text: These files have no FSC-H
+        feedback: They do. The reason is about which doublets matter for a DNA histogram.
+      - text: Two stuck G1 nuclei have G2/M's PI area
+        correct: true
+      - text: Doublets don't matter for DNA
+        feedback: 'They matter a lot here: they''d be counted as G2/M cells.'
+    explanation: |-
+      Twice the area, as in the warm-up, but a longer pulse for the same height. Comparing PI-A with PI-H or PI-W finds them on the very signal they'd distort.
+    question_id: fa_why_pi_doublets
+    next: fa_s21_analyses_tab
+
+  - id: fa_s21_analyses_tab
+    type: do
+    text: |-
+      Chapter 4 of 5 · The fit 📈
+
+      Click the **Analyses** tab at the top.
+    next: fa_s22_cell_cycle
+
+  - id: fa_s22_cell_cycle
+    type: do
+    text: Click **Cell Cycle** (highlighted) along the top of the Analyses tab.
+    next: fa_s23_settings
+
+  - id: fa_s23_settings
+    type: read
+    text: |-
+      The settings 🔧
+
+      - **Samples**: the tubes to fit. Tick the 8 PI tubes (the **AI** and **AX** ones).
+      - **DNA channel**: once they're ticked, Karcytics guesses **PI-A**, the area of the PI pulse.
+      - **Doublets by**: the same dye's **PI-H** or **PI-W**, as you just reasoned.
+      - **Model**: **Dean-Jett-Fox** fits G0/G1 and G2/M as bell curves and S as a smooth curve between them.
+
+      Check every guess before you fit: PI is also used as a live/dead stain.
+    next: fa_s24_fit
+
+  - id: fa_s24_fit
+    type: do
+    text: |-
+      Tick the 8 PI tubes, set **Population** to **Cells**, check **PI-A** and a PI doublet channel, and click **Fit**.
+    hint: |-
+      All 8 PI tubes ticked, Population **Cells**, DNA channel **PI-A**, Doublets by **PI-H** or **PI-W**, then **Fit**.
+    next: fa_s25_reveal
+
+  - id: fa_s25_reveal
+    type: read
+    text: |-
+      The shIRE1 rows 🔎
+
+      You predicted: *{answer:fa_pile_up}*.
+
+      Read the **AI** rows from 0 h to 72 h: **G0/G1** rises from about **58%** to about **80%** within a day of Dox, and **S** falls from about **35%** to under 15%.
+
+      The cells pile up **before copying their DNA**: a **G1 arrest**.
+    next: fa_s26_xbp1
+
+  - id: fa_s26_xbp1
+    type: question
+    text: 'Now the **AX** rows: shXBP1 cells, 0 to 72 h of Dox. What did knocking down XBP1 do?'
+    choices:
+      - text: The same G1 arrest
+        feedback: 'Compare the G0/G1 column: the AX rows stay where the 0 h tube started.'
+      - text: 'Almost nothing: G0/G1 stays near 55-60%'
+        correct: true
+      - text: A pile-up in G2/M
+        feedback: The G2/M column is near zero in every row. Look at G0/G1 and S.
+    explanation: |-
+      The shXBP1 cells keep cycling: S stays around 35% at every time point. Losing XBP1 doesn't stop division; losing IRE1 does.
+    question_id: fa_xbp1_effect
+    next: fa_s27_why_control
+
+  - id: fa_s27_why_control
+    type: question
+    text: Why does the shXBP1 line matter so much to the lab's conclusion?
+    choices:
+      - text: It doubles the number of samples
+        feedback: More tubes help, but these test a different question.
+      - text: It checks the Dox dose was right
+        feedback: Both lines got the same Dox. The difference is which gene goes.
+      - text: It separates IRE1 itself from its XBP1 output
+        correct: true
+    explanation: |-
+      If the arrest came through XBP1, losing XBP1 would arrest the cells too. It didn't, so IRE1 controls the cycle another way. The paper calls it a nonenzymatic dependency on IRE1.
+    question_id: fa_why_xbp1
+    next: fa_s28_warnings
+
+  - id: fa_s28_warnings
+    type: read
+    text: |-
+      Read the notes ⚠️
+
+      Click the **AI_72_004** row. Its G0/G1 peak has split into two humps, and Karcytics says so under the plot: the model fits it poorly (a high chi-square).
+
+      Every row also says there's **no G2/M peak above S**. Late S and G2/M run together, so how they're split depends on the model, not the data. **G0/G1 and sub-G1 are reliable; read S and G2/M together.**
+    next: fa_s29_report_s
+
+  - id: fa_s29_report_s
+    type: question
+    text: |-
+      The 72 h shIRE1 row reads S = 0%. Can you write "no shIRE1 cells were in S phase at 72 h"?
+    choices:
+      - text: 'No: report G0/G1, and S with G2/M'
+        correct: true
+      - text: 'Yes: the fit says 0%'
+        feedback: The fit also says it fits poorly, and S and G2/M can't be split here.
+      - text: Yes, after switching to Watson
+        feedback: 'Another model splits S and G2/M by other rules: still not from the data.'
+    explanation: |-
+      Report what the data holds: G0/G1 near 80% at every Dox time point. The paper's own fits agree with Karcytics' to within 4 points on G0/G1.
+    question_id: fa_report_s
+    next: fa_s30_sub_g1
+
+  - id: fa_s30_sub_g1
+    type: question
+    text: Sub-G1 is a few percent in most rows. Is sub-G1 a phase of the cell cycle?
+    choices:
+      - text: 'Yes: cells resting before G1'
+        feedback: Resting cells are G0, with a full genome, inside the G0/G1 peak.
+      - text: 'No: it''s broken DNA from dying cells, and debris'
+        correct: true
+      - text: 'Yes: it''s where doublets go'
+        feedback: 'Doublets have more DNA, not less: they''d sit at G2/M or above.'
+    explanation: |-
+      Sub-G1 counts death, not a phase. It stays low here, so these cells mostly stop rather than die. But it depends on the gate: the paper's tighter gates found about 7% at 72 h.
+    question_id: fa_sub_g1
+    next: fa_s31_division_theory
+
+  - id: fa_s31_division_theory
+    type: read
+    text: |-
+      Chapter 5 of 5 · Division 🫧
+
+      A DNA stain shows where cells are *now*. A **division dye** shows how many times they *have* divided.
+
+      **CFSE** sticks to the proteins inside a cell. When the cell divides, each daughter gets half, so every generation is **half as bright**. On a log scale the generations are peaks an equal step apart, counted from the brightness of cells that haven't divided yet: the **undivided control**.
+    next: fa_s32_brighter
+
+  - id: fa_s32_brighter
+    type: question
+    text: 'Which CFSE tube should be brighter: the one at 12 hours or the one at 48 hours?'
+    choices:
+      - text: '48 hours: more time to take up dye'
+        feedback: The dye is loaded once, at the start. After that it only gets shared out.
+      - text: '12 hours: fewer divisions have halved it'
+        correct: true
+      - text: Both the same
+        feedback: Each division halves it, and cells divide between 12 and 48 h.
+    explanation: |-
+      So the 12 h tube is the best undivided control here: same cells, same stain, least divided.
+    question_id: fa_brighter
+    next: fa_s33_cfse_group
+
+  - id: fa_s33_cfse_group
+    type: do
+    text: |-
+      Your turn ✍️
+
+      The CFSE tubes need a **Cells** gate of their own. On the **Gating** tab, view the September 2022 group (**…010922…**), open a CFSE tube and draw **Cells**: their scatter sits lower than the PI tubes'.
+    hint: View the **…010922…** group first, so the gate lands on the CFSE tubes.
+    stuck_hint: |-
+      Gating tab → Groups panel → **…010922…** → double-click **12_001** → draw a gate around the cells → name it **Cells**.
+    next: fa_s34_your_turn_fit
+
+  - id: fa_s34_your_turn_fit
+    type: do
+    text: |-
+      Your turn again 📈
+
+      Open **Analyses → Proliferation** and fit the 6 CFSE tubes (the ones without AI or AX in their names) on **Cells**, with the **CFSE** channel. Choose the **Undivided control** yourself, and check Karcytics' guess.
+    hint: |-
+      Fit all 6 CFSE tubes, with a **12 h** CFSE tube as the Undivided control. A tube from the other run has no CFSE to count from.
+    stuck_hint: |-
+      Proliferation: tick the 6 tubes without AI or AX, Population **Cells**, Division dye **Alexa Fluor 488-A (CFSE)**, Undivided control **12_001**, then **Fit**.
+    next: fa_s35_results
+
+  - id: fa_s35_results
+    type: read
+    text: |-
+      Divisions counted 🔢
+
+      At **24 h** about a third of the cells have divided; at **48 h**, about 75-80%, about two divisions on average.
+
+      The notes say the **generations overlap**. A cell line divides out of step, so its peaks blur into one broad peak that slides down. Report **Divided %** and the **Division index**, which stay steady; the share in each generation is only an estimate.
+    next: fa_s36_which_dox
+
+  - id: fa_s36_which_dox
+    type: question
+    text: |-
+      The two 48 h tubes differ: about 82% against 73% divided. One had Dox, one didn't. Which had Dox?
+    choices:
+      - text: 'The 73% tube: knockdown slows division'
+        feedback: That's what you'd expect, but nothing in the files says so. That's circular.
+      - text: The 82% tube
+        feedback: Nothing in the files says that either. Where would the answer have to come from?
+      - text: 'You can''t tell: the files don''t record it'
+        correct: true
+    explanation: |-
+      The tube names are 48_001 and 48_002 and no keyword names the condition. Data can't label itself: name every tube, or record its condition, when you acquire.
+    question_id: fa_which_dox
+    next: fa_s37_verdict
+
+  - id: fa_s37_verdict
+    type: read
+    text: |-
+      Case closed 🧾
+
+      **Dividing or dying?** Mostly not dividing. shIRE1 cells pile up in **G0/G1** within a day of Dox, S empties, and sub-G1 stays low.
+
+      **IRE1 or XBP1?** IRE1. The shXBP1 cells keep cycling, so IRE1 holds the cycle through something other than XBP1: the paper's headline finding.
+
+      What you'd still want: replicates (the lab ran three), a death assay such as Annexin V, and labelled CFSE tubes.
+    next: fa_s38_save
+
+  - id: fa_s38_save
+    type: do
+    text: 'Save your work: click **⚠️ Save Workspace** (highlighted) at the top right.'
+    hint: Click **⚠️ Save Workspace**, give it a name, and click Save.
+    next: fa_s39_done
+
+  - id: fa_s39_done
+    type: read
+    text: |-
+      Functional Assays complete — you're a **Cell Cycle Analyst**! 🏆
+
+      You fitted DNA content, read what a fit can and can't say, and counted divisions. The Academy map shows what's next.

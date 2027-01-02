@@ -33,8 +33,12 @@ NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FO
 DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
 OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-## This repository's text
+## Our courses, films and text
 
-The README, the dataset pages and the other documentation are © Karcytics, under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The scripts in `scripts/` are under
+The courses in `modules/` and `read/`, their figures, the films with their captions and
+transcripts, the README, the dataset pages and the other documentation are © Karcytics, under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The figures are drawn from the datasets
+above, so credit those authors too. The Karcytics and AruFlow names and logos aren't covered.
+
+The scripts in `scripts/` and `tools/` are under
 the MIT licence above, with "Karcytics" as the copyright holder.

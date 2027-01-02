@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:09.555
+Last time, every cell became a row of numbers, and a dot on a plot. Now, let's learn to read those plots.
+
+2
+00:00:12.455 --> 00:00:23.335
+A histogram shows one measurement: how many cells have each brightness. A dot plot shows two measurements at once, with one dot for every cell.
+
+3
+00:00:23.835 --> 00:00:43.925
+A gate selects the cells you care about. And gates form a chain! First, the cells, without the debris. Then the live cells. Then leukocytes, then T cells, and so on. Each gate's parent is simply the gate before it.
+
+4
+00:00:46.825 --> 00:00:58.610
+That chain really matters when you report a number. Say you write: forty percent C D four positive. Forty percent... of what?
+
+5
+00:00:59.110 --> 00:01:16.725
+Percent of parent counts cells within the gate just above. Percent of total counts them among every event recorded. So the very same cells can be ten percent of all events, and forty percent of T cells. Both are true!
+
+6
+00:01:17.225 --> 00:01:33.360
+When you report brightness, look at the shape first. Fluorescence data is usually skewed, with a long, bright tail. A few very bright cells drag the mean upwards... so the median is usually the more honest centre.
+
+7
+00:01:33.860 --> 00:01:52.800
+To describe spread, we use the coefficient of variation, or C V. It's the standard deviation, divided by the mean. A small C V means a tight population. A large one? The cells vary a lot.
+
+8
+00:01:53.300 --> 00:02:04.460
+Quick question. Your report says: twenty percent B cells. What do you need to add, so that someone else can trust that number?
+
+9
+00:02:07.260 --> 00:02:16.335
+The parent! Twenty percent of which gate. And ideally, the gates that came before it, too.
+
+10
+00:02:19.235 --> 00:02:30.845
+Now, the biology behind the course data. These are immune cells from mice. C D forty-five marks leukocytes... the white blood cells.
+
+11
+00:02:31.345 --> 00:02:37.495
+Among them, C D three marks T cells, and B two-twenty marks B cells in the mouse.
+
+12
+00:02:37.995 --> 00:02:52.230
+T cells come in two main kinds. C D four T cells are the helpers: they coordinate the immune response. C D eight T cells are cytotoxic: they kill infected cells.
+
+13
+00:02:52.730 --> 00:03:09.240
+So where do they come from? T cells develop in the thymus. On the way, they pass through a stage where they carry both C D four and C D eight, at the same time. The ones that pass selection keep only one.
+
+14
+00:03:09.740 --> 00:03:20.120
+B cells develop in the bone marrow. And the spleen? It holds mature T and B cells, ready to respond.
+
+15
+00:03:20.620 --> 00:03:34.260
+One more marker. A viability dye gets into dead cells, because their membranes leak. Live cells keep it out. So you can gate the dead cells away.
+
+16
+00:03:37.160 --> 00:03:52.795
+And now, your mystery. You'll get three unlabelled samples: one thymus, one bone marrow, and one spleen. Which organ do you think would be full of cells that are both C D four and C D eight positive?
+
+17
+00:03:54.395 --> 00:04:00.295
+Hold on to your answer... You'll find out in Course one.

@@ -38,25 +38,25 @@ data record, doi:10.5281/zenodo.3977408.
 <!-- generated:start -->
 ## Download
 
-- **Everything, as one zip** (2.4 MB): [Reporter_all.zip](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/Reporter_all.zip).
+- **Everything, as one zip** (2.4 MB): [Reporter_all.zip](https://github.com/Karcytics/Karcytics-Education/releases/download/data/Reporter_all.zip).
   It unpacks into a folder named `Karcytics Academy Reporter Files`. Put that folder in your
   Downloads folder and the Academy finds the files there without downloading them.
 - **One file at a time**: the table below. The release renames files for the web (spaces and brackets become `_`, and every name starts with `Reporter_`).
 
 | File | Download | Size | SHA-256 |
 | --- | --- | --- | --- |
-| pNeg_1.fcs | [Reporter_pNeg_1.fcs](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/Reporter_pNeg_1.fcs) | 0.4 MB | `fc0ab66b66ae6652325cea62694827d5436f634b5573b464f9c97bc475c4ef22` |
-| pNeg_2.fcs | [Reporter_pNeg_2.fcs](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/Reporter_pNeg_2.fcs) | 0.4 MB | `888a25e7b5302026e297a064bd3abe63b79a10e0f10b64ab41894b8bc7a284e4` |
-| pNeg_3.fcs | [Reporter_pNeg_3.fcs](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/Reporter_pNeg_3.fcs) | 0.4 MB | `4f3ba2b570adda5d57f945e2a7d7ddfc022a9dacb29f386a0d62a3b68df1eaa6` |
-| pWeak_1.fcs | [Reporter_pWeak_1.fcs](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/Reporter_pWeak_1.fcs) | 0.4 MB | `da0e5f55dbf0fac865b6b7b1fd7e95e3812c4284b63ae15d525cccdbb31567da` |
-| pWeak_3.fcs | [Reporter_pWeak_3.fcs](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/Reporter_pWeak_3.fcs) | 0.4 MB | `2f43a27ff2acde7493e187b7c1800f07647b96983b42e79ee787c633dd990cc5` |
-| pWeak_4.fcs | [Reporter_pWeak_4.fcs](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/Reporter_pWeak_4.fcs) | 0.4 MB | `51cb4de6a0b666a4c172a83503b3407c0dc38a52f18f62f5943f78d3a33b8623` |
-| pMed_1.fcs | [Reporter_pMed_1.fcs](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/Reporter_pMed_1.fcs) | 0.4 MB | `514bc20f2fdb65341d0d47515100e4da969fd06c62a228a3c26869f932a0e8f8` |
-| pMed_2.fcs | [Reporter_pMed_2.fcs](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/Reporter_pMed_2.fcs) | 0.4 MB | `57042ff28ffac53ea86970146e046bdbb052b7dd72265e5a9e1a14cf209cde9d` |
-| pMed_3.fcs | [Reporter_pMed_3.fcs](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/Reporter_pMed_3.fcs) | 0.4 MB | `4c9f58a45ff053b52d36e370ae51a8a278e88bd7ffc0599782191e82a52e16ad` |
-| pStrong_1.fcs | [Reporter_pStrong_1.fcs](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/Reporter_pStrong_1.fcs) | 0.3 MB | `d6e5de4911337a28bda5190812afcc345ab999a0891a6cf187ff183c85183b0c` |
-| pStrong_4.fcs | [Reporter_pStrong_4.fcs](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/Reporter_pStrong_4.fcs) | 0.2 MB | `de1d2e0097302646672f1c0a11e335dc41d0349a3e99d05ec24b2b5eb80428b1` |
-| pStrong_7.fcs | [Reporter_pStrong_7.fcs](https://github.com/KalaimaranB/Karcytics-Academy-Data/releases/download/data/Reporter_pStrong_7.fcs) | 0.3 MB | `1dff57a40eff4259cb5dd7050bc1722b3f1ac2d9b204ecb8367bf208a5244155` |
+| pNeg_1.fcs | [Reporter_pNeg_1.fcs](https://github.com/Karcytics/Karcytics-Education/releases/download/data/Reporter_pNeg_1.fcs) | 0.4 MB | `fc0ab66b66ae6652325cea62694827d5436f634b5573b464f9c97bc475c4ef22` |
+| pNeg_2.fcs | [Reporter_pNeg_2.fcs](https://github.com/Karcytics/Karcytics-Education/releases/download/data/Reporter_pNeg_2.fcs) | 0.4 MB | `888a25e7b5302026e297a064bd3abe63b79a10e0f10b64ab41894b8bc7a284e4` |
+| pNeg_3.fcs | [Reporter_pNeg_3.fcs](https://github.com/Karcytics/Karcytics-Education/releases/download/data/Reporter_pNeg_3.fcs) | 0.4 MB | `4f3ba2b570adda5d57f945e2a7d7ddfc022a9dacb29f386a0d62a3b68df1eaa6` |
+| pWeak_1.fcs | [Reporter_pWeak_1.fcs](https://github.com/Karcytics/Karcytics-Education/releases/download/data/Reporter_pWeak_1.fcs) | 0.4 MB | `da0e5f55dbf0fac865b6b7b1fd7e95e3812c4284b63ae15d525cccdbb31567da` |
+| pWeak_3.fcs | [Reporter_pWeak_3.fcs](https://github.com/Karcytics/Karcytics-Education/releases/download/data/Reporter_pWeak_3.fcs) | 0.4 MB | `2f43a27ff2acde7493e187b7c1800f07647b96983b42e79ee787c633dd990cc5` |
+| pWeak_4.fcs | [Reporter_pWeak_4.fcs](https://github.com/Karcytics/Karcytics-Education/releases/download/data/Reporter_pWeak_4.fcs) | 0.4 MB | `51cb4de6a0b666a4c172a83503b3407c0dc38a52f18f62f5943f78d3a33b8623` |
+| pMed_1.fcs | [Reporter_pMed_1.fcs](https://github.com/Karcytics/Karcytics-Education/releases/download/data/Reporter_pMed_1.fcs) | 0.4 MB | `514bc20f2fdb65341d0d47515100e4da969fd06c62a228a3c26869f932a0e8f8` |
+| pMed_2.fcs | [Reporter_pMed_2.fcs](https://github.com/Karcytics/Karcytics-Education/releases/download/data/Reporter_pMed_2.fcs) | 0.4 MB | `57042ff28ffac53ea86970146e046bdbb052b7dd72265e5a9e1a14cf209cde9d` |
+| pMed_3.fcs | [Reporter_pMed_3.fcs](https://github.com/Karcytics/Karcytics-Education/releases/download/data/Reporter_pMed_3.fcs) | 0.4 MB | `4c9f58a45ff053b52d36e370ae51a8a278e88bd7ffc0599782191e82a52e16ad` |
+| pStrong_1.fcs | [Reporter_pStrong_1.fcs](https://github.com/Karcytics/Karcytics-Education/releases/download/data/Reporter_pStrong_1.fcs) | 0.3 MB | `d6e5de4911337a28bda5190812afcc345ab999a0891a6cf187ff183c85183b0c` |
+| pStrong_4.fcs | [Reporter_pStrong_4.fcs](https://github.com/Karcytics/Karcytics-Education/releases/download/data/Reporter_pStrong_4.fcs) | 0.2 MB | `de1d2e0097302646672f1c0a11e335dc41d0349a3e99d05ec24b2b5eb80428b1` |
+| pStrong_7.fcs | [Reporter_pStrong_7.fcs](https://github.com/Karcytics/Karcytics-Education/releases/download/data/Reporter_pStrong_7.fcs) | 0.3 MB | `1dff57a40eff4259cb5dd7050bc1722b3f1ac2d9b204ecb8367bf208a5244155` |
 
 Zip SHA-256: `a46856473ae59b208a2f6d072f29358e3206e9b8a17aaeddba68eab08792f66d`
 

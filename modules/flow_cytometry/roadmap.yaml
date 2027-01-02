@@ -1,0 +1,452 @@
+# Imported from AruFlow by tools/import_from_aruflow.py. Until AruFlow reads this file, edits here are suggestions.
+id: flow.expert
+title: Flow Cytometry Expert
+description: |-
+  From your first gate to spectral panels and genetic circuits. Take the fundamentals, then the three tracks in any order, and finish with a case that needs them all.
+stages:
+
+  - id: flow_trunk
+    title: Fundamentals
+    kind: trunk
+    description: |-
+      What every flow user needs: the instrument, compensation, clean-up gates and a gating strategy you can defend, each taught in the software as you learn it.
+    stations:
+      - code: F1
+        id: flow_course_1_fundamentals
+        title: Flow Cytometry Fundamentals
+        short: Fundamentals
+        kind: course
+        status: new-data
+        description: |-
+          Your samples just arrived. We'll set up the experiment, draw the first gate, and solve a spillover mystery to see why and how the data is compensated.
+        minutes: 50
+        requires: []
+        goal: Read the data as measurements, and find out why one detector sees more than one dye.
+        theory:
+          - An event is one particle passing the lasers; each parameter is one detector
+          - 'Scatter: forward is roughly size, side is internal complexity'
+          - Log and logicle axes change the picture, not the numbers
+          - Emission spectra overlap, so a dye shows up in its neighbours' detectors
+          - Compensation subtracts that spillover; the matrix says how much
+        skills:
+          - Importing an experiment and giving each tube its role
+          - Plots, axes and a first gate
+          - The Spectral viewer
+          - Turning compensation on and off, and reading the matrix
+        story: 'Opens the case: three tubes, labels lost.'
+      - code: F2
+        id: flow_course_2_compensation
+        title: Compensation & Clean-up Gates
+        short: Compensation
+        kind: course
+        status: new-data
+        description: |-
+          Build a spillover matrix from your FMO controls, check it against the cytometer's, then gate out dead cells and find the Leukocytes.
+        minutes: 50
+        requires:
+          - F1
+        goal: |-
+          Make the data trustworthy before counting anything: a correct compensation matrix, then the dead cells and debris out of the way.
+        theory:
+          - 'Controls have different jobs: setting up, placing gates, comparing biology'
+          - An FMO shows where 'positive' starts once every other dye has spilled in
+          - |-
+            Compensation corrects the average, not the spread: values below zero afterwards are normal
+          - Dead cells take up PI and stick to antibodies, which fakes positives
+        skills:
+          - Building a matrix from the FMO controls
+          - Comparing it with the cytometer's own matrix
+          - Live and Leukocyte gates
+        story: Before answering the lab, make sure you aren't counting junk.
+      - code: F3
+        id: flow_course_3_gating
+        title: Immunophenotyping & the Pipeline
+        short: Gating strategy
+        kind: course
+        status: new-data
+        description: |-
+          Identify T-cells and B-cells inside your Leukocytes, split T-cells into CD4/CD8 subsets, master the Pipeline view, and work out which organ each mystery sample came from.
+        minutes: 40
+        requires:
+          - F2
+        goal: Answer the case, with every number tied to the population it is a share of.
+        theory:
+          - A gating strategy is a chain of decisions you can report
+          - '% of parent and % of all events answer different questions'
+          - Where T and B cells mature, and where mature cells live
+        skills:
+          - T and B cell gates, then CD4 and CD8
+          - 'The Pipeline view: one strategy across every sample'
+        story: 'The reveal: which sample is which organ.'
+
+  - id: flow_conventional
+    title: Conventional
+    kind: track
+    description: |-
+      Go past hand gating: let clustering find populations, audit every gate against them, and analyse functional assays.
+    stations:
+      - code: A1
+        id: flow_course_4_analysis
+        title: 'Population Analysis: Run & Validate'
+        short: Population analysis
+        kind: course
+        status: new-data
+        description: |-
+          Let UMAP and HDBSCAN independently cluster Sample C with zero manual gates, then prove the result out against your own hand-gating.
+        minutes: 55
+        requires: []
+        goal: |-
+          Let the data propose populations, then check them against the markers and your hand gates.
+        theory:
+          - 'UMAP keeps neighbours, not distances: far apart on the map doesn''t mean more different'
+          - Density clustering (HDBSCAN), and why some cells are left as noise
+          - A cluster is a hypothesis until the markers and the gates back it
+        skills:
+          - UMAP and HDBSCAN on one sample
+          - Colouring the map by marker
+          - Comparing clusters with hand gates
+        data: The MICB 323 set from Fundamentals, so the new tool meets tissue you already know.
+      - code: A2
+        id: flow_course_5_sample_lens
+        title: 'Sample Lens: Check Every Gate'
+        short: Sample Lens
+        kind: course
+        status: new-data
+        description: |-
+          Hold your whole gating strategy up against A1's clusters: backgate every population (in a focus view built for it), find the cells no gate holds and turn them into real gates, read flags across samples, and catch a bad gate edge the moment you draw it.
+        minutes: 44
+        requires:
+          - A1
+        goal: Move between clusters and gates in both directions, and across samples.
+        theory:
+          - 'Backgating: checking where a gate''s cells sit upstream'
+          - Cells no gate holds are a finding, not noise
+        skills:
+          - The Sample Lens
+          - Turning ungated cells into gates
+          - Flags across samples
+        data: The MICB 323 set from Fundamentals, so the new tool meets tissue you already know.
+      - code: A3
+        id: flow_course_clustering_methods
+        title: 'Second Opinions: FlowSOM & PhenoGraph'
+        short: Second opinions
+        kind: course
+        status: new-data
+        description: |-
+          Run two more clustering methods on the cells UMAP clustered: read FlowSOM's tree and PhenoGraph's cluster graph, see how each chooses its grain, then ask the Sample Lens which findings the methods agree on.
+        minutes: 45
+        requires:
+          - A2
+        goal: A population only one algorithm finds is a weak result.
+        theory:
+          - 'FlowSOM: a self-organising map, then metaclusters'
+          - 'PhenoGraph: a nearest-neighbour graph split into communities'
+          - Resolution and neighbour count are your choices, and they set the grain
+        skills:
+          - FlowSOM and PhenoGraph
+          - Comparing methods on the same cells
+        data: The MICB 323 set from Fundamentals, so the new tool meets tissue you already know.
+      - code: A4
+        id: flow_course_6_reporting
+        title: Derived Parameters, Statistics & Comparisons
+        short: Stats & comparisons
+        kind: course
+        status: new-data
+        description: |-
+          Build a per-cell B220 ÷ CD45 derived parameter, then use your A1 populations — the hand-gated B-cells and the UMAP-exported UMAP B Cells — to test whether they measure the same, with the Statistics table and charts and the Comparisons charts.
+        minutes: 35
+        requires:
+          - A2
+        goal: Turn populations into numbers a lab can use.
+        theory:
+          - 'Derived parameters: a new value per cell, such as a ratio of two channels'
+          - Median or mean on skewed data
+          - Why a comparison needs replicates
+        skills:
+          - A B220 ÷ CD45 derived parameter
+          - The Statistics table and charts
+          - Comparisons across samples
+        data: The MICB 323 set from Fundamentals, so the new tool meets tissue you already know.
+      - code: A5
+        id: flow_course_auto_gating
+        title: 'Auto Gating: Let It Draw, Then Audit It'
+        short: Auto Gating
+        kind: course
+        status: planned
+        description: |-
+          Let Auto Gating build the whole hierarchy from your controls, then hold every gate it drew up against the Sample Lens and decide which ones you'd keep.
+        minutes: 40
+        requires: []
+        goal: 'Treat an automatic gate like a junior analyst''s work: check every one.'
+        theory:
+          - What a mixture model assumes about a population
+          - 'Where automatic gates fail: rare populations and continuous expression'
+          - 'An audit trail: which gates you kept, changed or threw out, and why'
+        skills:
+          - The Auto Gating tab end to end
+          - Auditing its gates in the Sample Lens
+      - code: A6
+        id: flow_course_functional_assays
+        title: 'Functional Assays: Dividing or Dying?'
+        short: Dividing or dying?
+        kind: course
+        status: open
+        course: a6-functional-assays
+      - code: AX1
+        id: flow_challenge_who_responded
+        title: Who Responded?
+        short: Who responded?
+        kind: challenge
+        status: planned
+        description: |-
+          An intracellular cytokine run, labels lost. Which tubes were stimulated, and which cytokine combination grew the most over background?
+        minutes: 25
+        requires:
+          - A6
+        question: |-
+          Which tubes were stimulated, and which cytokine combination grew the most over background?
+        data: 'Still being chosen: it needs an openly licensed stimulation run.'
+      - code: AX2
+        id: flow_challenge_cell_cycle
+        title: Where Did the Cycle Stop?
+        short: Cell cycle
+        kind: challenge
+        status: planned
+        description: |-
+          Cells treated several ways and stained for DNA. Which treatment holds cells in which phase, and does any of them push cells into sub-G1?
+        minutes: 25
+        requires:
+          - A6
+        question: Which treatment stops the cycle, which kills, and which does both?
+        data: |-
+          U-87MG glioma cells under temozolomide, azithromycin and doxycycline, alone and together, with PI and Annexin V (Mendeley d4r5h95356, CC BY 4.0). A6 never shows it.
+      - code: AX3
+        id: flow_challenge_ungated_population
+        title: The Population Nobody Gated
+        short: Hidden population
+        kind: challenge
+        status: planned
+        description: |-
+          Cluster a sample you haven't analysed with any method you like, find the cluster no gate holds, make it a gate and say what it is.
+        minutes: 25
+        requires:
+          - A3
+        question: Which population did no gate catch, and what is it?
+        data: A MICB 323 sample the courses never clustered.
+      - code: AX4
+        id: flow_challenge_report_it
+        title: Report It
+        short: Report it
+        kind: challenge
+        status: planned
+        description: |-
+          Your PI wants the CD4:CD8 ratio across every sample by tonight: one figure and one statistics export, ready to send.
+        minutes: 20
+        requires:
+          - A4
+        question: What is the CD4:CD8 ratio in each sample, as a figure and a table?
+        data: The MICB 323 set.
+
+  - id: flow_spectral
+    title: Spectral
+    kind: track
+    description: |-
+      From compensation to unmixing: signatures across every detector, checking them before you trust them, and the autofluorescence that tissue brings.
+    stations:
+      - code: B1
+        id: flow_course_spectral_basics
+        title: More Detectors Than Dyes
+        short: Unmixing basics
+        kind: course
+        status: open
+        course: b1-more-detectors-than-dyes
+      - code: B2
+        id: flow_course_spectral_checks
+        title: Check Before You Trust
+        short: Check signatures
+        kind: course
+        status: planned
+        description: |-
+          One wrong signature costs more than any solver choice. Check every signature, pick a solver and know why, then review the unmix for false spread.
+        minutes: 45
+        requires:
+          - B1
+        goal: Catch a bad control before it becomes a fake population.
+        theory:
+          - One wrong spectrum costs more than any choice of solver
+          - Weighted or ordinary least squares, and when each fits
+          - 'Reading an unmix: false spread on N×N plots, and the pair check'
+        skills:
+          - Signature checks
+          - Choosing the solver
+          - The review step
+      - code: B3
+        id: flow_course_spectral_negatives
+        title: 'Honest Negatives: Autofluorescence and FMOs'
+        short: Honest negatives
+        kind: course
+        status: open
+        course: b3-honest-negatives
+      - code: BX1
+        id: flow_challenge_broken_control
+        title: The Broken Control
+        short: Broken control
+        kind: challenge
+        status: planned
+        description: |-
+          One single-stain control in this set has a wrong signature. Find it, and say what went wrong with it.
+        minutes: 20
+        requires:
+          - B2
+        question: Which reference control is bad, and what is wrong with it?
+        data: |-
+          Reference controls from a 42-colour mouse panel built to be hard to unmix, whose authors documented what went wrong (AutoSpectral, Burton, Dooley & Liston; Mendeley y2zp5xx2hg, CC BY 4.0).
+      - code: BX2
+        id: flow_challenge_unmix_yourself
+        title: Unmix It Yourself
+        short: Unmix it yourself
+        kind: challenge
+        status: planned
+        description: |-
+          A tumour you haven't seen, no guidance: unmix it from its own controls, gate the immune cells and report how many of the live cells they are.
+        minutes: 35
+        requires:
+          - B3
+        question: In a tumour you haven't seen, what share of live cells are immune cells?
+        data: A tumour from the Petti set that the courses never use.
+      - code: BX3
+        id: flow_challenge_dont_unmix_twice
+        title: Don't Unmix Twice
+        short: Unmix twice?
+        kind: challenge
+        status: planned
+        description: |-
+          Some of these files were already unmixed by the cytometer. Which ones, and what should happen to each?
+        minutes: 15
+        requires:
+          - B1
+        question: Which of these files are already unmixed, and must be left alone?
+        data: |-
+          An earlier, already-unmixed release of the Petti set (Zenodo 17568671, CC BY 4.0) mixed in with raw files.
+      - code: BX4
+        id: flow_challenge_two_greens
+        title: Two Greens
+        short: Two greens
+        kind: challenge
+        status: planned
+        description: |-
+          Four fluorescent proteins on a spectral cytometer. Which two can't be told apart in one channel, and can unmixing separate them?
+        minutes: 20
+        requires:
+          - B2
+        question: Can one conventional channel tell GFP from YFP? Can unmixing?
+        data: |-
+          C. elegans carrying GFP, YFP, mCherry and mKO2, with a control strain for each (CELeidoscope, Zenodo 19221995, CC BY 4.0).
+
+  - id: flow_reporter
+    title: Reporters (synbio)
+    kind: track
+    description: |-
+      Flow as synthetic biologists use it: reading what a genetic circuit does, one cell at a time, with derived parameters that take the noise out.
+    stations:
+      - code: C1
+        id: flow_course_reporter_basics
+        title: Reading a Reporter
+        short: Reading reporters
+        kind: course
+        status: open
+        course: c1-reading-a-reporter
+      - code: C2
+        id: flow_course_reporter_derived
+        title: Derived Parameters for Circuits
+        short: Derived parameters
+        kind: course
+        status: open
+        course: c2-derived-parameters
+      - code: C3
+        id: flow_course_reporter_induction
+        title: Induction Series
+        short: Induction series
+        kind: course
+        status: open
+        course: c3-induction-series
+      - code: C4
+        id: flow_course_reporter_spectra
+        title: Fluorescent Proteins on a Spectral Cytometer
+        short: Proteins, spectral
+        kind: course
+        status: planned
+        description: |-
+          An elective that joins two tracks: why GFP and YFP clash in one channel, and how their full signatures separate them.
+        minutes: 30
+        requires:
+          - C1
+          - B1
+        goal: Separate fluorescent proteins by their whole signatures.
+        data: |-
+          C. elegans carrying GFP, mCherry and mKO2 on a spectral cytometer (CELeidoscope, Zenodo 19221995, CC BY 4.0).
+      - code: CX1
+        id: flow_challenge_is_it_on
+        title: Is It On?
+        short: Is it on?
+        kind: challenge
+        status: planned
+        description: |-
+          Six strains, one reporter. Call each one off, graded or bimodal, and choose the number you'd report for it.
+        minutes: 20
+        requires:
+          - C1
+        question: Is each strain off, graded or bimodal, and which number would you report for it?
+        data: |-
+          An aTc titration of TetR circuits the courses never show (Hensel 2017, Zenodo 944156, CC BY 4.0).
+      - code: CX2
+        id: flow_challenge_remove_the_noise
+        title: Take Out the Noise
+        short: Take out noise
+        kind: challenge
+        status: planned
+        description: This reporter rises with cell size. Build a derived parameter that doesn't.
+        minutes: 20
+        requires:
+          - C2
+        question: Can you build a channel that no longer tracks cell size?
+        data: The Hensel 2019 aTc series, which the courses leave out.
+      - code: CX3
+        id: flow_challenge_find_the_switch
+        title: Where's the Switch?
+        short: Find the switch
+        kind: challenge
+        status: planned
+        description: |-
+          An induction series, no guidance. Which dose gives half the maximal response, and how leaky is the circuit with no inducer at all?
+        minutes: 30
+        requires:
+          - C3
+        question: At what dose is the switch half on, and how leaky is it?
+        data: |-
+          One LacI circuit from the Phillips lab's dose-response study (Razo-Mejia et al. 2018, CaltechDATA D1.224, CC BY).
+
+  - id: flow_capstone
+    title: Capstone
+    kind: capstone
+    description: One case that needs all three tracks.
+    stations:
+      - code: CAP
+        id: flow_challenge_collaborators_files
+        title: The Collaborator's Files
+        short: The final case
+        kind: challenge
+        status: planned
+        description: |-
+          A collaborator sends a spectral panel run on reporter mice and on wild-type mice, and one population looks wrong in the reporter mice. Unmix it, gate it, measure the reporter, find out why, and send them a clean result.
+        minutes: 60
+        requires: []
+        question: In the reporter mice a population appears that wild-type mice don't have. Is it biology?
+        skills:
+          - Checking the run before analysing it
+          - Unmixing with the reporter as its own signature
+          - Gating the immune hierarchy with honest boundaries
+          - Measuring the reporter in the cells that should carry it
+          - Sending back a figure, statistics and what you found
+        data: |-
+          Spleen and lung from reporter and wild-type mice, stained with 42 colours on a five-laser spectral cytometer (AutoSpectral, Burton, Dooley & Liston; Mendeley y2zp5xx2hg, CC BY 4.0).

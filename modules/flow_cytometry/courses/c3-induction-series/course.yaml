@@ -1,0 +1,553 @@
+# Imported from AruFlow by tools/import_from_aruflow.py. Until AruFlow reads this file, edits here are suggestions.
+id: flow_course_reporter_induction
+code: C3
+title: Induction Series
+description: |-
+  One plasmid, ten inducer doses, three days. Record the design, tell a dimmer from a switch, and read leakiness, fold change and the half-way dose from your own numbers.
+minutes: 45
+requires:
+  - C2
+badge: Dose Responder
+license: CC-BY-4.0
+authors:
+  - Karcytics
+datasets:
+  - iptg-induction
+story: |-
+  Before building on a published inducible plasmid, the student team tests it: ten IPTG doses on three days, beside the same cells with no GFP.
+goal: 'Read a dose response honestly: dimmer or switch, leakiness, fold change, half-way.'
+theory:
+  - How the lac repressor and IPTG make a dial
+  - Dimmer (one peak that slides) or switch (two peaks)
+  - Leakiness, measured against the autofluorescence floor
+  - Fold change with the floor taken out, and the half-way dose (EC50)
+  - Why doses step by multiplying, and why days are repeats
+skills:
+  - Experiment Design filled from the file names
+  - One gate checked across three days
+  - Histogram overlay of a dose series
+  - Medians across 33 tubes, exported with their design
+data: |-
+  E. coli with GFP under the lac repressor (pJS102) at ten IPTG doses and a strain with no GFP, on three days (Silva, Lopes, Grilo & Hensel 2019, Zenodo 2671633, MIT).
+steps:
+
+  - id: ci_s01_intro
+    type: read
+    text: |-
+      Chapter 1 of 5 · The case 🎚️
+
+      The student team's sensor needs a **dial**: a way to set how much of a protein the cells make. A lab in Portugal published one, **pJS102**: GFP under the **lac repressor**, turned up by the inducer **IPTG**.
+
+      Before building on it, the team tests it: **ten IPTG doses** from 0 to 1250 µM, on **three different days**, beside **pZH501**, the same cells with no GFP.
+
+      Four questions: Is it a **dimmer** or a **switch**? How **leaky** is it with no IPTG? How far does it turn up, and where is **half-way**? Does it give the **same answer every day**? The files are real, shared with Silva et al. 2019.
+    next: ci_s02_warmup_floor
+
+  - id: ci_s02_warmup_floor
+    type: question
+    text: |-
+      Warm-up from C1 🔁 You compared every promoter with **pNeg**, the strain with no GFP, not with zero. Why?
+    choices:
+      - text: pNeg sets the trigger threshold
+        feedback: The trigger is set on scatter, before any strain is run.
+      - text: Cells glow a little on their own, without any GFP
+        correct: true
+      - text: pNeg was the brightest strain
+        feedback: 'It was the dimmest: it has no GFP gene at all.'
+    explanation: |-
+      Autofluorescence puts a floor under every reading. Today pZH501 plays pNeg's part: the same cells, with no GFP.
+    question_id: ci_warmup_floor
+    next: ci_s03_warmup_number
+
+  - id: ci_s03_warmup_number
+    type: question
+    text: |-
+      Warm-up from C1 🔁 pWeak's whole curve moved a little to the right. Which number described it honestly?
+    choices:
+      - text: '% GFP+, past a line from pNeg'
+        feedback: For a curve that shifts as a whole, % GFP+ mostly says where the line went.
+      - text: The median, as a fold over the floor
+        correct: true
+      - text: The brightest cell's value
+        feedback: 'One cell says nothing about the rest: the median describes them all.'
+    explanation: |-
+      A graded response is one population, so its median describes it. Two populations (pStrong's on and off) needed % on plus the on cells' median.
+    question_id: ci_warmup_number
+    next: ci_s04_lac
+
+  - id: ci_s04_lac
+    type: read
+    text: |-
+      How the dial works 🧬
+
+      - **LacI**, the lac repressor, sits on the DNA just in front of the GFP gene and blocks it.
+      - **IPTG** binds LacI and pulls it off the DNA, so the gene can be read.
+      - More IPTG frees more often, so the cells make more GFP, until every copy is free: **saturation**.
+
+      Words for reading the curve: **leakiness** is the output with no inducer at all; **fold change** is how far the dial turns, full over off; the **half-way dose** (EC50) is where the output is half-way between off and full.
+    next: ci_s05_predict_leak
+
+  - id: ci_s05_predict_leak
+    type: prediction
+    text: Your prediction 🔮 With **no IPTG at all**, how bright will pJS102's cells be?
+    choices:
+      - text: 'As dim as pZH501: LacI shuts the gene off'
+      - text: 'A little above pZH501: some GFP leaks through'
+      - text: About half as bright as at full dose
+      - text: Not sure yet
+    explanation: You'll see it in Chapter 4.
+    question_id: ci_leak_guess
+    next: ci_s05b_predict_shape
+
+  - id: ci_s05b_predict_shape
+    type: prediction
+    text: Your prediction 🔮 At a **middle dose**, say 50 µM, what will the cells be doing?
+    choices:
+      - text: 'Every cell part-way on: one peak, in between'
+      - text: 'Some cells fully on, the rest off: two peaks'
+      - text: Not sure yet
+    explanation: You'll see it in Chapter 4.
+    question_id: ci_shape_guess
+    next: ci_s06_check_workspace
+
+  - id: ci_s06_check_workspace
+    type: do
+    web: false
+    text: Checking this workspace is ready for a new experiment...
+    next: ci_s07_ask_download
+    on_fail: ci_s06_busy
+
+  - id: ci_s06_busy
+    type: read
+    web: false
+    text: |-
+      This workspace has other samples 📁
+
+      This course is a new experiment, so it needs a workspace of its own. In the Hub, create a new workflow for Flow Cytometry, then start this course from the Academy there. Everything here stays as it is.
+    next: __abandon__
+
+  - id: ci_s07_ask_download
+    type: app
+    web: false
+    text: |-
+      Chapter 2 of 5 · The files 📂
+
+      Do you need the course's files? I can fetch them now ({…}, once). If you already have them, skip.
+    accept: Download Files
+    decline: Skip
+    on_accept: ci_s07b_download
+    on_decline: ci_s08b_import_text
+
+  - id: ci_s07b_download
+    type: app
+    web: false
+    text: Preparing your files...
+    next: ci_s08_wait
+
+  - id: ci_s08_wait
+    type: do
+    web: false
+    text: |-
+      Getting your {…} files ready 📂
+
+      If they're already on this computer, this is instant. Otherwise Karcytics downloads the authors' record from Zenodo ({…}, once), keeps the {…} files this course uses and deletes the rest.
+    hint: 'Still downloading: a few minutes on a slower connection.'
+    wordings:
+      - '{…}'
+    next: ci_s08b_import_text
+
+  - id: ci_s10_files
+    type: read
+    text: |-
+      What's in the {…} files 🗂️
+
+      Eleven tubes a day, for three days in December 2018, on a Bio-Rad S3. Each name says the **day**, the **plasmid** and the **dose**: **Day2_pJS102_4.5uM** is pJS102 at 4.5 µM IPTG on day 2, and **Day2_pZH501_noGFP** is that day's floor.
+
+      This instrument spells its channels out: **FSC-AREA**, **SSC-HEIGHT** and so on. GFP is read on **FL1** (blue 488 nm laser, green filter).
+    web_text: |-
+      What's in the 33 files 🗂️
+
+      Eleven tubes a day, for three days in December 2018, on a Bio-Rad S3. Each name says the **day**, the **plasmid** and the **dose**: **Day2_pJS102_4.5uM** is pJS102 at 4.5 µM IPTG on day 2, and **Day2_pZH501_noGFP** is that day's floor.
+
+      This instrument spells its channels out: **FSC-AREA**, **SSC-HEIGHT** and so on. GFP is read on **FL1** (blue 488 nm laser, green filter).
+    next: ci_s11_roles
+
+  - id: ci_s11_roles
+    type: do
+    text: |-
+      Roles, as in C1 🏷️
+
+      Set the three **pZH501** tubes to **Unstained** and the thirty **pJS102** tubes to **Full Panel**: **Roles & Groups → 🏷️ Bulk Assign Roles…** sets several at once.
+    hint: The three pZH501 tubes are Unstained; every pJS102 tube is Full Panel.
+    next: ci_s12_design_why
+
+  - id: ci_s12_design_why
+    type: read
+    text: |-
+      Record the design 🧪
+
+      A file name is only text. **Experiment Design** records what each tube *is*: its **Condition** (here, the dose) and its **Day**. Statistics exports then carry those columns beside every number, ready for a dose-response plot, and groups can be made from them.
+    next: ci_s13_design
+
+  - id: ci_s13_design
+    type: do
+    text: |-
+      Fill it from the names ✍️
+
+      Open **Roles & Groups → 🧪 Experiment Design…**. In the row at the bottom:
+      - **Set Day from word 1** of each sample's name, then **Fill**
+      - **Set Condition from word 3**, then **Fill**
+
+      Words are split at the underscores: in Day2_pJS102_4.5uM, word 3 is 4.5uM. Check the table, then click **Done**.
+    hint: |-
+      Day comes from word 1 (Day1, Day2, Day3) and Condition from word 3 (0uM ... 1250uM, noGFP).
+    next: ci_s14_why_day
+
+  - id: ci_s14_why_day
+    type: question
+    text: Why record the **day** at all, when every day ran the same doses?
+    choices:
+      - text: To sort the files by date
+        feedback: The names already sort that way. The day matters for the numbers.
+      - text: So a day-to-day difference can be told apart from the dose's effect
+        correct: true
+      - text: Days don't matter for bacteria
+        feedback: Cultures, instrument settings and laser power all change between days.
+    explanation: |-
+      Three days are three independent repeats. If they agree, the curve belongs to the plasmid; if one day is off, you'll see it, instead of mistaking it for biology.
+    question_id: ci_why_day
+    next: ci_s15_gating_tab
+
+  - id: ci_s15_gating_tab
+    type: do
+    text: |-
+      Chapter 3 of 5 · The cells 🔎
+
+      Click the **Gating** tab at the top.
+    next: ci_s16_open_floor
+
+  - id: ci_s16_open_floor
+    type: do
+    text: 'Double-click **Day1_pZH501_noGFP** in the Sample List: day 1''s floor.'
+    next: ci_s17_axes
+
+  - id: ci_s17_axes
+    type: do
+    text: |-
+      Scatter on log, as in C1 📐
+
+      Set **X** to **FSC-AREA** and **Y** to **SSC-AREA**. Then click **⚙ Transforms** and choose **Log** on both the **X-Axis** and **Y-Axis** tabs. Close the dialog when the cloud has room.
+    hint: X FSC-AREA, Y SSC-AREA, and Log on both tabs of ⚙ Transforms.
+    next: ci_s18_bacteria
+
+  - id: ci_s18_bacteria
+    type: do
+    text: |-
+      Your turn ✍️
+
+      Draw a **Polygon** around the main cloud and name it **Bacteria**. Leave out the scattered events far from it, and leave a little room around the edge: 33 tubes from three days will share this gate.
+    hint: Name it exactly Bacteria, and keep most of the cloud inside it.
+    stuck_hint: |-
+      Need a hand? Click **Polygon** in the Gating ribbon, click around the cloud, double-click to close it, and name it **Bacteria**.
+    next: ci_s19_days_kept
+
+  - id: ci_s19_days_kept
+    type: do
+    web: false
+    text: Checking your gate on day 2 and day 3...
+    next: ci_s20_gate_fine
+    on_fail: ci_s19b_widen
+
+  - id: ci_s19b_widen
+    type: do
+    web: false
+    text: |-
+      Your gate misses part of the later days ✂️
+
+      Day 2 and day 3 scatter less light to the side than day 1: their clouds sit a little lower. Double-click **Day2_pJS102_0uM** (click **↑ Parent Gate** if it opens on Bacteria) and set **X** to **FSC-AREA** and **Y** to **SSC-AREA** to see your gate. Drag its lower corners down until the cloud fits: with Auto-Copy on, every tube gets the change.
+    hint: Widen the gate down until the day 2 and day 3 clouds fit, keeping day 1's too.
+    next: ci_s20_gate_fine
+
+  - id: ci_s20_gate_fine
+    type: read
+    text: |-
+      One gate, three days ✅
+
+      Your gate keeps most of every tube's cloud on all three days. A day's cloud can drift (a different culture, a new laser warm-up), which is why you checked it on the other days instead of trusting day 1.
+
+      No singlet gate today: this course reads medians, and the few doublets inside the cloud barely move a median. The authors kept only the densest part of each cloud, for the same reason: to read typical single cells.
+    next: ci_s21_comparisons
+
+  - id: ci_s21_comparisons
+    type: do
+    text: |-
+      Chapter 4 of 5 · Dimmer or switch? 🔦
+
+      Overlay day 1's doses to see their whole curves. Click the **Comparisons** tab.
+    next: ci_s22_pick
+
+  - id: ci_s22_pick
+    type: do
+    text: |-
+      Click **Edit Population Selection** (highlighted) and click **None**. Then check **Bacteria** in six day 1 columns: **noGFP**, **0uM**, **10uM**, **50uM**, **250uM** and **1250uM**. Close the picker.
+    hint: Six Bacteria cells checked, one per tube, and the picker closed.
+    next: ci_s23_overlay_type
+
+  - id: ci_s23_overlay_type
+    type: do
+    text: Select **📊 Histogram Overlay** as the plot type.
+    next: ci_s24_overlay_settings
+
+  - id: ci_s24_overlay_settings
+    type: do
+    text: |-
+      Set it up 🎛️
+
+      - **Channels:** check only **{…}**.
+      - **Layout:** **Overlay (all on one axis)**.
+      - **X-axis scale:** **Log₁₀**: the doses span a thousandfold, and so does GFP.
+    web_text: |-
+      Set it up 🎛️
+
+      - **Channels:** check only **FL1-AREA**.
+      - **Layout:** **Overlay (all on one axis)**.
+      - **X-axis scale:** **Log₁₀**: the doses span a thousandfold, and so does GFP.
+    next: ci_s25_generate
+
+  - id: ci_s25_generate
+    type: do
+    text: Click **🔬 Generate Plot** (highlighted). Cyto carries on once it's ready.
+    next: ci_s26_shape
+
+  - id: ci_s26_shape
+    type: question
+    text: Follow the curves from 0 to 1250 µM. What does a higher dose do to them?
+    choices:
+      - text: A second peak grows while the first shrinks
+        feedback: 'Look again: each dose has one main peak, in a different place.'
+      - text: The single peak slides to the right
+        correct: true
+      - text: The curves stay put and get taller
+        feedback: Their heights are similar. It's where each peak sits that changes.
+    explanation: |-
+      One peak that slides is a dimmer: every cell part-way on, more with more IPTG. A switch would show two peaks, off and on, trading cells as the dose rose.
+    question_id: ci_shape
+    next: ci_s27_shape_reveal
+
+  - id: ci_s27_shape_reveal
+    type: read
+    text: |-
+      Your prediction 🔮
+
+      You predicted: **{answer:ci_shape_guess}**.
+
+      pJS102 is a dimmer: at 50 µM every cell sits part-way on. That's what the team wanted, a dial that sets every cell to the same level. It also settles the number to report: one population, so the **median**.
+    next: ci_s28_leak_look
+
+  - id: ci_s28_leak_look
+    type: question
+    text: Now compare the **0uM** curve with **noGFP**'s. Where does 0 µM sit?
+    choices:
+      - text: 'On top of noGFP: no GFP at all'
+        feedback: 'Look at the peaks: 0 µM''s sits clearly to the right of noGFP''s.'
+      - text: A little to the right of noGFP
+        correct: true
+      - text: Near 1250 µM's
+        feedback: 'It''s far below 1250 µM''s: the dial is mostly off.'
+    explanation: |-
+      With no IPTG the cells still make a little GFP: LacI lets go of the DNA now and then. That's leakiness.
+    question_id: ci_leak_look
+    next: ci_s29_leak_reveal
+
+  - id: ci_s29_leak_reveal
+    type: read
+    text: |-
+      Your prediction 🔮
+
+      You predicted: **{answer:ci_leak_guess}**.
+
+      No repressor holds a gene off completely. For a team that needs a protein **off**, the leak matters as much as the full level: the numbers come next.
+    next: ci_s30_statistics
+
+  - id: ci_s30_statistics
+    type: do
+    text: |-
+      Chapter 5 of 5 · The numbers 📊
+
+      Click the **Statistics** tab.
+    next: ci_s31_pops
+
+  - id: ci_s31_pops
+    type: do
+    text: |-
+      Click **Edit Population Selection** (highlighted), click **None**, then check the **Bacteria** row, every tube. Close the picker.
+    hint: Only the Bacteria row checked, then the picker closed.
+    next: ci_s32_stats
+
+  - id: ci_s32_stats
+    type: do
+    text: 'Check only **MFI**, the median: one number per tube, the honest one for a dimmer.'
+    next: ci_s33_channel
+
+  - id: ci_s33_channel
+    type: do
+    text: |-
+      Click the channel button beside **MFI** (highlighted), tick **{…}** and untick any other channel.
+    web_text: |-
+      Click the channel button beside **MFI** (highlighted), tick **FL1-AREA** and untick any other channel.
+    next: ci_s34_compute
+
+  - id: ci_s34_compute
+    type: do
+    text: Click **📊 Compute Statistics** (highlighted). Cyto carries on once it's ready.
+    next: ci_s37_read_numbers
+
+  - id: ci_s37_read_numbers
+    type: app
+    web: false
+    text: Reading your numbers...
+    next: ci_s38_your_numbers
+
+  - id: ci_s38_your_numbers
+    type: read
+    text: Your numbers 🔢
+    web_text: |-
+      Your numbers
+
+      Read the medians of **FL1-AREA** in your Bacteria gate, for every tube (AruFlow lists them for you here).
+
+      Four questions about them.
+    wordings:
+      - |-
+        Your numbers 🔢
+
+        Medians of {…} in your Bacteria gate (the Statistics table has every tube):
+        {…}
+
+        Four questions about them.
+    next: ci_s39_leak
+
+  - id: ci_s39_leak
+    type: question
+    text: How should the team describe pJS102 with **no IPTG**?
+    choices:
+      - text: 'Off: 0 µM is the floor'
+        feedback: 'Your numbers put 0 µM a few times above the floor: it isn''t off.'
+      - text: 'Leaky: 0 µM is a few times above the floor'
+        correct: true
+      - text: 'Leaky: 0 µM is as bright as the floor'
+        feedback: 'As bright as the floor means no GFP at all: that would be off, not leaky.'
+    explanation: |-
+      Leakiness is measured against the floor, not against zero: the same cells with no GFP show what autofluorescence alone gives.
+    question_id: ci_leak
+    next: ci_s40_net_fold
+
+  - id: ci_s40_net_fold
+    type: question
+    text: 1250 µM over 0 µM is the dial's fold change. Is it the dial's own range?
+    choices:
+      - text: 'Yes: full over off, as measured'
+        feedback: Both readings carry the floor, and it shrinks the ratio. Take it out first.
+      - text: Full over off, after taking the floor out of both
+        correct: true
+      - text: Full over the floor
+        feedback: That's how bright full is, not how far the dial turns from off.
+    explanation: |-
+      Autofluorescence adds the same amount to every reading, and it counts for more in the dim one. Subtract the floor from full and from off: the GFP itself turns up further than the raw ratio says.
+    wordings:
+      - On {…}, 1250 µM over 0 µM is **{…}**. Which number says how far the dial itself turns?
+    question_id: ci_net_fold
+    next: ci_s41_log_doses
+
+  - id: ci_s41_log_doses
+    type: question
+    text: |-
+      The doses go 2, 4.5, 10, 22.4, 50 … 1250 µM, about ×2.2 each step. Why not 0, 125, 250 … 1250, evenly spaced?
+    choices:
+      - text: IPTG is cheaper in small amounts
+        feedback: 'Cost isn''t the reason: an evenly spaced series would miss the curve.'
+      - text: The response changes over a hundredfold range of dose
+        correct: true
+      - text: The instrument needs it
+        feedback: 'The cytometer doesn''t care about the dose: the design is for the curve.'
+    explanation: |-
+      The curve starts rising near 10 µM and is still rising at 1250 µM. Even steps of 125 µM would put nothing below 125 µM, where the rise starts; steps that multiply sample every part of the curve.
+    question_id: ci_log_doses
+    next: ci_s42_days
+
+  - id: ci_s42_days
+    type: question
+    text: The full-dose medians on the three days are close. What does that say?
+    choices:
+      - text: 'The curve belongs to the plasmid: it repeats'
+        correct: true
+      - text: The days were run together
+        feedback: 'They were run days apart, from separate cultures: that''s what makes them repeats.'
+      - text: Three days is too few to say anything
+        feedback: 'Three independent repeats that agree are what most papers report: mean ± error.'
+    explanation: |-
+      Independent repeats that agree let you put error bars on the curve. A plot of one day would show the curve, but not whether it would come out the same again.
+    wordings:
+      - |-
+        The full-dose medians on the {…} days are {…}: the highest is {…} above the lowest. What does that say?
+    question_id: ci_days
+    next: ci_s43_dark_cells
+
+  - id: ci_s43_dark_cells
+    type: question
+    text: |-
+      Even at 1250 µM, a few cells per hundred sit at the floor (more on day 2). Does that change the median much?
+    choices:
+      - text: 'Yes: every cell counts equally in a median'
+        feedback: Every cell counts once, but a median only moves if the middle cell does.
+      - text: 'No: the middle cell is still a bright one'
+        correct: true
+      - text: It halves it
+        feedback: 'Only a few per hundred are dark: the middle of the line is still bright.'
+    explanation: |-
+      That's why a median suits this data. The record doesn't say what the dark events are: cells that lost the plasmid, dead cells or debris inside the gate. A mean would be pulled down by them; the median barely moves.
+    question_id: ci_dark_cells
+    next: ci_s44_export
+
+  - id: ci_s44_export
+    type: read
+    text: |-
+      From table to curve 📈
+
+      A dose-response plot puts dose on a log axis and the median on the other, one point per day or a mean ± error. **📤 Export Table…** (highlighted) writes this table with the **Condition** and **Day** columns you set beside each tube, ready for that plot in your statistics tool. Try it now if you like, or later.
+    next: ci_s45_case_closed
+
+  - id: ci_s45_case_closed
+    type: read
+    text: |-
+      Case closed 🧾
+
+      **Dimmer or switch?** A dimmer: one peak that slides, every cell part-way on.
+      **How leaky?** A few times above the floor with no IPTG.
+      **Same every day?** Your numbers showed how close the days were.
+
+      The team can build on pJS102, and knows its limit: it never goes fully off.
+    wordings:
+      - |-
+        Case closed 🧾
+
+        **Dimmer or switch?** A dimmer: one peak that slides, every cell part-way on.
+        **How leaky?** {…} to {…} the floor with no IPTG.
+        **How far, and where's half-way?** {…} to {…} once the floor is out, with half-way {…}.
+        **Same every day?** The full-dose medians are within {…} of each other.
+
+        The team can build on pJS102, and knows its limit: it never goes fully off.
+    next: ci_s46_save
+
+  - id: ci_s46_save
+    type: do
+    text: 'Save your work: click **⚠️ Save Workspace** (highlighted) at the top right.'
+    hint: Click **⚠️ Save Workspace**, give it a name, and click Save.
+    next: ci_s47_done
+
+  - id: ci_s47_done
+    type: read
+    text: |-
+      Induction Series complete. You're a **Dose Responder**! 🏆
+
+      You recorded a plate's design, checked one gate across three days, told a dimmer from a switch, and read leakiness, fold change and the half-way dose from your own numbers.

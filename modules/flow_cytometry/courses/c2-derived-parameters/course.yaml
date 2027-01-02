@@ -1,0 +1,563 @@
+# Imported from AruFlow by tools/import_from_aruflow.py. Until AruFlow reads this file, edits here are suggestions.
+id: flow_course_reporter_derived
+code: C2
+title: Derived Parameters for Circuits
+description: |-
+  Test a common correction instead of trusting it: read GFP's slope against cell size, build a ratio and a formula of your own, and see from the CVs how much of the spread is size.
+minutes: 40
+requires:
+  - C1
+badge: Signal Sharpener
+license: CC-BY-4.0
+authors:
+  - Karcytics
+datasets:
+  - flopr-promoters
+story: |-
+  A labmate says to divide GFP by side scatter to take out cell size. Before the student team takes the advice, it tests it on C1's pMed wells.
+goal: |-
+  Check whether a correction helps before using it: read the slope, then divide by just enough.
+theory:
+  - 'Amount, not concentration: a bigger cell holds more GFP'
+  - 'Reading a slope on log × log: 1 is in proportion, 0 is no link'
+  - Why GFP ÷ SSC overcorrects when the slope is under 1, and dividing by just enough
+  - A ratio carries the noise of both its parts
+  - Cell-to-cell noise is real biology, and size explains little of it
+skills:
+  - 'Derived parameters: the ratio template and a custom formula with a power'
+  - Plotting a derived parameter
+  - CV statistics on real and derived channels
+data: |-
+  C1's files: E. coli with no GFP and three promoter strengths, three wells each (FlopR, Robinson, Fedorec et al. 2020, Zenodo 3977408, CC BY 4.0).
+steps:
+
+  - id: cd_s01_intro
+    type: read
+    text: |-
+      Chapter 1 of 5 · The case 📏
+
+      The student team from C1 is back with **pMed**, the middle promoter. Every cell carries the same DNA, yet their GFP spreads over a tenfold range.
+
+      A labmate has a fix: *"Bigger cells make more of everything. Divide each cell's GFP by its side scatter and the noise goes away."* It's common advice. Before the team takes it, they test it.
+
+      Two questions: **how much of the spread is cell size**, and **does dividing by side scatter take it out?**
+    next: cd_s02_warmup_log
+
+  - id: cd_s02_warmup_log
+    type: question
+    text: |-
+      Warm-up from C1 🔁 You put bacteria on **log** axes. On a log axis, a cell twice as bright as another sits...
+    choices:
+      - text: Twice as far from zero
+        feedback: That's a linear axis. On log, equal ratios get equal room.
+      - text: The same distance to the right, wherever the two are
+        correct: true
+      - text: 'On top of it: log hides small differences'
+        feedback: 'Log keeps every ratio visible: 2× is the same step at 100 or 100,000.'
+    explanation: |-
+      On log, 100 to 200 and 10,000 to 20,000 are the same step. That's why a straight line on log × log means one thing grows as a power of the other.
+    question_id: cd_warmup_log
+    next: cd_s03_size_theory
+
+  - id: cd_s03_size_theory
+    type: read
+    text: |-
+      Size and a reporter 🧫
+
+      - **Amount, not concentration.** A cytometer reads how much GFP a cell holds. A cell twice the size, at the same concentration, holds twice the GFP.
+      - **Side scatter** grows with a bacterium's size and contents, so it stands in for size. It is not a ruler: it has its own noise.
+      - **Reading the slope** on log × log: GFP against SSC at **slope 1** means GFP in proportion to size. **Slope 0** means size makes no difference. Dividing by SSC is the right fix only when the slope is 1.
+    next: cd_s04_predict_slope
+
+  - id: cd_s04_predict_slope
+    type: prediction
+    text: Your prediction 🔮 For pMed, what slope will GFP against side scatter have?
+    choices:
+      - text: 'About 1: GFP in proportion to size'
+      - text: 'Between 0 and 1: bigger cells hold more, but less than in proportion'
+      - text: 'About 0: size makes no difference'
+      - text: Not sure yet
+    explanation: You'll fit it in Chapter 3.
+    question_id: cd_slope_guess
+    next: cd_s05_predict_cv
+
+  - id: cd_s05_predict_cv
+    type: prediction
+    text: |-
+      Your prediction 🔮 Divide every pMed cell's GFP by its side scatter. What happens to the spread (the CV)?
+    choices:
+      - text: 'It shrinks a lot: size was most of it'
+      - text: It shrinks a little
+      - text: It stays about the same
+      - text: It grows
+      - text: Not sure yet
+    explanation: You'll measure it in Chapter 5.
+    question_id: cd_cv_guess
+    next: cd_s06_check_c1
+
+  - id: cd_s06_check_c1
+    type: do
+    web: false
+    text: Looking for your C1 experiment...
+    next: cd_s07_found
+    on_fail: cd_s06b_check_empty
+
+  - id: cd_s07_found
+    type: read
+    web: false
+    text: |-
+      Chapter 2 of 5 · Your experiment 📂
+
+      Your C1 experiment is open: all {…} tubes, with your **Bacteria** and **Singlets** gates. Today's work builds on them.
+    next: cd_s13_gating_tab
+
+  - id: cd_s06b_check_empty
+    type: do
+    web: false
+    text: Checking this workspace is ready...
+    next: cd_s07b_ask_download
+    on_fail: cd_s06c_busy
+
+  - id: cd_s06c_busy
+    type: read
+    web: false
+    text: |-
+      This workspace has other samples 📁
+
+      C2 picks up from C1's experiment. In the Hub, open the workflow you saved at the end of C1 and start C2 there. Or create a new, empty Flow Cytometry workflow and start C2 in it: I'll help you set the experiment up again. Everything here stays as it is.
+    next: __abandon__
+
+  - id: cd_s07b_ask_download
+    type: app
+    web: false
+    text: |-
+      Chapter 2 of 5 · Your experiment 📂
+
+      This is a new workspace, so we'll set up C1's experiment again, briefly. Do you need the files? I can fetch them now ({…}, once). If you have them from C1, skip.
+    accept: Download Files
+    decline: Skip
+    on_accept: cd_s07c_download
+    on_decline: cd_s08b_import_text
+
+  - id: cd_s07c_download
+    type: app
+    web: false
+    text: Preparing your files...
+    next: cd_s08_wait
+
+  - id: cd_s08_wait
+    type: do
+    web: false
+    text: |-
+      Getting your {…} files ready 📂
+
+      If they're already on this computer from C1, this is instant. Otherwise Karcytics downloads the authors' record from Zenodo ({…}, once).
+    hint: 'Still downloading: a minute or two on a slower connection.'
+    wordings:
+      - '{…}'
+    next: cd_s08b_import_text
+
+  - id: cd_s10_gating_tab
+    type: do
+    text: |-
+      The two gates from C1, again 🔁
+
+      Click the **Gating** tab, then double-click **pNeg_1** in the Sample List.
+    next: cd_s11_bacteria
+
+  - id: cd_s11_bacteria
+    type: do
+    text: |-
+      Put **FSC-A × SSC-A** on **Log** (⚙ Transforms, both tabs) and draw a **Polygon** named **Bacteria** around the main cloud.
+
+      Leave room up and to the right: pStrong's bright cells are bigger than pNeg's, and this gate must keep them.
+    hint: |-
+      Name it Bacteria, keep most of pNeg's cloud, and leave room for pStrong's bigger cells (check it on pStrong_1 with ↑ Parent Gate).
+    next: cd_s12_singlets
+
+  - id: cd_s12_singlets
+    type: do
+    text: |-
+      Now singlets: double-click **Bacteria** in pNeg_1's gating hierarchy, put **SSC-A × SSC-H** on Log, and draw a **Polygon** named **Singlets** along the diagonal, leaving out the events below it.
+    hint: Draw it inside Bacteria, name it Singlets, and keep the diagonal line inside.
+    next: cd_s13_gating_tab
+
+  - id: cd_s13_gating_tab
+    type: do
+    text: |-
+      Chapter 3 of 5 · The trend 📈
+
+      Click the **Gating** tab at the top.
+    next: cd_s14_open_med
+
+  - id: cd_s14_open_med
+    type: do
+    text: |-
+      Double-click **pMed_1** in the Sample List, then double-click **Singlets** in its gating hierarchy: single cells only, so a clump's doubled signal can't fake a big, bright cell.
+    hint: pMed_1, then its Singlets population.
+    next: cd_s15_axes
+
+  - id: cd_s15_axes
+    type: do
+    text: Set **X** to **{…}** (size) and **Y** to **{…}** (GFP), both on **Log** (⚙ Transforms).
+    web_text: |-
+      Set **X** to **SSC-A** (size) and **Y** to **BL1-H** (GFP), both on **Log** (⚙ Transforms).
+    hint: '{…} across, {…} up, both on Log.'
+    next: cd_s16_lean
+
+  - id: cd_s16_lean
+    type: question
+    text: The cloud leans up to the right. Which reading fits?
+    choices:
+      - text: Cells with more side scatter tend to hold more GFP
+        correct: true
+      - text: GFP's light leaks into the side-scatter detector
+        feedback: |-
+          Side scatter is the laser's own blue light, filtered apart from GFP's green: pNeg, with no GFP, scatters just as much.
+      - text: The detectors saturate at the top
+        feedback: 'These values sit far below the detectors'' top: nothing is clipped.'
+    explanation: |-
+      Bigger cells hold more of everything, GFP included. The question is how much more, and that's the slope.
+    question_id: cd_lean
+    next: cd_s17_fit
+
+  - id: cd_s17_fit
+    type: app
+    web: false
+    text: Fitting your trend...
+    next: cd_s18_your_trend
+
+  - id: cd_s18_your_trend
+    type: read
+    text: |-
+      Your trend 📈
+
+      You predicted: **{answer:cd_slope_guess}**.
+
+      Bigger cells hold more GFP, but on these files less than in proportion: the slope sits between 0 and 1. And the cloud is wide, so size explains little of the spread.
+    web_text: |-
+      Your trend
+
+      Put a line through your pMed_1 Singlets, on log × log, and note its slope. Bigger cells hold more GFP, but on these files less than in proportion: the slope sits between 0 and 1. And the cloud is wide, so size explains little of the spread.
+
+      You predicted: **{answer:cd_slope_guess}**.
+    wordings:
+      - |-
+        Your trend 📈
+
+        A line through your pMed_1 Singlets, on log × log, has slope **{…}**. Across your {…} pMed wells the slopes run {…} to {…}.
+
+        You predicted: **{answer:cd_slope_guess}**.
+
+        Bigger cells do hold more GFP, but less than in proportion. And look how wide the cloud is: size explains only **{…}** of pMed_1's spread on this plot (r²). Keep both numbers in mind.
+    next: cd_s19_derived_intro
+
+  - id: cd_s19_derived_intro
+    type: read
+    text: |-
+      Chapter 4 of 5 · Dividing ➗
+
+      A **derived parameter** (ƒ) is a new number Karcytics works out for every cell from its channels. It acts like a real detector: plot it, gate on it, take statistics on it.
+
+      The labmate's fix is one: GFP ÷ SSC, cell by cell. Build it and see.
+    next: cd_s20_open_editor
+
+  - id: cd_s20_open_editor
+    type: do
+    text: Click **ƒ New Derived** (highlighted) on the Gating ribbon.
+    next: cd_s21_build_ratio
+
+  - id: cd_s21_build_ratio
+    type: do
+    text: |-
+      Build the ratio ➗
+
+      - **Start from:** Ratio A ÷ B
+      - **A:** {…}, the reporter, on top
+      - **B:** {…}, the size proxy, underneath
+
+      The formula fills in as **{…}**. Keep the name and click **Save**.
+    web_text: |-
+      Build the ratio ➗
+
+      - **Start from:** Ratio A ÷ B
+      - **A:** BL1-H, the reporter, on top
+      - **B:** SSC-A, the size proxy, underneath
+
+      The formula fills in as **[BL1-H] / [SSC-A]**. Keep the name and click **Save**.
+    hint: Ratio A ÷ B, A = {…}, B = {…}, then Save.
+    next: cd_s22_close_editor
+
+  - id: cd_s22_close_editor
+    type: do
+    text: Close the Derived Parameters window (**Close**, highlighted).
+    next: cd_s23_plot_ratio
+
+  - id: cd_s23_plot_ratio
+    type: do
+    text: |-
+      Keep **X** on **{…}** and set **Y** to your new **ƒ** parameter: derived parameters are listed after the real channels. Both axes on **Log**.
+    web_text: |-
+      Keep **X** on **SSC-A** and set **Y** to your new **ƒ** parameter: derived parameters are listed after the real channels. Both axes on **Log**.
+    hint: '{…} across on Log, the ƒ GFP ÷ SSC parameter up on Log.'
+    next: cd_s24_ratio_lean
+
+  - id: cd_s24_ratio_lean
+    type: question
+    text: |-
+      The labmate's fix on the plot: {…} across, GFP ÷ SSC up. Which way does the cloud lean now?
+    web_text: |-
+      The labmate's fix on the plot: SSC-A across, GFP ÷ SSC up. Which way does the cloud lean now?
+    choices:
+      - text: '{…}'
+        correct: true
+      - text: '{…}'
+        feedback: Dividing by SSC takes out a slope of 1.
+      - text: '{…}'
+        feedback: Dividing by SSC takes out a slope of 1.
+    explanation: Dividing by SSC takes out a slope of exactly 1, more than your cells had.
+    question_id: cd_ratio_lean
+    next: cd_s25_overcorrect
+
+  - id: cd_s25_overcorrect
+    type: read
+    text: |-
+      Overcorrected ⚖️
+
+      Dividing by SSC assumes GFP grows in proportion to size: slope 1. Your cells' slope was smaller, so the division takes out more than size put in, and the biggest cells now look too dim.
+
+      A fix that adds its own trend isn't a fix. Check the slope before you divide.
+    wordings:
+      - |-
+        A fair fit, this time ⚖️
+
+        Your slope was {…}, close to 1, so dividing by SSC suits your gate. On most strains and gates it won't: check the slope before you divide.
+    next: cd_s26_power_theory
+
+  - id: cd_s26_power_theory
+    type: read
+    text: |-
+      Divide by just enough 🧮
+
+      If GFP grows like SSC to the power *b*, your slope, dividing by SSC to that same power takes the trend out, no more. Use your slope from Chapter 3, rounded to one decimal.
+    wordings:
+      - |-
+        Divide by just enough 🧮
+
+        If GFP grows like SSC to the power *b*, your slope, then dividing by SSC to that same power takes the trend out, no more. Your pMed_1's slope rounds to **b = {…}** (your three wells average {…}).
+
+        A formula of your own can do that: GFP ÷ SSC^{…}.
+    next: cd_s27_open_editor
+
+  - id: cd_s27_open_editor
+    type: do
+    text: Click **ƒ New Derived** again.
+    next: cd_s28_build_power
+
+  - id: cd_s28_build_power
+    type: do
+    text: '{…}'
+    web_text: |-
+      Your own formula
+
+      Make a second derived parameter with your own slope, *b*, as the power:
+
+      - **Start from:** Custom formula
+      - **Formula:** [BL1-H] / [SSC-A]^b, with your slope in place of b (^ means to the power of)
+      - **Name:** GFP/SSC^b
+
+      Keep **Log** and click **Save**.
+    hint: 'Custom formula: GFP ÷ SSC to your slope b, rounded to one decimal, then Save.'
+    wordings:
+      - "Your own formula ✍️\n\nIf your first parameter is showing, click **＋ New**. Then:\n- **Start from:** Custom formula\n- **Formula:** type **{…}** (the buttons below insert channels for you; ^ means to the power of)\n- **Name:** GFP/SSC^{…}\n\nKeep **Log** and click **Save**. … Your own formula ✍️\n\nIf your first parameter is showing, click **＋ New**. Then:\n- **Start from:** Custom formula\n- **Formula:** type ** … ** (the buttons below insert channels for you; ^ means to the power of)\n- **Name:** GFP/SSC^ … \n\nKeep **Log** and click **Save**."
+    next: cd_s29_close_editor
+
+  - id: cd_s29_close_editor
+    type: do
+    text: Close the Derived Parameters window, then set **Y** to your **ƒ GFP/SSC^b**, on Log.
+    hint: '{…} across on Log, your ƒ GFP/SSC^b up on Log.'
+    next: cd_s30_power_lean
+
+  - id: cd_s30_power_lean
+    type: question
+    text: GFP ÷ SSC^b on the plot. Which way does the cloud lean now?
+    choices:
+      - text: '{…}'
+        feedback: Dividing by SSC^b takes out a slope of b.
+      - text: '{…}'
+        correct: true
+      - text: '{…}'
+        feedback: Dividing by SSC^b takes out a slope of b.
+    explanation: Dividing by SSC^b takes out a slope of b, your own slope rounded.
+    question_id: cd_power_lean
+    next: cd_s31_statistics
+
+  - id: cd_s31_statistics
+    type: do
+    text: |-
+      Chapter 5 of 5 · The numbers 🔢
+
+      A plot shows a trend; a CV says how much spread is left. Click the **Statistics** tab.
+    next: cd_s32_pops
+
+  - id: cd_s32_pops
+    type: do
+    text: |-
+      Click **Edit Population Selection** (highlighted), click **None**, then check the **Singlets** rows (every tube). Close the picker.
+    hint: Only the Singlets rows checked, then the picker closed.
+    next: cd_s33_cv
+
+  - id: cd_s33_cv
+    type: do
+    text: |-
+      Check only **CV**: the standard deviation as a share of the mean. A bigger CV means more cell-to-cell spread.
+    next: cd_s34_cv_channels
+
+  - id: cd_s34_cv_channels
+    type: do
+    text: |-
+      Click the channel button beside **CV** (highlighted) and tick three: **{…}**, your **ƒ GFP ÷ SSC** and your **ƒ GFP/SSC^b**. Untick anything else.
+    web_text: |-
+      Click the channel button beside **CV** (highlighted) and tick three: **BL1-H**, your **ƒ GFP ÷ SSC** and your **ƒ GFP/SSC^b**. Untick anything else.
+    hint: 'Exactly three: {…} and your two ƒ parameters.'
+    next: cd_s35_compute
+
+  - id: cd_s35_compute
+    type: do
+    text: Click **📊 Compute Statistics** (highlighted). Cyto carries on once it's ready.
+    next: cd_s36_read
+
+  - id: cd_s36_read
+    type: app
+    web: false
+    text: Reading your numbers...
+    next: cd_s37_your_numbers
+
+  - id: cd_s37_your_numbers
+    type: read
+    text: |-
+      Your numbers 🔢
+
+      You predicted: **{answer:cd_cv_guess}**.
+
+      Read each pMed well's CV in the table: GFP alone, ÷ SSC and ÷ SSC^b.
+    web_text: |-
+      Your numbers
+
+      Read each pMed well's CV from your own table: GFP alone, ÷ SSC and ÷ SSC^b.
+
+      You predicted: **{answer:cd_cv_guess}**.
+
+      Three questions about them.
+    wordings:
+      - |-
+        Your numbers 🔢
+
+        CV of each pMed well's Singlets (the Statistics table has every tube):
+        {…}
+
+        You predicted: **{answer:cd_cv_guess}**.
+
+        Three questions about them.
+    next: cd_s38_ratio_noise
+
+  - id: cd_s38_ratio_noise
+    type: question
+    text: |-
+      ÷ SSC took out more size than your cells' slope put in, and side scatter has its own noise. What does dividing by it do to each cell's value?
+    choices:
+      - text: Adds SSC's error to it, so the spread can grow
+        correct: true
+      - text: Cancels SSC's error out
+        feedback: 'Dividing can''t cancel an error that GFP doesn''t share: it adds it.'
+      - text: 'Nothing: SSC is measured exactly'
+        feedback: Every detector has noise, and bacteria scatter little light.
+    explanation: |-
+      A ratio carries the noise of both its parts. Divide by a noisy reference that doesn't track the reporter closely, and the spread grows.
+    question_id: cd_ratio_noise
+    next: cd_s39_size_little
+
+  - id: cd_s39_size_little
+    type: question
+    text: ÷ SSC^b took the trend out, and pMed's CV barely moved. What does that say?
+    choices:
+      - text: Size explains only a little of the cell-to-cell spread
+        correct: true
+      - text: The formula was wrong
+        feedback: 'It flattened the trend on your plot: it did what it was built to do.'
+      - text: Side scatter can't measure bacteria
+        feedback: 'It tracks size well enough to show the trend: the trend was just small.'
+    explanation: |-
+      Cells with the same DNA still differ: plasmid copies, how many ribosomes they have, when each gene fires. That noise in making GFP is most of the spread, and dividing by size can't remove it.
+    wordings:
+      - |-
+        ÷ SSC^b took the trend out, and pMed's CV went from {…}-{…}% to {…}-{…}%. What does that say about the spread?
+    question_id: cd_size_little
+    next: cd_s40_strong
+
+  - id: cd_s40_strong
+    type: question
+    text: |-
+      In C1, pStrong showed two peaks: cells on and cells off. Would dividing by size, by any power, merge them into one?
+    choices:
+      - text: 'Yes: the off cells are just small'
+        feedback: On and off differ by about a thousandfold, far more than size.
+      - text: 'No: on and off differ by far more than cell size'
+        correct: true
+      - text: Only on a linear axis
+        feedback: The axis changes how it looks, not how many peaks there are.
+    explanation: |-
+      Normalising takes out a smooth trend. It can't turn two states into one, and you wouldn't want it to: the split is the finding.
+    question_id: cd_strong
+    next: cd_s41_when
+
+  - id: cd_s41_when
+    type: question
+    text: So when is dividing a reporter by a reference the right call?
+    choices:
+      - text: Whenever the spread looks too big
+        feedback: Spread is often real biology. Today's division made it worse.
+      - text: When the reference tracks what you want to cancel, at a slope you've checked
+        correct: true
+      - text: 'Never: ratios are always wrong'
+        feedback: A constant second reporter, like mCherry beside GFP, is a good divisor.
+    explanation: |-
+      The best reference is a second fluorescent protein from a steady promoter in the same cell: it shares the cell's size and state. Check its slope too, before you divide.
+    question_id: cd_when
+    next: cd_s42_case_closed
+
+  - id: cd_s42_case_closed
+    type: read
+    text: Case closed 🗂️
+    web_text: |-
+      Case closed
+
+      **Is the spread cell size?** Barely. GFP rises with SSC, but size explains only a little of the spread.
+      **Does ÷ SSC help?** Dividing by a slope of 1 takes out more than your cells' slope put in.
+      **What would?** Dividing by just enough (SSC to your own slope) flattens the trend, but leaves the spread: it's noise in how each cell makes GFP, and it's real biology.
+
+      The team's verdict: report pMed's median and its CV as they are, and don't divide by side scatter. A spread that survives a fair correction is a measurement, not a mistake.
+    wordings:
+      - |-
+        Case closed 🗂️
+
+        **Is the spread cell size?** Barely. GFP rises with SSC at a slope of about {…}, but size explains only about {…} of the spread.
+        **Does ÷ SSC help?** It raised the CV in {…} of {…} wells: dividing by a slope of 1 takes out more than your cells' slope put in.
+        **What would?** Dividing by just enough (SSC to your own slope) flattens the trend, but leaves the spread: it's noise in how each cell makes GFP, and it's real biology.
+
+        The team's verdict: report pMed's median and its CV as they are, and don't divide by side scatter. A spread that survives a fair correction is a measurement, not a mistake.
+    next: cd_s43_save
+
+  - id: cd_s43_save
+    type: do
+    text: |-
+      Save your work: click **⚠️ Save Workspace** (highlighted) at the top right. Your two ƒ parameters are saved with it.
+    hint: Click **⚠️ Save Workspace**, give it a name, and click Save.
+    next: cd_s44_done
+
+  - id: cd_s44_done
+    type: read
+    text: |-
+      Derived Parameters complete. You're a **Signal Sharpener**! 🏆
+
+      You built a ratio and a formula of your own, read a slope on log × log, and tested a common correction instead of trusting it. Next: C3, a whole induction series.

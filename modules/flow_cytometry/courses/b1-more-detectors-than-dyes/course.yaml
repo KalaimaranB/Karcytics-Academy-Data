@@ -1,0 +1,432 @@
+# Imported from AruFlow by tools/import_from_aruflow.py. Until AruFlow reads this file, edits here are suggestions.
+id: flow_course_spectral_basics
+code: B1
+title: More Detectors Than Dyes
+description: |-
+  A 26-dye tumour panel on 64 detectors. See each dye's signature across every detector, check them before you trust them, and unmix your first spectral sample.
+minutes: 45
+requires:
+  - F3
+badge: Spectrum Reader
+license: CC-BY-4.0
+authors:
+  - Karcytics
+datasets:
+  - tongue-tumour
+goal: See a dye as a whole spectrum, and unmixing as compensation's big brother.
+theory:
+  - A dye has a signature across every detector, not one peak channel
+  - Compensation is the square case of unmixing
+  - 'Reference controls: beads or cells, and the negative that matches them'
+  - Autofluorescence is one more signature
+  - Why spectra that look alike are a problem
+skills:
+  - Building signatures from single stains
+  - A first unmix with the defaults
+data: |-
+  One tongue tumour, stained and unstained, with its 25 bead references and the viability dye on cells, cut down by events (Petti et al., Zenodo 23265727, CC BY 4.0).
+steps:
+
+  - id: b1_s01_intro
+    type: read
+    text: |-
+      Chapter 1 of 5 · The case 🌈
+
+      A tumour-immunology lab sends you their files: a mouse **tongue tumour**, stained with **26 dyes**, run on a spectral cytometer with five lasers and **64 fluorescence detectors**. Their message: *"Which immune cells got into this tumour? We've never unmixed our own data. Where do we start?"*
+
+      Before anyone gates a single cell, the 26 dyes have to be pulled apart. This course does that with you, step by step. The files are real, shared by Petti and colleagues (Zenodo, CC BY 4.0); Karcytics uses a smaller copy.
+    next: b1_s02_warmup_spill
+
+  - id: b1_s02_warmup_spill
+    type: question
+    text: |-
+      Warm-up from F2 🔁 On the LSR II, each dye had a detector of its own. What did compensation take out of each detector?
+    choices:
+      - text: The light the other dyes spilled into it
+        correct: true
+      - text: The cells' own glow
+        feedback: That's autofluorescence. Compensation was about the other dyes.
+      - text: Events that weren't single cells
+        feedback: Doublets are a gate's job. Compensation works on every event's light.
+    explanation: |-
+      Each dye's light reaches more than its own detector, so compensation subtracts the spill using single-stain controls. Today the same idea goes all the way.
+    question_id: b1_warmup_spill
+    next: b1_s03_spectral
+
+  - id: b1_s03_spectral
+    type: read
+    text: |-
+      A spectral cytometer 🔬
+
+      - **Every dye is read by every detector.** Instead of one filter per dye, the light is split into 64 narrow slices, from violet to far red, for each laser.
+      - **A dye is a shape.** Across those 64 detectors, each dye leaves its own pattern of brightness: its **signature**, or spectrum.
+      - **Unmixing** reads each cell's 64 numbers and works out how much of each of the 26 signatures, added together, makes them up.
+      - **Reference controls** teach it the signatures: one tube per dye, each carrying that dye alone.
+    next: b1_s04_predict
+
+  - id: b1_s04_predict
+    type: prediction
+    text: |-
+      Your prediction 🔮 Suppose one of the 26 reference controls is wrong: the PE beads carried a little PE-Cy5 as well. After unmixing, whose numbers could be wrong?
+    choices:
+      - text: Only PE's
+      - text: PE's and PE-Cy5's
+      - text: Any of the 26 dyes'
+      - text: Not sure yet
+    explanation: You'll come back to this at the end.
+    question_id: b1_bad_control
+    next: b1_s05_check_workspace
+
+  - id: b1_s05_check_workspace
+    type: do
+    web: false
+    text: Checking this workspace is ready for a new experiment...
+    next: b1_s06_ask_download
+    on_fail: b1_s05_busy
+
+  - id: b1_s05_busy
+    type: read
+    web: false
+    text: |-
+      This workspace has other samples 📁
+
+      This course is a new experiment, so it needs a workspace of its own. In the Hub, create a new workflow for Flow Cytometry, then start this course from the Academy there. Everything here stays as it is.
+    next: __abandon__
+
+  - id: b1_s06_ask_download
+    type: app
+    web: false
+    text: |-
+      Chapter 2 of 5 · The files 📂
+
+      Do you need the course's files? I can fetch them now ({…}, once). If you already have them, skip.
+    accept: Download Files
+    decline: Skip
+    on_accept: b1_s07_download
+    on_decline: b1_s09_import_text
+
+  - id: b1_s07_download
+    type: app
+    web: false
+    text: Preparing your files...
+    next: b1_s08_wait
+
+  - id: b1_s08_wait
+    type: do
+    web: false
+    text: |-
+      Getting your {…} files ready 📂
+
+      If they're already on this computer, this is instant. Otherwise Karcytics downloads them ({…}, once).
+    hint: 'Still downloading: a minute or two on a slower connection.'
+    wordings:
+      - '{…}'
+    next: b1_s09_import_text
+
+  - id: b1_s11_files
+    type: read
+    text: |-
+      What's in the {…} files 🗂️
+
+      - **25 bead tubes**, one per dye, named for it: **BV786 (Beads)** carries BV786 alone, on antibody-capture beads.
+      - **FVS440UV (Cells)**: the viability dye on cells. It stains dead cells, not an antibody, so it can't go on beads.
+      - **Unstained (Cells)**: cells with no dye, the negative for that cell control.
+      - **Tumour 2 Full stain**: the tumour with all 26 dyes. **Tumour 2 Unstained**: the same tumour with none.
+
+      Scroll the table: each file has about 70 channels, **UV1-A** to **R8-A**, one per detector, named for its laser (UV, V, B, YG, R) and its slice.
+    web_text: |-
+      What's in the 29 files 🗂️
+
+      - **25 bead tubes**, one per dye, named for it: **BV786 (Beads)** carries BV786 alone, on antibody-capture beads.
+      - **FVS440UV (Cells)**: the viability dye on cells. It stains dead cells, not an antibody, so it can't go on beads.
+      - **Unstained (Cells)**: cells with no dye, the negative for that cell control.
+      - **Tumour 2 Full stain**: the tumour with all 26 dyes. **Tumour 2 Unstained**: the same tumour with none.
+
+      Scroll the table: each file has about 70 channels, **UV1-A** to **R8-A**, one per detector, named for its laser (UV, V, B, YG, R) and its slice.
+    next: b1_s12_beads_q
+
+  - id: b1_s12_beads_q
+    type: question
+    text: Why would a lab use **beads** for most of its reference controls, not cells?
+    choices:
+      - text: Beads glow on their own, which helps
+        feedback: A good reference has as little glow of its own as possible.
+      - text: Cells can't carry dyes
+        feedback: They can, but many markers are rare or dim on cells.
+      - text: Beads catch plenty of any antibody, so every dye gives a bright, clean signal
+        correct: true
+    explanation: |-
+      A signature is only as good as its brightest events. Beads bind the antibody whatever its marker, so even a marker that is rare on cells gives a bright control. Their catch: a tandem dye or a fluorescent protein can look slightly different on beads than on cells.
+    question_id: b1_beads
+    next: b1_s13_roles
+
+  - id: b1_s13_roles
+    type: do
+    text: |-
+      Set the roles 🏷️ Click **Roles & Groups → 🏷️ Bulk Assign Roles…** (highlighted). For each line, type the filter, click **Select all shown**, pick the role and click **Assign Role**:
+
+      - **(Beads)** → **Single Stain** (25)
+      - **FVS** → **Single Stain** (1)
+      - **Unstained** → **Unstained** (2)
+      - **Full stain** → **Full Panel** (1)
+    hint: |-
+      26 Single Stain (the beads and FVS440UV), 2 Unstained, and Tumour 2 Full stain as Full Panel.
+    next: b1_s14_group_q
+
+  - id: b1_s14_group_q
+    type: question
+    text: |-
+      Unmixing works on a **group**: it unmixes every sample in it with the same signatures. Which files belong in the tumour's group?
+    choices:
+      - text: All 29
+        feedback: |-
+          The controls teach the signatures; they aren't samples to unmix. Karcytics finds them wherever they are.
+      - text: The two Tumour 2 tubes
+        correct: true
+      - text: Only Tumour 2 Full stain
+        feedback: |-
+          The unstained tumour belongs with it: it shows what the tumour's own glow looks like, and Karcytics reads that from the group.
+    explanation: |-
+      The stained tumour, and the unstained tumour that shows its own glow. You'll see why that glow matters in Chapter 4.
+    question_id: b1_group
+    next: b1_s15_make_group
+
+  - id: b1_s15_make_group
+    type: do
+    text: |-
+      Make the group 📁 In the table, select **Tumour 2 Full stain** and **Tumour 2 Unstained** (Cmd/Ctrl-click the second), right-click them, and choose **Add to Group → New Group…**. Name it **{…}**.
+    web_text: |-
+      Make the group 📁 In the table, select **Tumour 2 Full stain** and **Tumour 2 Unstained** (Cmd/Ctrl-click the second), right-click them, and choose **Add to Group → New Group…**. Name it **Tumour**.
+    hint: A group named exactly {…}, holding the two Tumour 2 tubes and nothing else.
+    next: b1_s16_unmix_tab
+
+  - id: b1_s16_unmix_tab
+    type: do
+    text: |-
+      Chapter 3 of 5 · Signatures 🌈
+
+      Click the **Spillover** tab at the top.
+    next: b1_s17_pick_group
+
+  - id: b1_s17_pick_group
+    type: do
+    text: |-
+      Set **Group** (highlighted) to **{…}**. The label beside it should say **Spectral · unmixing**: Karcytics saw 64 detectors for 26 dyes and knows this group needs unmixing, not compensation.
+    web_text: |-
+      Set **Group** (highlighted) to **Tumour**. The label beside it should say **Spectral · unmixing**: Karcytics saw 64 detectors for 26 dyes and knows this group needs unmixing, not compensation.
+    hint: Pick {…} in the Group menu at the top of the tab.
+    next: b1_s18_controls
+
+  - id: b1_s18_controls
+    type: read
+    text: |-
+      Step 1: the controls 🧪
+
+      Karcytics found the reference controls by their roles: 26 stained (25 beads and FVS440UV on cells) and 2 unstained. **Unstained (Cells)** is marked as the negative for the cell control. A bead tube needs no separate negative: it holds beads that caught no antibody, and those are its own.
+
+      Each signature is the positive events' light **minus** the matching negative's, so a control and its negative must be the same kind of particle.
+    next: b1_s19_check
+
+  - id: b1_s19_check
+    type: do
+    text: Click **Check signatures →** (highlighted).
+    hint: The check takes a few seconds on 26 controls.
+    next: b1_s20_one_shape
+
+  - id: b1_s20_one_shape
+    type: do
+    text: |-
+      Step 2: every dye's signature 📈
+
+      Each row is one dye's spectrum, built from its control. Click the **BV786** row: the chart below draws its signature across all 64 detectors.
+    hint: Click the BV786 row in the table (scroll it if needed).
+    next: b1_s21_many_detectors
+
+  - id: b1_s21_many_detectors
+    type: question
+    text: |-
+      Look at the solid line. BV786 is brightest in one violet detector. What about the others?
+    choices:
+      - text: They're all zero
+        feedback: 'Look again at its neighbours and the other lasers: the line isn''t flat.'
+      - text: Several detectors pick up part of its light
+        correct: true
+      - text: Every detector reads it equally
+        feedback: There's a clear peak; the rest is a share of it.
+    explanation: |-
+      Its peak in V15, tails into V14 and V16, and small bumps elsewhere: under the UV and red lasers, which excite it a little too, and at V1-V3. That whole shape, not the peak, is what unmixing uses.
+    question_id: b1_one_dye_many
+    next: b1_s22_look_alike
+
+  - id: b1_s22_look_alike
+    type: do
+    text: |-
+      Dyes that look alike 👯
+
+      The dashed line is BV786's closest **look-alike** in this panel. Now click **PerCP-Cy5.5**, a tandem dye: PerCP with a second dye attached.
+    hint: Click the PerCP-Cy5.5 row in the table.
+    next: b1_s23_similar_q
+
+  - id: b1_s23_similar_q
+    type: question
+    text: |-
+      Its look-alike is **PerCP-eFluor 710**, another PerCP tandem, with a similarity near 0.9 (1 is the same shape). Can unmixing still tell them apart?
+    choices:
+      - text: 'No: anything this close is the same to it'
+        feedback: 'Close isn''t identical: the detectors where they differ carry the answer.'
+      - text: Yes, as easily as any two dyes
+        feedback: The closer two shapes are, the more noise turns into confusion between them.
+      - text: Yes, from the detectors where they differ, at some cost
+        correct: true
+    explanation: |-
+      Unmixing uses every detector, so two shapes that differ in a few slices still separate. The cost is spread: noise in one is more easily read as the other. Karcytics flags a pair above 0.95, and no method separates two dyes above about 0.9999.
+    question_id: b1_look_alike
+    next: b1_s24_dim
+
+  - id: b1_s24_dim
+    type: question
+    text: |-
+      One row is flagged and listed first: **{…}**, a **dim control**. Its positive beads stand only a little above the negative ones. The tick box beside each dye decides whether its spectrum is used. What do you do with BV711?
+    web_text: |-
+      One row is flagged and listed first: **BV711**, a **dim control**. Its positive beads stand only a little above the negative ones. The tick box beside each dye decides whether its spectrum is used. What do you do with BV711?
+    choices:
+      - text: Keep it ticked, and treat BV711's own numbers with care
+        correct: true
+      - text: Untick it, so a doubtful spectrum stays out
+        feedback: |-
+          BV711 is still in the tumour. Without its spectrum, its light has to be explained by the other 25, and they all shift a little.
+    explanation: |-
+      A dye that's in the sample has to be in the unmix. A dim control gives a noisier spectrum, so BV711 (CD64) is the marker to read cautiously; a brighter control would be the real fix, next time.
+    question_id: b1_dim
+    next: b1_s25_kept
+
+  - id: b1_s25_kept
+    type: do
+    web: false
+    text: Checking that {…} is still ticked...
+    next: b1_s26_health
+    on_fail: b1_s25b_retick
+
+  - id: b1_s25b_retick
+    type: do
+    web: false
+    text: |-
+      {…} is unticked ☝️ Its dye is in the tumour, so tick its box again (the first column of its row).
+    next: b1_s26_health
+
+  - id: b1_s26_health
+    type: read
+    text: |-
+      Panel health 🩺
+
+      Below the table, **panel health** gives one number for the whole set: how hard the 26 signatures are to pull apart together (a condition number). Low is good. One wrong spectrum is the usual reason it's high, which is why the checks come first, before any method.
+    next: b1_s27_to_method
+
+  - id: b1_s27_to_method
+    type: do
+    text: |-
+      Chapter 4 of 5 · Unmixing ⚗️
+
+      Click **Choose a method →** (highlighted).
+    next: b1_s28_square
+
+  - id: b1_s28_square
+    type: question
+    text: |-
+      In F2, 6 dyes had 6 detectors: compensation solved each cell's 6 amounts exactly. Here 26 dyes meet 64 detectors. What changes?
+    choices:
+      - text: More readings than amounts, so it finds the amounts that fit them best
+        correct: true
+      - text: 'Nothing: it''s the same subtraction'
+        feedback: |-
+          With 64 readings and 26 unknowns, no set of amounts fits every reading exactly, because every reading carries noise.
+      - text: Each dye gets two or three detectors of its own
+        feedback: 'Every detector is shared: each reading is a mix of many dyes.'
+    explanation: |-
+      Compensation is the square case: one detector per dye, solved exactly. Unmixing has more equations than unknowns and finds the best fit. The extra detectors are the point: they're how look-alike dyes get told apart.
+    question_id: b1_square
+    next: b1_s29_methods
+
+  - id: b1_s29_methods
+    type: read
+    text: |-
+      Two choices, already made for you ✅
+
+      - **Per-cell weighted least squares**: "best fit" weighs each detector by how noisy it is for that cell, so a bright detector's noise doesn't swamp the faint ones.
+      - **One autofluorescence spectrum**: tissue glows by itself. Karcytics measures that glow on **Tumour 2 Unstained** and unmixes it as one more signature, so it isn't mistaken for a dye.
+
+      **How it works** on a card plays the method on one of your own cells, if you'd like to see it.
+    next: b1_s30_unmix
+
+  - id: b1_s30_unmix
+    type: do
+    text: |-
+      Click **Unmix {…}** (highlighted). It takes a little while: every cell's 64 readings become 27 amounts, 26 dyes and the glow.
+    web_text: |-
+      Click **Unmix Tumour** (highlighted). It takes a little while: every cell's 64 readings become 27 amounts, 26 dyes and the glow.
+    hint: |-
+      Keep the recommended choices (per-cell weighted least squares, one autofluorescence spectrum), then wait for step 4 to finish its review.
+    next: b1_s31_review
+
+  - id: b1_s31_review
+    type: read
+    text: |-
+      Step 4: did it fit? 🔍
+
+      Each cell's 27 amounts, put back together, should give back its 64 readings. **Fit** (highlighted) says how many cells this fails for. A small share is normal: debris, doublets, a dye that wasn't on the list. A large share would mean a spectrum is missing or wrong.
+
+      The rest of this page, the FMO checks and fine-tuning, is B2's and B3's work.
+    next: b1_s32_gating_tab
+
+  - id: b1_s32_gating_tab
+    type: do
+    text: |-
+      Chapter 5 of 5 · The tumour, unmixed 🔬
+
+      The 64 detector channels are gone: each dye has a channel of its own now, named for it. Click the **Gating** tab.
+    next: b1_s33_plot
+
+  - id: b1_s33_plot
+    type: do
+    text: |-
+      Double-click **Tumour 2 Full stain** in the Sample List. Set **X** to **PerCP** (the dye on **CD45**, on every immune cell) and **Y** to **BB515** (on **EpCAM**, on the tumour's epithelial cells). If the axes look squashed, open **⚙ Transforms** and click **Auto-Range**.
+    hint: Tumour 2 Full stain, with PerCP across and BB515 up.
+    next: b1_s34_which_cloud
+
+  - id: b1_s34_which_cloud
+    type: question
+    text: Where are the **immune cells** on this plot?
+    choices:
+      - text: High PerCP, low BB515
+        correct: true
+      - text: High BB515, low PerCP
+        feedback: 'High EpCAM and no CD45: those are the tumour''s own epithelial cells.'
+      - text: High on both
+        feedback: |-
+          A cell is rarely both. Events there are more often two cells stuck together, which a singlet gate removes.
+    explanation: |-
+      CD45 marks immune cells, EpCAM the tumour's epithelium. The events low on both are everything else: stromal cells, dead cells and debris, which gates before these would take out. Gating this tumour properly is B3's work.
+    question_id: b1_immune_cloud
+    next: b1_s35_reveal
+
+  - id: b1_s35_reveal
+    type: read
+    text: |-
+      Your prediction 🔮
+
+      You predicted: **{answer:b1_bad_control}**.
+
+      Any of them. Each cell's 26 amounts are solved **together**: a PE spectrum carrying some PE-Cy5 makes the fit give PE-Cy5's light partly to PE, which pushes the dyes that share those detectors to compensate, and so on. One wrong control moves populations in channels that look unrelated. That's why Step 2 checks every signature before you unmix.
+    next: b1_s36_done
+
+  - id: b1_s36_done
+    type: read
+    text: |-
+      Course complete 🌈
+
+      - A dye is a **signature** across every detector, built from its reference control minus the matching negative.
+      - **Unmixing** finds the best fit of all the signatures to each cell. Compensation is its square case.
+      - Look-alike spectra cost spread, a dim control costs confidence, and one wrong control moves everything, so check before you unmix.
+      - Tissue glow is one more signature, measured on an unstained sample.
+
+      Next, **B2** checks a panel harder: a bad control on purpose, and the review.
